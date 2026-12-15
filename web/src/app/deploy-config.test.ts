@@ -24,8 +24,8 @@ describe("next.config", () => {
 
   it("sets basePath and NEXT_PUBLIC_BASE_PATH in production", async () => {
     const config = await loadConfig("production");
-    expect(config.basePath).toBe("/nakshathra-website");
-    expect(config.env?.NEXT_PUBLIC_BASE_PATH).toBe("/nakshathra-website");
+    expect(config.basePath).toBe("/aaroha-website");
+    expect(config.env?.NEXT_PUBLIC_BASE_PATH).toBe("/aaroha-website");
   });
 
   it.each(["development", "test"])("has no basePath when NODE_ENV=%s", async (env) => {

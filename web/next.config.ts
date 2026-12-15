@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const basePath = process.env.NODE_ENV === "production" ? "/nakshathra-website" : "";
+const basePath = process.env.NODE_ENV === "production" ? "/aaroha-website" : "";
 
 const nextConfig: NextConfig = {
   output: "export",
