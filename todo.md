@@ -72,4 +72,4 @@ App dir: `D:\nakshathra-website\web`. Spec: `design-spec.md`. Gate: `npm run lin
 
 ## Phase 12: responsive + mobile bottom nav (user request 2026-12-16; ADR-18)
 - R1 · D1 · bottom tab bar (replaces the side Sheet), FABs above it, safe-area padding, fluid hero H1, booking stat cards, 44px tap targets [x]
-- R2 · tests (Opus) → Haiku gate (maxWorkers=2) → visual sweep 320–1920 → push → live check (836 tests, gate green, visual sweep ok; pushing) [.]
+- R2 · tests (Opus) → Haiku gate (maxWorkers=2) → visual sweep 320–1920 → push → live check (8ca535b; CI green; live verified) [x]
