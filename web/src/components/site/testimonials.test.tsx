@@ -107,7 +107,8 @@ describe("Testimonials with mocked non-empty data", () => {
     const text = (t: string) => visible(container, "*").filter((el) => el.textContent === t);
     expect(visible(container, "blockquote")).toHaveLength(1);
     expect(visible(container, "blockquote")[0]).toHaveTextContent("Mocked text quote");
-    expect(visible(container, "figcaption")[0]).toHaveTextContent("Text Guest · Bengaluru");
+    expect(visible(container, "figcaption")[0]).toHaveTextContent("Text Guest, Bengaluru");
+    expect(visible(container, "figcaption")[0].textContent).not.toContain("\u00b7");
     expect(text("“Mocked google quote”")).toHaveLength(1);
     expect(text("Google Guest")).toHaveLength(1);
     expect(text("Mocked reel caption")).toHaveLength(1);

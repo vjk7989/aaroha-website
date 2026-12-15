@@ -42,7 +42,7 @@ export function GalleryGrid({ items, limit }: { items: GalleryItem[]; limit?: nu
                 alt=""
                 fill
                 sizes="(min-width: 768px) 25vw, 50vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                className="object-cover"
               />
               {item.caption && (
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-kaala/80 to-transparent p-4 pt-10 text-left text-sm text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">

@@ -2,14 +2,12 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/site/reveal";
 
 export function SectionHeader({
-  eyebrow,
   title,
   kicker,
   align = "left",
   dark = false,
   className,
 }: {
-  eyebrow: string;
   title: string;
   kicker?: string;
   align?: "left" | "center";
@@ -19,16 +17,6 @@ export function SectionHeader({
   const center = align === "center";
   return (
     <Reveal className={cn(center && "text-center", className)}>
-      <div
-        className={cn(
-          "flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.2em]",
-          dark ? "text-white/80" : "text-olive/70",
-          center && "justify-center",
-        )}
-      >
-        <span className="size-1.5 rounded-full bg-gold" />
-        {eyebrow}
-      </div>
       <h2
         className={cn(
           "mt-5 max-w-[20ch] font-display text-4xl font-normal leading-[1.05] tracking-[-0.01em] md:text-[56px]",

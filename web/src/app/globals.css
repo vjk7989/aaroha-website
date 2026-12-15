@@ -1,3 +1,6 @@
+/* Hallmark · checked: 2026-12-15 · genre: editorial (inferred)
+ * floor: 0 FAIL · fixed: 10a, 19, 20, 34, 48, 54, 63, 67, 7b, 11, 29, F16 · structural: 1 printed (58)
+ * built: the project · redesign: polish · v2.0.0 */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -9,7 +12,10 @@
   --color-forest: #1b2920;
   --color-terracotta: #d69e7b;
   --color-cream: #f8f3ec;
-  --color-white: #ffffff;
+  --color-white: #fffdfa;
+  --color-ink: #0a0a0a;
+  --color-gold-ink: #8a5a2b;
+  --color-whatsapp: #25d366;
   --color-line: #e6dccd;
 
   --font-display: var(--font-cinzel), serif;
@@ -66,6 +72,22 @@
   --radius: 0.625rem;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  scrollbar-color: var(--color-olive) var(--color-cream);
+}
+::selection {
+  background: var(--color-gold);
+  color: var(--color-olive);
+}
+:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 2px;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -82,7 +104,7 @@
 }
 .marquee {
   overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, var(--color-ink) 8%, var(--color-ink) 92%, transparent);
 }
 .marquee-track {
   display: flex;
@@ -107,5 +129,16 @@
   }
   .marquee-track > * > * {
     scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

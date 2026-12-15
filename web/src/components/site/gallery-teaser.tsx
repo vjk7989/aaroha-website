@@ -11,7 +11,7 @@ export function GalleryTeaser() {
     <section className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeader eyebrow="Gallery" title="Moments at Aaroha" />
+          <SectionHeader title="Moments at Aaroha" />
           <Reveal delay={0.08}>
             <Button asChild size="pill" className="group">
               <Link href="/gallery/">

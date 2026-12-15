@@ -22,14 +22,14 @@ const steps = [
   { n: "03", title: "We confirm & plan", text: "We confirm the date and work through the details with you, from food and decor to wellness." },
 ];
 
-const labelClass = "text-[11px] font-medium uppercase tracking-[0.2em] text-olive/70";
+const labelClass = "text-xs font-medium text-olive/70";
 
 export default function ContactPage() {
   return (
     <>
       <Nav />
       <main>
-        <PageHero eyebrow="Contact" title="Begin your ascent." />
+        <PageHero title="Begin your ascent." />
 
         <section className="bg-white pb-20 md:pb-28">
           <div className="mx-auto grid max-w-[1240px] gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-16">
@@ -42,7 +42,7 @@ export default function ContactPage() {
                   <MessageCircle className="mt-1 size-5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
                     <div className={labelClass}>WhatsApp</div>
-                    <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-olive hover:text-gold">
+                    <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-olive hover:text-gold-ink">
                       Message us on WhatsApp
                     </a>
                   </div>
@@ -51,7 +51,7 @@ export default function ContactPage() {
                   <Phone className="mt-1 size-5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
                     <div className={labelClass}>Call</div>
-                    <a href="tel:+919742722000" className="text-olive hover:text-gold">{site.phone}</a>
+                    <a href="tel:+919742722000" className="text-olive hover:text-gold-ink">{site.phone}</a>
                   </div>
                 </li>
                 <li className="flex gap-4 rounded-[20px] border border-line bg-cream p-5">
@@ -74,12 +74,12 @@ export default function ContactPage() {
 
         <section className="bg-cream py-20 md:py-28">
           <div className="mx-auto max-w-[1240px] px-5 md:px-8">
-            <h2 className="font-display text-3xl font-normal leading-[1.05] tracking-[-0.01em] text-olive md:text-4xl">How it works</h2>
+            <h2 className="font-display text-3xl font-normal leading-[1.05] tracking-[-0.01em] text-olive md:text-4xl">Three steps to your date</h2>
             <ol className="mt-12 grid gap-4 md:grid-cols-3">
               {steps.map((s, i) => (
                 <Reveal key={s.n} delay={i * 0.1}>
                   <li className="list-none rounded-[20px] border border-line bg-white p-6 md:p-8">
-                    <div className="font-display text-3xl text-gold">{s.n}</div>
+                    <div className="font-display text-3xl text-gold-ink">{s.n}</div>
                     <h3 className="mt-3 font-display text-xl text-olive">{s.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-olive/70">{s.text}</p>
                   </li>

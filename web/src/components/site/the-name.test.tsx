@@ -27,9 +27,9 @@ describe("TheName", () => {
     expect(container.querySelector("section#the-name")).not.toBeNull();
   });
 
-  it('renders the eyebrow "The name"', () => {
+  it('renders no "The name" eyebrow above the heading (ADR-16)', () => {
     render(<TheName />);
-    expect(screen.getByText("The name")).toBeInTheDocument();
+    expect(screen.queryByText("The name")).toBeNull();
   });
 
   it("marks the Devanagari note with lang=hi and explains it", () => {

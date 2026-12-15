@@ -93,9 +93,9 @@ export default async function PostPage({
         <article className="bg-white pb-20 pt-32">
           <div className="mx-auto max-w-[720px] px-5 md:px-8">
             <nav aria-label="Breadcrumb" className="font-sans text-xs text-olive/70">
-              <Link href="/" className="hover:text-gold">Home</Link>
+              <Link href="/" className="hover:text-gold-ink">Home</Link>
               <span className="mx-2">›</span>
-              <Link href="/blog/" className="hover:text-gold">Journal</Link>
+              <Link href="/blog/" className="hover:text-gold-ink">Journal</Link>
               <span className="mx-2">›</span>
               <span aria-current="page">{post.title}</span>
             </nav>
@@ -151,7 +151,7 @@ export default async function PostPage({
                   asChild
                   size="pill"
                   variant="outline"
-                  className="border-line bg-white text-olive hover:bg-white hover:text-gold"
+                  className="border-line bg-white text-olive hover:bg-white hover:text-gold-ink"
                 >
                   <a
                     href={whatsappLink("Hi Aaroha, I read your journal and would like to plan an occasion at the estate.")}

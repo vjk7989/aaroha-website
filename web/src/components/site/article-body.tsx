@@ -12,7 +12,7 @@ function Inline({ text }: { text: string }) {
           <Link
             key={i}
             href={m[2]}
-            className="text-olive underline decoration-gold decoration-2 underline-offset-4 hover:text-gold"
+            className="text-olive underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-ink"
           >
             {m[1]}
           </Link>
@@ -29,13 +29,13 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
         switch (b.type) {
           case "h2":
             return (
-              <h2 key={i} className="!mt-12 font-display text-2xl uppercase tracking-[0.06em] text-olive">
+              <h2 key={i} className="!mt-12 font-display text-2xl text-olive">
                 {b.text}
               </h2>
             );
           case "h3":
             return (
-              <h3 key={i} className="!mt-8 font-display text-lg uppercase tracking-[0.08em] text-olive">
+              <h3 key={i} className="!mt-8 font-display text-lg text-olive">
                 {b.text}
               </h3>
             );
@@ -52,7 +52,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
             );
           case "ol":
             return (
-              <ol key={i} className="list-decimal space-y-2 pl-6 marker:text-gold">
+              <ol key={i} className="list-decimal space-y-2 pl-6 marker:text-gold-ink">
                 {b.items.map((it) => (
                   <li key={it}><Inline text={it} /></li>
                 ))}

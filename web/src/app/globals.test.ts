@@ -25,7 +25,13 @@ describe("globals.css Aaroha palette", () => {
     });
   }
 
-  for (const old of ["clay", "ink", "sage", "paper"]) {
+  // --color-ink returned in ADR-16 (Hallmark polish) as #0a0a0a; see hallmark-polish.test.ts
+  it("declares --color-ink: #0a0a0a (ADR-16) but no --color-ink-* variants", () => {
+    expect(css).toMatch(/--color-ink\s*:\s*#0a0a0a\s*;/i);
+    expect(css).not.toMatch(/--color-ink-[\w-]+\s*:/i);
+  });
+
+  for (const old of ["clay", "sage", "paper"]) {
     it(`no longer declares the old --color-${old} token`, () => {
       // match the token itself and any suffixed variant (e.g. --color-ink-soft)
       expect(css).not.toMatch(new RegExp(`--color-${old}(-[\\w-]+)?\\s*:`, "i"));

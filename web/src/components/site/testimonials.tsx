@@ -35,11 +35,11 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
   if (item.kind === "text") {
     return (
       <figure className={cn(cardBase, "rounded-[20px] border border-line bg-white p-8")}>
-        <div className="text-xl text-gold" aria-hidden="true">✦</div>
+        <div className="text-xl text-gold-ink" aria-hidden="true">✦</div>
         <blockquote className="mt-4 font-serif text-2xl italic leading-snug text-olive">“{item.quote}”</blockquote>
-        <figcaption className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-olive/70">
+        <figcaption className="mt-6 text-xs font-medium text-olive/70">
           {item.name}
-          {item.place ? ` · ${item.place}` : ""}
+          {item.place ? `, ${item.place}` : ""}
         </figcaption>
       </figure>
     );
@@ -52,7 +52,7 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
         {...linkProps}
         className={cn(cardBase, "block rounded-[20px] border border-line bg-white p-8 transition-colors hover:border-gold")}
       >
-        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.15em] text-olive/70">
+        <div className="flex items-center gap-2 text-xs font-medium text-olive/70">
           <GoogleG />
           Google review
         </div>
@@ -62,7 +62,7 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
           ))}
         </div>
         <p className="mt-4 font-serif text-xl italic leading-snug text-olive">“{item.quote}”</p>
-        <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-olive/70">{item.name}</p>
+        <p className="mt-6 text-xs font-medium text-olive/70">{item.name}</p>
       </a>
     );
   }
@@ -74,18 +74,18 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
       className={cn(cardBase, "group relative block aspect-[9/16] overflow-hidden rounded-[20px] bg-kaala text-white")}
     >
       {item.thumb ? (
-        <Image src={item.thumb} alt="" fill sizes="380px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+        <Image src={item.thumb} alt="" fill sizes="380px" className="object-cover" />
       ) : (
         <div className="absolute inset-0 bg-gradient-to-br from-terracotta via-terracotta/70 to-kaala" />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-kaala/85 via-transparent to-kaala/20" />
       <InstagramGlyph className="absolute left-5 top-5 size-7" />
-      <span className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 backdrop-blur">
+      <span className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-kaala/45">
         <Play className="size-6 fill-current" />
       </span>
       <div className="absolute inset-x-0 bottom-0 p-6">
         <p className="font-serif text-lg italic leading-snug">{item.caption}</p>
-        <p className="mt-2 text-xs font-medium uppercase tracking-[0.2em] text-gold">{item.handle}</p>
+        <p className="mt-2 text-xs font-medium text-gold">{item.handle}</p>
       </div>
     </a>
   );
@@ -115,7 +115,7 @@ export function Testimonials() {
     return (
       <section className="bg-cream py-20 md:py-28">
         <div className="mx-auto max-w-[1240px] px-5 md:px-8">
-          <SectionHeader eyebrow="Guest words" title="Rested, celebrated, returning" align="center" />
+          <SectionHeader title="Rested, celebrated, returning" align="center" />
           <div className="mx-auto mt-12 max-w-xl rounded-[20px] border border-line bg-white p-8 text-center md:p-10">
             <p className="font-serif text-lg italic text-olive/75">
               Our first guests are on their way. Their words will live here.
@@ -133,7 +133,7 @@ export function Testimonials() {
   return (
     <section className="bg-cream py-20 md:py-28">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
-        <SectionHeader eyebrow="Guest words" title="Rested, celebrated, returning" align="center" />
+        <SectionHeader title="Rested, celebrated, returning" align="center" />
       </div>
       <div className="marquee mt-12">
         <div className="marquee-track">

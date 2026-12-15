@@ -15,10 +15,13 @@ describe("Numbers", () => {
     expect(container.querySelector("section")).toHaveAttribute("id", "numbers");
   });
 
-  it('renders the eyebrow "The estate in numbers" with a gold dot', () => {
-    render(<Numbers />);
-    const eyebrow = screen.getByText("The estate in numbers");
-    expect(eyebrow.querySelector("span.bg-gold.rounded-full")).not.toBeNull();
+  it('"The estate in numbers" is only the sr-only h2, not a visible eyebrow; no gold dot (ADR-16)', () => {
+    const { container } = render(<Numbers />);
+    const matches = screen.getAllByText("The estate in numbers");
+    expect(matches).toHaveLength(1);
+    expect(matches[0].tagName).toBe("H2");
+    expect(matches[0]).toHaveClass("sr-only");
+    expect(container.querySelector("span.bg-gold.rounded-full")).toBeNull();
   });
 
   it("renders the intro paragraph", () => {

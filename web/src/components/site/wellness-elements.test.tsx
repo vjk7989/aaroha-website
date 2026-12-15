@@ -71,11 +71,14 @@ describe("WellnessElements", () => {
     ]);
   });
 
-  it("numbers the cards 01..06 in a gold circle", () => {
+  it("numbers the cards 01..06 in a gold circle with gold-ink text (ADR-16 contrast)", () => {
     render(<WellnessElements />);
     const nums = screen.getAllByRole("article").map((a) => a.querySelector("span"));
     expect(nums.map((n) => n?.textContent)).toEqual(["01", "02", "03", "04", "05", "06"]);
-    nums.forEach((n) => expect(n).toHaveClass("rounded-full", "text-gold"));
+    nums.forEach((n) => {
+      expect(n).toHaveClass("rounded-full", "text-gold-ink");
+      expect(n).not.toHaveClass("text-gold");
+    });
   });
 
   it("centers the section header (v2)", () => {

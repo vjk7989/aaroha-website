@@ -13,11 +13,8 @@ export function Numbers() {
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <Reveal>
           <div className="grid gap-6 md:grid-cols-[1fr_2fr]">
-            <div className="flex items-start gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-olive/70">
-              <span className="mt-1 size-1.5 rounded-full bg-gold" />
-              The estate in numbers
-            </div>
-            <p className="max-w-xl text-[15px] leading-relaxed text-olive/70 md:text-base">
+            <h2 className="sr-only">The estate in numbers</h2>
+            <p className="max-w-xl text-[15px] md:col-start-2 leading-relaxed text-olive/70 md:text-base">
               Half an acre at the southern edge of Bengaluru, above a deep forest valley. Built for the
               occasions families return to: celebrations, ceremonies, offsites and quiet weekends.
             </p>

@@ -3,13 +3,11 @@ import { Reveal } from "@/components/site/reveal";
 import { asset } from "@/lib/asset";
 
 export function PageHero({
-  eyebrow,
   title,
   description,
   image,
   imageAlt = "",
 }: {
-  eyebrow: string;
   title: string;
   description?: string;
   image?: string;
@@ -19,11 +17,7 @@ export function PageHero({
     <section className="bg-white pb-12 pt-32">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <Reveal>
-          <div className="flex items-center gap-2.5 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-olive/70">
-            <span className="size-1.5 rounded-full bg-gold" />
-            {eyebrow}
-          </div>
-          <h1 className="mt-5 max-w-3xl font-display text-5xl font-normal leading-[1.05] tracking-[-0.01em] text-olive md:text-[64px]">
+          <h1 className=" max-w-3xl font-display text-5xl font-normal leading-[1.05] tracking-[-0.01em] text-olive md:text-[64px]">
             {title}
           </h1>
           {description && (

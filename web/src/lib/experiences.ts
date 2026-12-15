@@ -1,7 +1,6 @@
 export type Experience = {
   slug: "celebrations" | "weddings" | "corporate" | "wellness";
   number: "01" | "02" | "03" | "04";
-  eyebrow: string;
   title: string;
   seoTitle: string;
   description: string;
@@ -21,7 +20,6 @@ export const experiences: Experience[] = [
   {
     slug: "celebrations",
     number: "01",
-    eyebrow: "Celebrations of sorts",
     title: "Celebrations",
     seoTitle: "Celebrations: Birthday & Baby Shower Venue",
     description:
@@ -31,13 +29,13 @@ export const experiences: Experience[] = [
       "anniversary venue",
       "milestone party venue",
     ],
-    format: "8-hour social · 24-hour stay",
+    format: "8-hour social or 24-hour stay",
     tone: "terracotta",
     hero: "/images/celebration-hall.jpg",
     photos: ["/images/celebration-hall.jpg", "/images/celebration-evening.jpg"],
     chips: ["Birthdays & born-days", "Baby showers", "Anniversaries", "Achievements"],
     story:
-      "For the birthday that deserves more than a hall booking. For the baby shower held between forest and family, the born-day marked with the people who were there for the actual day, the anniversary that's earned a proper pause. Aaroha scales to the size of your moment — from an intimate ten to a full fifty across the lawn.",
+      "For the birthday that deserves more than a hall booking. For the baby shower held between forest and family, the born-day marked with the people who were there for the actual day, the anniversary that's earned a proper pause. Aaroha scales to the size of your moment, from an intimate ten to a full fifty across the lawn.",
     experience: [
       "Use of the lawn, pool and hall / the full estate",
       "Milestone styling in your chosen palette",
@@ -54,7 +52,6 @@ export const experiences: Experience[] = [
   {
     slug: "weddings",
     number: "02",
-    eyebrow: "Weddings & engagements",
     title: "Weddings & Engagements",
     seoTitle: "Weddings & Engagements: Intimate Wedding Venue",
     description:
@@ -76,7 +73,7 @@ export const experiences: Experience[] = [
       "Engagement soiree at the poolside deck",
     ],
     story:
-      "Two families, one canopy. Aaroha is built for the wedding that wants closeness over crowd-size — haldi on the lawn by morning, phera at the fire altar by evening, and an after-party on the machan that runs past midnight, with family sleeping over rather than driving home.",
+      "Two families, one canopy. Aaroha is built for the wedding that wants closeness over crowd-size: haldi on the lawn by morning, phera at the fire altar by evening, and an after-party on the machan that runs past midnight, with family sleeping over rather than driving home.",
     experience: [
       "Mehendi & haldi staged on the open lawn",
       "Fire altar ceremony space for the phera",
@@ -98,7 +95,6 @@ export const experiences: Experience[] = [
   {
     slug: "corporate",
     number: "03",
-    eyebrow: "The offsite",
     title: "Corporate Outings & Team Building",
     seoTitle: "Corporate Offsites & Team Building",
     description:
@@ -108,7 +104,7 @@ export const experiences: Experience[] = [
       "team outing venue",
       "team building venue",
     ],
-    format: "8-hour offsite · 24-hour retreat",
+    format: "8-hour offsite or 24-hour retreat",
     tone: "forest",
     hero: "/images/corporate-hall.jpg",
     photos: ["/images/corporate-hall.jpg", "/images/corporate-lawn.jpg"],
@@ -123,7 +119,7 @@ export const experiences: Experience[] = [
       "A guided meditation or sound-healing add-on to close the day",
       "Overnight retreat option across all three bedrooms",
       "High-speed connectivity through the hall",
-      "Working lunch — South or North, or both",
+      "Working lunch, South or North or both",
       "AV-ready hall for 50, with breakout space on the lawn",
       "Poolside networking sessions",
     ],
@@ -136,7 +132,6 @@ export const experiences: Experience[] = [
   {
     slug: "wellness",
     number: "04",
-    eyebrow: "Wellness experience",
     title: "Wellness",
     seoTitle: "Wellness: Sound Healing & Five-Element Retreat",
     description:
@@ -147,7 +142,7 @@ export const experiences: Experience[] = [
       "guided meditation",
       "five elements",
     ],
-    format: "Single session · full-day journey",
+    format: "Single session or full-day journey",
     tone: "olive",
     hero: "/images/wellness-sound-healing.jpg",
     photos: [
@@ -157,7 +152,7 @@ export const experiences: Experience[] = [
     ],
     chips: ["Sound healing", "Water spa", "Soil walk", "Mud bath", "Fire altars", "Guided meditation"],
     story:
-      "A descent inward, and a rise back out — Aaroha's wellness journey moves the body through five elements, from breath to earth to fire, each held by a practitioner rather than left self-guided.",
+      "A descent inward, and a rise back out. Aaroha's wellness journey moves the body through five elements, from breath to earth to fire, each held by a practitioner rather than left self-guided.",
     experience: [
       "Himalayan bowl & gong bath, held open-air on the lawn",
       "Pool-based hydrotherapy & float rituals",
@@ -192,9 +187,9 @@ export const wellnessProgrammes = {
     "Ayurvedic ritual leaders for mud & soil work",
   ],
   formats: [
-    "60-minute session — single element",
-    "Half-day journey — three elements",
-    "Full 24-hour immersion — all five elements",
+    "60-minute session: single element",
+    "Half-day journey: three elements",
+    "Full 24-hour immersion: all five elements",
   ],
   pairedWith: [
     "A private family stay, closing on the fire altar",

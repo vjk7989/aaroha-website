@@ -26,11 +26,7 @@ export function Hero() {
         <div className="absolute inset-x-0 top-0 h-[55%] bg-gradient-to-b from-kaala/55 via-kaala/10 to-transparent" />
         <div className="relative flex h-full flex-col justify-between p-6 md:p-12">
           <Reveal>
-            <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-white">
-              <span className="size-1.5 rounded-full bg-gold" />
-              Anekal · Bengaluru
-            </div>
-            <h1 className="mt-5 max-w-[14ch] break-words font-display text-[38px] font-normal leading-[1.05] tracking-[-0.01em] text-white sm:text-5xl md:text-[76px]">
+            <h1 className="max-w-[14ch] break-words font-display text-[38px] font-normal leading-[1.05] tracking-[-0.01em] text-white sm:text-5xl md:text-[76px]">
               An ascent into togetherness
             </h1>
           </Reveal>
@@ -38,7 +34,7 @@ export function Hero() {
             <Reveal delay={0.1}>
               <p className="max-w-md text-[15px] leading-relaxed text-white/85">
                 A 22,000 sq. ft. sanctuary above a deep forest valley, where celebration, ceremony, and
-                stillness share one address.
+                stillness share one address in Anekal, Bengaluru.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button asChild size="pill" variant="light">
@@ -56,9 +52,9 @@ export function Hero() {
               {cards.map((c) => (
                 <li
                   key={c.n}
-                  className="w-40 rounded-2xl border border-white/20 bg-white/10 p-4 text-white backdrop-blur"
+                  className="w-40 rounded-2xl border border-white/15 bg-kaala/45 p-4 text-white"
                 >
-                  <div className="text-[11px] text-white/70">{c.n}</div>
+                  <div className="text-xs text-white/70">{c.n}</div>
                   <div className="mt-6 text-sm font-medium">{c.title}</div>
                   <div className="text-xs text-white/70">{c.meta}</div>
                 </li>

@@ -13,7 +13,7 @@ export function Booking() {
     <section id="book" className="bg-white py-20 md:py-28">
       <div className="mx-auto grid max-w-[1240px] items-start gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
         <div className="lg:sticky lg:top-28">
-          <SectionHeader eyebrow="Plan your occasion" title="Hold the estate for your day" />
+          <SectionHeader title="Hold the estate for your day" />
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-md text-base leading-relaxed text-olive/70">
               An 8-hour social, or a 24-hour stay. Pick a date, tell us what

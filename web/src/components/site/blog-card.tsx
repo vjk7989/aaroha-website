@@ -12,7 +12,7 @@ export function BlogCard({ post }: { post: Post }) {
           alt={post.imageAlt}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="object-cover transition duration-500 group-hover:scale-[1.04]"
+          className="object-cover"
         />
       </div>
       <p className="mt-5 font-sans text-xs text-olive/60">
@@ -26,9 +26,9 @@ export function BlogCard({ post }: { post: Post }) {
         {" • "}
         {post.readingMinutes} min read
       </p>
-      <h3 className="mt-2 font-display text-xl leading-snug text-olive">{post.title}</h3>
+      <h3 className="mt-2 font-display text-xl leading-snug text-olive underline-offset-4 group-hover:underline">{post.title}</h3>
       <p className="mt-2 font-sans text-sm leading-relaxed text-olive/70">{post.description}</p>
-      <span className="mt-3 inline-block font-sans text-sm font-medium text-gold">
+      <span className="mt-3 inline-block font-sans text-sm font-medium text-gold-ink">
         Read the article
       </span>
     </Link>

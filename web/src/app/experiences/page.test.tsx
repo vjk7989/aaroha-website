@@ -139,11 +139,18 @@ describe("experiences/[slug] page", () => {
     }
   });
 
-  it.each(slugs)('%s: hero card shows "Experience 0N" and the format pill', async (slug) => {
+  it.each(slugs)("%s: hero shows the h1 and the format pill, with no \"Experience 0N\" eyebrow (ADR-16)", async (slug) => {
     const e = getExperience(slug)!;
     await renderPage(slug);
-    expect(screen.getByText(`Experience ${e.number}`)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: e.title })).toBeInTheDocument();
     expect(screen.getAllByText(e.format).length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText(`Experience ${e.number}`)).toBeNull();
+  });
+
+  it.each(slugs)('%s: format string joins options with "or", never a middle dot (ADR-16)', (slug) => {
+    const e = getExperience(slug)!;
+    expect(e.format).not.toContain("\u00b7");
+    expect(e.format).not.toMatch(/\s[\u2013\u2014]\s?|\u2014/);
   });
 
   it("weddings: renders the timeline steps", async () => {
@@ -220,6 +227,6 @@ describe("experiences/[slug] page", () => {
     await renderPage("wellness");
     expect(screen.getAllByText("Prithvi")).toHaveLength(2);
     expect(screen.getByRole("heading", { level: 2, name: "Wellness programmes." })).toBeInTheDocument();
-    expect(screen.getByText(/60-minute session — single element/)).toBeInTheDocument();
+    expect(screen.getByText(/60-minute session: single element/)).toBeInTheDocument();
   });
 });

@@ -32,7 +32,7 @@ function WhatsAppGlyph({ className }: { className?: string }) {
 }
 
 const fieldLabel =
-  "block text-[11px] font-medium uppercase tracking-[0.2em] text-olive/70";
+  "block text-xs font-medium text-olive/70";
 const selectClass =
   "mt-2 h-11 w-full rounded-xl border border-line bg-white px-4 text-sm text-olive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 
@@ -66,9 +66,9 @@ export function BookingForm() {
       : []),
   ];
 
-  const summary = `${fmt === "stay" ? site.formats.stay : site.formats.social} \u00b7 ${
+  const summary = `${fmt === "stay" ? site.formats.stay : site.formats.social}, ${
     date ? dateLabel : "date flexible"
-  } \u00b7 ${guests} ${guests === 1 ? "guest" : "guests"}`;
+  }, ${guests} ${guests === 1 ? "guest" : "guests"}`;
 
   return (
     <div className="space-y-6">
@@ -215,7 +215,7 @@ export function BookingForm() {
           </div>
         </div>
         <p className="mt-2 text-xs text-olive/70">
-          More than {MAX_GUESTS}? Message us &mdash; we&apos;ll plan it with you.
+          More than {MAX_GUESTS}? Message us and we&apos;ll plan it with you.
         </p>
       </div>
 

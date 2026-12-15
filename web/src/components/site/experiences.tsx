@@ -5,7 +5,7 @@ import { Reveal } from "@/components/site/reveal";
 import { experiences } from "@/lib/experiences";
 
 function excerpt(s: string) {
-  const first = s.split(/(?<=[.—])\s/)[0];
+  const first = s.split(/(?<=.)\s/)[0];
   return first.length > 140 ? `${first.slice(0, 137).trimEnd()}…` : first;
 }
 
@@ -15,7 +15,6 @@ export function Experiences() {
       <div className="mx-auto grid max-w-[1240px] gap-12 px-5 md:grid-cols-[5fr_7fr] md:gap-16 md:px-8">
         <div className="md:sticky md:top-28 md:self-start">
           <SectionHeader
-            eyebrow="Experiences"
             title="Four ways to hold time here"
             kicker="Each shaped by the same estate, told a different way."
           />
@@ -37,11 +36,11 @@ export function Experiences() {
                 href={`/experiences/${e.slug}/`}
                 className="group flex gap-6 rounded-[20px] border border-line bg-white p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-md md:p-8"
               >
-                <span className="pt-1.5 font-sans text-xs tabular-nums text-gold">{e.number}</span>
+                <span className="pt-1.5 font-sans text-xs tabular-nums text-gold-ink">{e.number}</span>
                 <div className="flex-1">
                   <h3 className="font-display text-2xl text-olive">{e.title}</h3>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-olive/70">{excerpt(e.story)}</p>
-                  <p className="mt-4 font-sans text-[11px] uppercase tracking-[0.2em] text-olive/60">
+                  <p className="mt-4 font-sans text-xs text-olive/60">
                     {e.format}
                   </p>
                 </div>

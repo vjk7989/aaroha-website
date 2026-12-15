@@ -20,7 +20,6 @@ export default function BlogIndex() {
       <Nav />
       <main>
         <PageHero
-          eyebrow="Journal"
           title="Notes from the estate"
           description="Slow, practical guides for the occasions we host."
         />

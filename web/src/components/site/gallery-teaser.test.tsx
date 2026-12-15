@@ -28,9 +28,9 @@ describe("GalleryTeaser", () => {
     expect(screen.queryByRole("button", { name: `View photo: ${gallery[6].alt}` })).toBeNull();
   });
 
-  it('shows the eyebrow "Gallery" and h2 "Moments at Aaroha"', () => {
+  it('shows h2 "Moments at Aaroha" with no "Gallery" eyebrow (ADR-16)', () => {
     render(<GalleryTeaser />);
-    expect(screen.getByText("Gallery")).toBeInTheDocument();
+    expect(screen.queryByText("Gallery")).toBeNull();
     const h2s = screen.getAllByRole("heading", { level: 2 });
     expect(h2s).toHaveLength(1);
     expect(h2s[0]).toHaveTextContent("Moments at Aaroha");
