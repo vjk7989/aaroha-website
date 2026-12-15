@@ -39,9 +39,9 @@ function articleLinks() {
 }
 
 describe("JournalTeaser", () => {
-  it('renders the eyebrow "Journal" and one h2 "Notes from the estate"', () => {
+  it('renders one h2 "Notes from the estate" with no "Journal" eyebrow (ADR-16)', () => {
     render(<JournalTeaser />);
-    expect(screen.getByText("Journal")).toBeInTheDocument();
+    expect(screen.queryByText("Journal")).toBeNull();
     const h2s = screen.getAllByRole("heading", { level: 2 });
     expect(h2s).toHaveLength(1);
     expect(h2s[0]).toHaveTextContent("Notes from the estate");

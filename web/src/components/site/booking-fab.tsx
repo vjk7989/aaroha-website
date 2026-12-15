@@ -42,13 +42,13 @@ export function BookingFab() {
         </SheetHeader>
         <div className="space-y-6 px-4 pb-6">
           <div>
-            <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-olive/70">
+            <h3 className="text-xs font-medium text-olive/70">
               How booking works
             </h3>
             <ol className="mt-3 space-y-2 text-sm text-olive">
               {steps.map((s, i) => (
                 <li key={s} className="rounded-xl border border-line bg-cream px-4 py-3">
-                  <span className="mr-2 font-display tabular-nums text-gold">
+                  <span className="mr-2 font-display tabular-nums text-gold-ink">
                     {i + 1}
                   </span>
                   {s}

@@ -7,7 +7,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="group relative flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg ring-4 ring-white/70 transition-transform hover:scale-110"
+      className="group relative flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg ring-4 ring-white/70 transition-transform hover:scale-110"
     >
       <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-full bg-olive px-3 py-1.5 text-xs text-cream opacity-0 transition-opacity group-hover:opacity-100 md:block">
         Chat on WhatsApp

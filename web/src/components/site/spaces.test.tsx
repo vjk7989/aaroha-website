@@ -26,9 +26,9 @@ describe("Spaces", () => {
     expect(container.querySelector("section")).toHaveAttribute("id", "estate");
   });
 
-  it('renders the eyebrow "The estate" and one h2 "Everything within the gate."', () => {
+  it('renders one h2 "Everything within the gate." with no "The estate" eyebrow (ADR-16)', () => {
     render(<Spaces />);
-    expect(screen.getByText("The estate")).toBeInTheDocument();
+    expect(screen.queryByText("The estate")).toBeNull();
     const h2s = screen.getAllByRole("heading", { level: 2 });
     expect(h2s).toHaveLength(1);
     expect(h2s[0]).toHaveTextContent("Everything within the gate.");

@@ -70,8 +70,8 @@ describe("Contact page", () => {
 
   it("lists 3 steps in order with their numbers", () => {
     render(<ContactPage />);
-    const howItWorks = screen.getByRole("heading", { level: 2, name: "How it works" });
-    const ol = howItWorks.parentElement!.querySelector("ol")!;
+    const steps = screen.getByRole("heading", { level: 2, name: "Three steps to your date" });
+    const ol = steps.parentElement!.querySelector("ol")!;
     const titles = within(ol)
       .getAllByRole("heading", { level: 3 })
       .map((h) => h.textContent);

@@ -14,7 +14,7 @@ export function Faq() {
     <section id="faq" className="bg-cream py-20 md:py-28">
       <div className="mx-auto grid max-w-[1240px] gap-12 px-5 md:px-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeader eyebrow="Good to know" title="Questions, answered" />
+          <SectionHeader title="Questions, answered" />
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-sm text-base leading-relaxed text-olive/70">
               Something we haven&apos;t covered? Message us on{" "}
@@ -22,7 +22,7 @@ export function Faq() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-olive underline decoration-gold underline-offset-4 hover:text-gold"
+                className="text-olive underline decoration-gold underline-offset-4 hover:text-gold-ink"
               >
                 WhatsApp
               </a>{" "}
@@ -38,7 +38,7 @@ export function Faq() {
                 value={`faq-${i}`}
                 className="rounded-[16px] border border-line bg-white px-6 last:border-b"
               >
-                <AccordionTrigger className="text-left font-display text-base text-olive hover:text-gold hover:no-underline md:text-lg">
+                <AccordionTrigger className="text-left font-display text-base text-olive hover:text-gold-ink hover:no-underline md:text-lg">
                   {f.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-base leading-relaxed text-olive/70">

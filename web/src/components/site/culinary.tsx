@@ -39,11 +39,7 @@ export function Culinary() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25" />
           <Reveal className="relative max-w-md">
-            <div className="flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-white/80">
-              <span className="size-1.5 rounded-full bg-gold" />
-              Culinary
-            </div>
-            <h2 className="mt-5 font-display text-4xl leading-[1.05] tracking-[-0.01em] text-white md:text-[56px]">
+            <h2 className="font-display text-4xl leading-[1.05] tracking-[-0.01em] text-white md:text-[56px]">
               South &amp; North.
             </h2>
             <p className="mt-4 font-sans text-[15px] leading-relaxed text-white/80">
@@ -58,8 +54,8 @@ export function Culinary() {
           <div className="relative grid gap-4 sm:grid-cols-2 md:max-w-xl">
             {menus.map((m, i) => (
               <Reveal key={m.title} delay={i * 0.08}>
-                <article className="h-full rounded-2xl border border-white/30 bg-white/10 p-5 backdrop-blur-md">
-                  <span className="font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold">
+                <article className="h-full rounded-2xl border border-white/15 bg-kaala/45 p-5">
+                  <span className="font-sans text-xs font-medium text-gold">
                     {m.tag}
                   </span>
                   <h3 className="mt-2 font-serif text-lg italic text-white">{m.title}</h3>

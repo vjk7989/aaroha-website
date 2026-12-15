@@ -20,12 +20,11 @@ export function WellnessElements() {
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <SectionHeader
           align="center"
-          eyebrow="Wellness"
           title="Five elements, held by a practitioner."
         />
         <Reveal>
           <p className="mx-auto mt-6 max-w-2xl text-center font-sans text-[15px] leading-relaxed text-olive/70">
-            A descent inward, and a rise back out — Aaroha&apos;s wellness journey moves the body
+            A descent inward, and a rise back out. Aaroha&apos;s wellness journey moves the body
             through five elements, from breath to earth to fire, each held by a practitioner
             rather than left self-guided.
           </p>
@@ -37,12 +36,12 @@ export function WellnessElements() {
               <Reveal key={el.title} delay={(i % 3) * 0.08}>
                 <article className="h-full rounded-[20px] border border-line bg-white p-7">
                   <div className="flex items-center justify-between">
-                    <span className="flex size-9 items-center justify-center rounded-full bg-gold/15 font-sans text-xs tabular-nums text-gold">
+                    <span className="flex size-9 items-center justify-center rounded-full bg-gold/15 font-sans text-xs tabular-nums text-gold-ink">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <Icon className="size-5 text-gold" aria-hidden />
                   </div>
-                  <p className="mt-8 font-serif text-xl italic text-gold">{el.sanskrit}</p>
+                  <p className="mt-8 font-serif text-xl italic text-gold-ink">{el.sanskrit}</p>
                   <h3 className="mt-1 font-display text-xl text-olive">{el.title}</h3>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-olive/70">{el.line}</p>
                 </article>

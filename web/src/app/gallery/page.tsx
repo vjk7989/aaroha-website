@@ -22,7 +22,6 @@ export default function GalleryPage() {
       <Nav />
       <main>
         <PageHero
-          eyebrow="Gallery"
           title="Photos of the estate"
           description="Lawn, hall, pool and terrace, held in golden-hour light above the forest."
           image="/images/estate-garden-path.jpg"
@@ -37,7 +36,7 @@ export default function GalleryPage() {
                 href={whatsappLink("Hi Aaroha, I'd like to share my photos from our occasion.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-olive underline decoration-gold underline-offset-4 hover:text-gold"
+                className="text-olive underline decoration-gold underline-offset-4 hover:text-gold-ink"
               >
                 WhatsApp
               </a>{" "}

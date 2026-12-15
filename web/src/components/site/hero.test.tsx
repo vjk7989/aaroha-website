@@ -16,9 +16,14 @@ describe("Hero", () => {
     expect(h1s[0].textContent?.trim()).toMatch(/^an ascent into togetherness$/i);
   });
 
-  it('renders the eyebrow "Anekal · Bengaluru"', () => {
-    render(<Hero />);
-    expect(screen.getByText(/Anekal\s*·\s*Bengaluru/)).toBeInTheDocument();
+  it('has no eyebrow: the sub ends "share one address in Anekal, Bengaluru." (ADR-16)', () => {
+    const { container } = render(<Hero />);
+    const sub = screen.getByText(/22,000 sq\. ft\./);
+    expect(sub.textContent!.replace(/\s+/g, " ").trim()).toMatch(
+      /share one address in Anekal, Bengaluru\.$/,
+    );
+    expect(container.textContent).not.toContain("\u00b7");
+    expect(screen.queryByText(/Anekal\s*·\s*Bengaluru/)).toBeNull();
   });
 
   it('renders the sub line mentioning "22,000 sq. ft."', () => {
@@ -54,7 +59,7 @@ describe("Hero", () => {
     expect(explore).toHaveAttribute("data-size", "pill");
   });
 
-  it("renders exactly 3 glass mini cards: Celebrations, Weddings, Offsites", () => {
+  it("renders exactly 3 solid translucent mini cards (no blur): Celebrations, Weddings, Offsites", () => {
     const { container } = render(<Hero />);
     const cards = Array.from(container.querySelectorAll("li"));
     expect(cards).toHaveLength(3);
@@ -67,7 +72,10 @@ describe("Hero", () => {
     expect(cards[2]).toHaveTextContent("03");
     expect(cards[2]).toHaveTextContent("Offsites");
     expect(cards[2]).toHaveTextContent("Up to 50 guests");
-    cards.forEach((c) => expect(c).toHaveClass("backdrop-blur", "bg-white/10"));
+    cards.forEach((c) => {
+      expect(c).toHaveClass("bg-kaala/45", "border-white/15");
+      expect(c.className).not.toMatch(/backdrop-blur/);
+    });
   });
 
   it("hides the glass cards below md", () => {

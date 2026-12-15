@@ -3,7 +3,7 @@ import { Logo } from "@/components/site/logo";
 import { navLinks, site } from "@/lib/site";
 import { whatsappLink } from "@/lib/whatsapp";
 
-const heading = "text-[11px] font-medium uppercase tracking-[0.2em] text-olive/60";
+const heading = "text-xs font-medium text-olive/60";
 
 export function Footer() {
   return (

@@ -48,17 +48,6 @@ const pillOutline =
   "inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-6 font-sans text-[13px] font-medium text-olive transition hover:border-olive";
 const wrap = "mx-auto max-w-[1240px] px-5 md:px-8";
 
-function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return (
-    <div
-      className={`flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/80" : "text-olive/70"}`}
-    >
-      <span className="size-1.5 rounded-full bg-gold" />
-      {children}
-    </div>
-  );
-}
-
 function Rows({ items }: { items: string[] }) {
   return (
     <ul className="mt-3 divide-y divide-line border-y border-line">
@@ -97,11 +86,10 @@ export default async function ExperiencePage({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10" />
           <div className="relative w-full p-6 md:p-12">
-            <Eyebrow light>Experience {e.number}</Eyebrow>
-            <h1 className="mt-5 max-w-[18ch] font-display text-5xl leading-[1.05] tracking-[-0.01em] text-white md:text-[72px]">
+            <h1 className="max-w-[18ch] font-display text-5xl leading-[1.05] tracking-[-0.01em] text-white md:text-[72px]">
               {e.title}
             </h1>
-            <span className="mt-6 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-2 font-sans text-[13px] text-white backdrop-blur-md">
+            <span className="mt-6 inline-block rounded-full border border-white/15 bg-kaala/45 px-4 py-2 font-sans text-[13px] text-white">
               {e.format}
             </span>
           </div>
@@ -137,10 +125,10 @@ export default async function ExperiencePage({
               {e.timeline.map((t, i) => (
                 <Reveal key={t.time} delay={i * 0.08}>
                   <div className="h-full rounded-[20px] border border-line bg-white p-7">
-                    <span className="flex size-9 items-center justify-center rounded-full bg-gold/15 font-sans text-xs tabular-nums text-gold">
+                    <span className="flex size-9 items-center justify-center rounded-full bg-gold/15 font-sans text-xs tabular-nums text-gold-ink">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <p className="mt-8 font-sans text-[11px] uppercase tracking-[0.2em] text-olive/60">
+                    <p className="mt-8 font-sans text-xs text-olive/60">
                       {t.time}
                     </p>
                     <h3 className="mt-2 font-display text-xl text-olive">{t.title}</h3>
@@ -241,8 +229,7 @@ export default async function ExperiencePage({
 
         <section className="bg-white py-20">
           <div className={wrap}>
-            <Eyebrow>Keep exploring</Eyebrow>
-            <h2 className="mt-5 font-display text-4xl leading-[1.05] tracking-[-0.01em] text-olive md:text-[56px]">
+            <h2 className="font-display text-4xl leading-[1.05] tracking-[-0.01em] text-olive md:text-[56px]">
               Other experiences
             </h2>
             <div className="mt-10 grid gap-8 md:grid-cols-3">
@@ -254,13 +241,13 @@ export default async function ExperiencePage({
                       alt={`${o.title} at Aaroha estate`}
                       fill
                       sizes="(min-width: 768px) 400px, 100vw"
-                      className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                      className="object-cover"
                     />
                   </div>
-                  <p className="mt-5 font-sans text-[11px] uppercase tracking-[0.2em] text-olive/60">
-                    {o.number} · {o.format}
+                  <p className="mt-5 font-sans text-xs text-olive/60">
+                    {o.number}: {o.format}
                   </p>
-                  <h3 className="mt-1 font-display text-[22px] text-olive">{o.title}</h3>
+                  <h3 className="mt-1 font-display text-[22px] text-olive underline-offset-4 group-hover:underline">{o.title}</h3>
                 </Link>
               ))}
             </div>

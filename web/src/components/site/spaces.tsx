@@ -20,7 +20,7 @@ export function Spaces() {
       <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <SectionHeader eyebrow="The estate" title="Everything within the gate." />
+            <SectionHeader title="Everything within the gate." />
             <p className="mt-5 max-w-xl font-sans text-[15px] leading-relaxed text-olive/70">
               Half an acre above a deep forest valley: a hall, a lawn, a pool, a machan and three
               bedrooms, all yours for the day.
@@ -44,15 +44,15 @@ export function Spaces() {
                     alt={`${s.title} at Aaroha`}
                     fill
                     sizes="(min-width: 768px) 600px, 100vw"
-                    className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                    className="object-cover"
                   />
-                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 font-sans text-[11px] text-olive">
+                  <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 font-sans text-xs text-olive">
                     <span className="size-1.5 rounded-full bg-gold" />
                     {s.tag}
                   </span>
                 </div>
-                <p className="mt-5 font-sans text-[11px] uppercase tracking-[0.2em] text-olive/60">{s.meta}</p>
-                <h3 className="mt-1 font-display text-[22px] text-olive">{s.title}</h3>
+                <p className="mt-5 font-sans text-xs text-olive/60">{s.meta}</p>
+                <h3 className="mt-1 font-display text-[22px] text-olive underline-offset-4 group-hover:underline">{s.title}</h3>
                 <p className="mt-2 font-sans text-sm text-olive/70">{s.line}</p>
               </article>
             </Reveal>

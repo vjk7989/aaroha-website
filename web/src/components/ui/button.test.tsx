@@ -25,11 +25,12 @@ describe("Button (layout v2 variants)", () => {
     expect(b).not.toHaveClass("bg-olive");
   });
 
-  it('renders the "glass" variant with white/10 bg, white/30 border and blur', () => {
+  it('renders the "glass" variant as solid translucent kaala/45 with a white/15 border and no blur (ADR-16)', () => {
     render(<Button variant="glass">G</Button>);
     const b = screen.getByRole("button");
     expect(b).toHaveAttribute("data-variant", "glass");
-    expect(b).toHaveClass("bg-white/10", "border-white/30", "backdrop-blur", "text-white");
+    expect(b).toHaveClass("bg-kaala/45", "border-white/15", "text-white");
+    expect(b.className).not.toMatch(/backdrop-blur/);
   });
 
   it('renders the "pill" size fully rounded at 13px medium', () => {
