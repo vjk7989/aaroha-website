@@ -21,5 +21,5 @@ App dir: `D:\nakshathra-website\web`. Spec: `design-spec.md`. Gate: `npm run lin
 - T6 · D1 · assemble home page.tsx in spec order + anchors; run full gate (green: gate-1 + 236/236 ×2) [x]
 
 ## Phase 3: deploy + verify
-- T8 · D1 · GitHub Pages: static export config, basePath for images, Actions deploy workflow; orchestrator creates repo + pushes (T8-f1 asset slash fixed, 19/19; repo created + Pages enabled (workflow); push after gate) [.]
-- T7 · visual check in a browser (desktop + mobile widths), fix pass [ ]
+- T8 · D1 · GitHub Pages: static export config, basePath for images, Actions deploy workflow; orchestrator creates repo + pushes (deployed: Actions run success, live 200) [x]
+- T7 · visual check in a browser (desktop + mobile widths), fix pass (desktop/mobile/contact screenshots checked) [x]
