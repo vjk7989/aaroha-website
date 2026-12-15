@@ -1,3 +1,10 @@
+# Hand-off 2026-12-15 (Phase 9 done: Struxora layout v2 LIVE)
+State: https://vjk7989.github.io/aaroha-website/ shows the Struxora layout with the Aaroha skin (ADR-15). Gate: 677/677 x2, lint 0 errors, build OK. The old /nakshathra-website/ URL returns 404 (repo renamed, ADR-14).
+In flight: none.
+Open/minor: footer column order differs from the spec (Visit·Bookings·Follow·Explore); the wellness H2 has no full stop vs the spec. User inputs pending: real reviews/photos, Instagram URL, booked dates.
+Gotchas: npm --cache D:\Caches\npm; D: ~1.8 GB free; the dev server was killed for low memory: preview via a static copy of out/ + python http.server; playwright-core scripts must live in scratchpad/shots to resolve.
+
+## Previous
 # Hand-off 2026-12-15 (Phase 9: Struxora layout v2 in progress)
 State: Repo renamed → vjk7989/aaroha-website; live https://vjk7989.github.io/aaroha-website/ (c9f38e7, PDF-slide look). The user asked for the Struxora structure with the Aaroha skin (ADR-15, design-spec "Layout v2").
 In flight: L1 (D1 core sections + page.tsx), L2 (D2 experiences/spaces/wellness/culinary/experience pages), L3 (D3 gallery/testimonials/journal teaser/faq/booking/FABs/inner pages).

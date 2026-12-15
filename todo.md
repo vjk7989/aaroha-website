@@ -59,4 +59,5 @@ App dir: `D:\nakshathra-website\web`. Spec: `design-spec.md`. Gate: `npm run lin
 - L1 · D1 · globals (white page), SectionHeader (dot eyebrow, natural-case Cinzel), Button primary=olive + pill/glass, PageHero; nav, hero (inset card + glass cards), numbers, about split (the-name), final CTA, footer (giant wordmark); delete setting/invitation/estate-amenities; page.tsx order (done) [x]
 - L2 · D2 · experiences list (sticky header + numbered cards), spaces grid (new), wellness centered cards, culinary image band; experience detail pages restyle (done) [x]
 - L3 · D3 · gallery teaser/grid header, testimonials, journal teaser (new), FAQ 2-col, booking 2-col, FABs restyle; contact/gallery/blog pages → PageHero + Struxora cards (done) [x]
-- L4 · tests (Opus) → Haiku gate → deploy → screenshots (gate green: 677/677 x2, lint 0 errors, build OK; deploying) [.]
+- L4 · tests (Opus) → Haiku gate → deploy → screenshots (deployed c905846 + mobile h1 fix; live verified) [x]
+- L5 · D1 · footer column order Explore·Bookings·Follow·Visit + wellness H2 full stop (user request) [.]
