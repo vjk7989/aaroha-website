@@ -23,3 +23,6 @@ App dir: `D:\nakshathra-website\web`. Spec: `design-spec.md`. Gate: `npm run lin
 ## Phase 3: deploy + verify
 - T8 · D1 · GitHub Pages: static export config, basePath for images, Actions deploy workflow; orchestrator creates repo + pushes (deployed: Actions run success, live 200) [x]
 - T7 · visual check in a browser (desktop + mobile widths), fix pass (desktop/mobile/contact screenshots checked) [x]
+
+## Phase 4: polish
+- T9 · D4 · remove AI sparkle watermarks from hero-villa.jpg (2) and space-atrium.jpg (1–2) via alpha-inversion + edge inpaint (verified 1×/3×) [x]
