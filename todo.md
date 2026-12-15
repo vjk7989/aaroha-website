@@ -68,4 +68,4 @@ App dir: `D:\nakshathra-website\web`. Spec: `design-spec.md`. Gate: `npm run lin
 
 ## Phase 11: AEO fixes (user request 2026-12-16; ADR-17)
 - E1 · D1 · brand-first opening lines, JSON-LD/llms disambiguation, pricing + 3 buyer-words FAQs (done incl. E1-f1/f2) [x]
-- E2 · tests (Opus) → Haiku gate (maxWorkers=2) → push → live check (781+ tests, targeted green; pushed for CI gate) [.]
+- E2 · tests (Opus) → Haiku gate (maxWorkers=2) → push → live check (cc545b5; CI green; live verified) [x]
