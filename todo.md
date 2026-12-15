@@ -64,4 +64,4 @@ App dir: `D:\nakshathra-website\web`. Spec: `design-spec.md`. Gate: `npm run lin
 
 ## Phase 10: Hallmark polish (user request 2026-12-15; ADR-16)
 - H1 · D1 · fix all Hallmark Floor findings + cheap Reflex items (list in brief) (done) [x]
-- H2 · tests (Opus) → sloplint re-run → Haiku gate (maxWorkers=2) → deploy → screenshots (deployed f11b71a; live check found H1-f2 excerpt regression; fixing) [.]
+- H2 · tests (Opus) → sloplint re-run → Haiku gate (maxWorkers=2) → deploy → screenshots (f11b71a + excerpt fix 3227300; CI green; live verified) [x]
