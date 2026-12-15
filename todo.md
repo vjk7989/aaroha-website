@@ -45,9 +45,12 @@ App dir: `D:\nakshathra-website\web`. Spec: `design-spec.md`. Gate: `npm run lin
 ## Phase 7: Aaroha rebuild (user request 2026-12-15; ADR-13)
 - A0 · orchestrator · extract PDF text/images; install 23 photos + 4 logo files; design-spec + keyword map rewritten [x]
 - A1 · D1 · foundation: tokens + fonts (Cinzel/Playfair/Inter), site.ts Aaroha facts (no email), Logo (image wordmark), SectionHeader + button restyle, icon (non-test tsc clean; old tests to be rewritten) [x]
-- A2 · D1 · home sections: nav, hero, the-name, setting stats, invitation, estate amenities, final CTA, footer; delete Nakshatra-only sections (115 tests green; llms case owned by A4 writer; full gate pending) [.]
-- A3 · D2 · experiences: lib/experiences.ts, home experiences cards, /experiences/[slug] pages, wellness elements, services directory, culinary (112 tests green; full gate pending) [.]
-- A4 · D3 · booking (format/date/occasion/guests/time → WhatsApp), booking panel copy, contact page (WhatsApp, no email), SEO: metadata, JSON-LD, FAQ, llms.txt, sitemap/robots, icon (143 tests green; full gate pending) [.]
-- A5 · D2 · journal: 5 Aaroha posts per keyword map + /blog pages (deps A3) (A5-f1 fixed, 65/65; full gate pending) [.]
-- A6 · D1 · gallery data (23 photos), testimonials placeholders, page.tsx assembly, nav links (deps A2, A3, A4) (A6-f1 fixed, 11/11; full gate pending) [.]
-- A7 · tests (Opus writers per task) → Haiku gate → deploy → screenshots (Haiku gate running) [.]
+- A2 · D1 · home sections: nav, hero, the-name, setting stats, invitation, estate amenities, final CTA, footer; delete Nakshatra-only sections (035311c) [x]
+- A3 · D2 · experiences: lib/experiences.ts, home experiences cards, /experiences/[slug] pages, wellness elements, services directory, culinary (035311c) [x]
+- A4 · D3 · booking (format/date/occasion/guests/time → WhatsApp), booking panel copy, contact page (WhatsApp, no email), SEO: metadata, JSON-LD, FAQ, llms.txt, sitemap/robots, icon (035311c) [x]
+- A5 · D2 · journal: 5 Aaroha posts per keyword map + /blog pages (deps A3) (035311c) [x]
+- A6 · D1 · gallery data (23 photos), testimonials placeholders, page.tsx assembly, nav links (deps A2, A3, A4) (035311c) [x]
+- A7 · tests (Opus writers per task) → Haiku gate → deploy → screenshots (gate green 622/622 x2, build OK; deployed 035311c; live verified) [x]
+
+## Phase 8: repo rename (user request 2026-12-15; ADR-14)
+- R1 · orchestrator · basePath/siteUrl/llms/tests → aaroha-website; gate; gh repo rename; remote; push; verify live (gate running) [.]

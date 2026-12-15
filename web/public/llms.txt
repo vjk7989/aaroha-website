@@ -15,15 +15,15 @@ Aaroha is a private event estate in Anekal, on the southern edge of Bengaluru, I
 
 ## Experiences
 
-- [Celebrations](https://vjk7989.github.io/nakshathra-website/experiences/celebrations/): birthdays, baby showers, anniversaries and milestones
-- [Weddings & Engagements](https://vjk7989.github.io/nakshathra-website/experiences/weddings/): intimate weddings, haldi, mehendi and engagements
-- [Corporate & Teams](https://vjk7989.github.io/nakshathra-website/experiences/corporate/): offsites and team building
-- [Wellness](https://vjk7989.github.io/nakshathra-website/experiences/wellness/): sound healing, meditation and mud baths
+- [Celebrations](https://vjk7989.github.io/aaroha-website/experiences/celebrations/): birthdays, baby showers, anniversaries and milestones
+- [Weddings & Engagements](https://vjk7989.github.io/aaroha-website/experiences/weddings/): intimate weddings, haldi, mehendi and engagements
+- [Corporate & Teams](https://vjk7989.github.io/aaroha-website/experiences/corporate/): offsites and team building
+- [Wellness](https://vjk7989.github.io/aaroha-website/experiences/wellness/): sound healing, meditation and mud baths
 
 ## Pages
 
-- [Home](https://vjk7989.github.io/nakshathra-website/): the estate, experiences, booking and FAQ
-- [Gallery](https://vjk7989.github.io/nakshathra-website/gallery/): photos of the estate
-- [Journal](https://vjk7989.github.io/nakshathra-website/blog/): planning guides
-- [Contact & Bookings](https://vjk7989.github.io/nakshathra-website/contact/): WhatsApp, phone and enquiry form
-- [FAQ](https://vjk7989.github.io/nakshathra-website/#faq): common questions answered
+- [Home](https://vjk7989.github.io/aaroha-website/): the estate, experiences, booking and FAQ
+- [Gallery](https://vjk7989.github.io/aaroha-website/gallery/): photos of the estate
+- [Journal](https://vjk7989.github.io/aaroha-website/blog/): planning guides
+- [Contact & Bookings](https://vjk7989.github.io/aaroha-website/contact/): WhatsApp, phone and enquiry form
+- [FAQ](https://vjk7989.github.io/aaroha-website/#faq): common questions answered

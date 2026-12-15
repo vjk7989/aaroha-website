@@ -1,3 +1,10 @@
+# Hand-off 2026-12-15 (Aaroha LIVE)
+State: Aaroha site deployed at https://vjk7989.github.io/nakshathra-website/ (commit 035311c, Actions green). Gate: lint 0 errors, tsc clean, vitest 622/622 twice, build 18 pages. Nakshatra work archived on branch nakshatra-archive.
+In flight: none.
+Next (user input needed): real guest reviews/photos (testimonials.ts is empty by design, ADR-11), Instagram URL (site.ts socials "#"), optional repo rename (changes basePath + siteUrl), real booked dates in lib/availability.ts.
+Gotchas: npm needs --cache D:\Caches\npm; D: ~1.8 GB free; next build type-checks tests; under vitest next/link drops trailing slashes.
+
+## Previous
 # Hand-off 2026-12-15 (Aaroha rebuild in progress)
 State: The user switched the site to AAROHA (PDF brand guide) and chose to replace Nakshatra in the same repo/URL (ADR-13). Nakshatra WIP is archived on branch nakshatra-archive (c54ae93, pushed). Local main = c54ae93 + Aaroha assets (not pushed). Live site still shows Nakshatra (973ecd3).
 In flight: A1 foundation → new lean-developer.

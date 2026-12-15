@@ -9,7 +9,7 @@ vi.mock("next/font/google", () => {
 
 describe("seo helpers", () => {
   it("siteUrl is the GitHub Pages base with no trailing slash", () => {
-    expect(siteUrl).toBe("https://vjk7989.github.io/nakshathra-website");
+    expect(siteUrl).toBe("https://vjk7989.github.io/aaroha-website");
     expect(siteUrl.endsWith("/")).toBe(false);
   });
 
