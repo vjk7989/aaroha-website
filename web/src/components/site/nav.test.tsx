@@ -9,14 +9,13 @@ vi.mock("next/navigation", () => ({
 }));
 
 import { Nav } from "@/components/site/nav";
+import { navLinks } from "@/lib/site";
 
-const expectedLinks = [
-  ["Retreat", "/#retreat"],
-  ["Experiences", "/#experiences"],
-  ["Kitchen", "/#kitchen"],
-  ["Location", "/#location"],
-  ["Contact", "/contact"],
-] as const;
+// Source of truth is navLinks; the literal list is pinned in src/lib/site.test.ts.
+// next/link strips a non-root trailing slash from the pathname when __NEXT_TRAILING_SLASH
+// is unset (as under vitest; the build sets it from next.config trailingSlash).
+const renderedHref = (href: string) => href.replace(/(.)\/(?=[?#]|$)/, "$1");
+const expectedLinks = navLinks.map((l) => [l.label, renderedHref(l.href)] as const);
 
 function setScrollY(y: number) {
   Object.defineProperty(window, "scrollY", { value: y, configurable: true, writable: true });
@@ -111,7 +110,16 @@ describe("Nav", () => {
     render(<Nav />);
     const nav = within(header()).getAllByRole("navigation")[0];
     const links = within(nav).getAllByRole("link");
+    expect(navLinks).toHaveLength(5);
     expect(links).toHaveLength(5);
+    expect(links.map((a) => a.textContent?.trim())).toEqual([
+      "Retreat",
+      "Experiences",
+      "Gallery",
+      "Kitchen",
+      "Contact",
+    ]);
+    expect(within(nav).queryByRole("link", { name: "Location" })).toBeNull();
     expectedLinks.forEach(([label, href], i) => {
       expect(links[i]).toHaveTextContent(label);
       expect(links[i]).toHaveAttribute("href", href);
@@ -137,6 +145,14 @@ describe("Nav", () => {
     for (const [label, href] of expectedLinks) {
       expect(within(dialog).getByRole("link", { name: label })).toHaveAttribute("href", href);
     }
+    expect(within(dialog).queryByRole("link", { name: "Location" })).toBeNull();
+    // nav links (in order) plus "Book a stay"
+    expect(
+      within(dialog)
+        .getAllByRole("link")
+        .map((a) => a.textContent?.trim())
+        .filter((t) => !/book a stay/i.test(t ?? "")),
+    ).toEqual(navLinks.map((l) => l.label));
     expect(within(dialog).getByRole("link", { name: /book a stay/i })).toHaveAttribute("href", "/#book");
   });
 

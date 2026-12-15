@@ -26,3 +26,18 @@ App dir: `D:\nakshathra-website\web`. Spec: `design-spec.md`. Gate: `npm run lin
 
 ## Phase 4: polish
 - T9 · D4 · remove AI sparkle watermarks from hero-villa.jpg (2) and space-atrium.jpg (1–2) via alpha-inversion + edge inpaint (verified 1×/3×) [x]
+
+## Phase 5: SEO/AEO/GEO, WhatsApp, booking panel (user request 2026-12-15)
+- T10 · D1 · site facts (phone +91 97427 22000, whatsapp 919742722000, checkIn 2:00 PM / checkOut 11:00 AM), lib/whatsapp.ts link builder, floating WhatsApp button + floating-actions container (tests 111/111 green; awaiting Haiku gate) [.]
+- T11 · D2 · availability file (booked ranges), BookingForm extracted + reused, booked dates disabled, WhatsApp-first booking request, booking-fab (floating Book button → panel with calendar, timings, booking window, legend) (tests 165 green; T11-f1 queued: ranges param seam for 2 todo cases) [.]
+- T12 · D3 · SEO/AEO/GEO: metadata (metadataBase, OG/Twitter, canonical, title template), brand icon, robots.ts + sitemap.ts (static), JSON-LD (Resort/LodgingBusiness + FAQPage + WebSite), visible FAQ section (lib/faq.ts single source), public/llms.txt, html lang en-IN, mount FloatingActions in layout (58 tests green; awaiting Haiku gate) [.]
+- T13 · D1 · add BookingFab to floating-actions; home page gets FAQ before Booking (deps T11, T12) [.]
+- T14 · gate + deploy + screenshots [ ]
+
+## Phase 6: testimonials carousel, gallery, journal (user request 2026-12-15)
+- T15 · D1 · testimonials marquee: data file (types text | google | instagram), auto-scrolling cards, pause on hover, reduced-motion fallback; only real or placeholder content, no invented reviews or ratings (testing: test-writer on it) [.]
+- T16 · D1 · gallery: lib/gallery.ts, bento grid + lightbox, /gallery page (metadata per keyword map), home GalleryTeaser (6 tiles + link) (testing: test-writer on it) [.]
+- T13 · D1 · page.tsx: FAQ + GalleryTeaser placement; BookingFab in floating-actions; navLinks + Gallery + Journal (deps T11, T12, T16) [.]
+- T17 · D2 · journal: lib/blog.ts (5 articles per seo-keyword-map.md), /blog index, /blog/[slug] static pages, per-post metadata + BlogPosting/Breadcrumb JSON-LD (deps T11 done) [.]
+- T18 · D3 · sitemap + llms.txt for gallery/blog/posts; SEO uniqueness test (titles/H1/descriptions/canonicals unique) (deps T12, T16, T17) [ ]
+- T19 · gate + deploy + screenshots [ ]

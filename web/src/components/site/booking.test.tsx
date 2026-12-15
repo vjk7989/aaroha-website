@@ -22,12 +22,27 @@ function checkInButton() {
 function checkOutButton() {
   return screen.getByRole("button", { name: /check-out/i });
 }
-function bookLink() {
-  return screen.getByRole("link", { name: /request to book/i });
+/** Secondary action: the mailto link. */
+function emailLink() {
+  return screen.getByRole("link", { name: /request by email/i });
+}
+/** Primary action: the wa.me link. */
+function waLink() {
+  return screen.getByRole("link", { name: /request on whatsapp/i });
 }
 function bodyOf(href: string) {
   const m = href.match(/[?&]body=([^&]*)/);
   return m ? decodeURIComponent(m[1]) : "";
+}
+function waTextOf(href: string) {
+  const m = href.match(/^https:\/\/wa\.me\/919742722000\?text=([^&]*)$/);
+  return m ? decodeURIComponent(m[1]) : "";
+}
+function emailBody() {
+  return bodyOf(emailLink().getAttribute("href")!);
+}
+function waText() {
+  return waTextOf(waLink().getAttribute("href")!);
 }
 /** Day button in the open calendar grid with the given day-of-month text. */
 function dayButton(grid: HTMLElement, day: number) {
@@ -67,7 +82,8 @@ describe("Booking", () => {
 
   it("defaults guests to 2 and both steppers are enabled", () => {
     render(<Booking />);
-    expect(bodyOf(bookLink().getAttribute("href")!)).toContain("Guests: 2");
+    expect(emailBody()).toContain("Guests: 2");
+    expect(waText().split("\n")).toContain("Guests: 2");
     expect(screen.getByRole("button", { name: "Increase guests" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Decrease guests" })).toBeEnabled();
   });
@@ -77,13 +93,17 @@ describe("Booking", () => {
     render(<Booking />);
     const inc = screen.getByRole("button", { name: "Increase guests" });
     for (let i = 0; i < 9; i++) await user.click(inc);
-    expect(bodyOf(bookLink().getAttribute("href")!)).toContain("Guests: 11");
+    expect(emailBody()).toContain("Guests: 11");
+    expect(waText().split("\n")).toContain("Guests: 11");
     expect(inc).toBeEnabled();
     await user.click(inc);
-    expect(bodyOf(bookLink().getAttribute("href")!)).toContain("Guests: 12");
+    expect(emailBody()).toContain("Guests: 12");
+    expect(waText().split("\n")).toContain("Guests: 12");
     expect(inc).toBeDisabled();
     await user.click(inc); // no-op when disabled
-    expect(bodyOf(bookLink().getAttribute("href")!)).toContain("Guests: 12");
+    expect(emailBody()).toContain("Guests: 12");
+    expect(waText().split("\n")).toContain("Guests: 12");
+    expect(waText()).not.toContain("Guests: 13");
   });
 
   it("decreases guests down to 1 and then disables Decrease", async () => {
@@ -91,32 +111,83 @@ describe("Booking", () => {
     render(<Booking />);
     const dec = screen.getByRole("button", { name: "Decrease guests" });
     await user.click(dec);
-    expect(bodyOf(bookLink().getAttribute("href")!)).toContain("Guests: 1");
+    expect(emailBody()).toContain("Guests: 1");
+    expect(waText().split("\n")).toContain("Guests: 1");
     expect(dec).toBeDisabled();
     await user.click(dec);
-    expect(bodyOf(bookLink().getAttribute("href")!)).toContain("Guests: 1");
-    expect(bodyOf(bookLink().getAttribute("href")!)).not.toContain("Guests: 0");
+    expect(emailBody()).toContain("Guests: 1");
+    expect(emailBody()).not.toContain("Guests: 0");
+    expect(waText().split("\n")).toContain("Guests: 1");
+    expect(waText()).not.toContain("Guests: 0");
   });
 
-  it("the Request to book link is a mailto to the stay address", () => {
+  it("the Request by email link is a mailto to the stay address", () => {
     render(<Booking />);
-    expect(bookLink().getAttribute("href")).toMatch(
+    expect(emailLink().getAttribute("href")).toMatch(
       /^mailto:stay@nakshatra\.retreat/,
     );
+  });
+
+  it("the Request on WhatsApp link is a wa.me link opening in a new tab", () => {
+    render(<Booking />);
+    const link = waLink();
+    expect(link.getAttribute("href")).toMatch(
+      /^https:\/\/wa\.me\/919742722000\?text=/,
+    );
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link.getAttribute("rel") ?? "").toMatch(/\bnoopener\b/);
+  });
+
+  it("the WhatsApp link is the primary action, before the email link", () => {
+    render(<Booking />);
+    const wa = waLink();
+    const mail = emailLink();
+    expect(
+      wa.compareDocumentPosition(mail) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    // Email link is not a new-tab link.
+    expect(mail).not.toHaveAttribute("target");
+  });
+
+  it("shows the check-in and check-out timing chips", () => {
+    render(<Booking />);
+    expect(screen.getByText("Check-in from 2:00 PM")).toBeInTheDocument();
+    expect(screen.getByText("Check-out by 11:00 AM")).toBeInTheDocument();
+  });
+
+  it("shows a calendar legend listing Available, Booked and Selected", () => {
+    render(<Booking />);
+    const legend = screen.getByText("Available").closest("ul")!;
+    expect(legend).not.toBeNull();
+    const items = within(legend)
+      .getAllByRole("listitem")
+      .map((li) => li.textContent?.trim());
+    expect(items).toEqual(["Available", "Booked", "Selected"]);
+  });
+
+  it("with no dates the WhatsApp text uses flexible wording and the timings", () => {
+    render(<Booking />);
+    const lines = waText().split("\n");
+    expect(lines).toContain("Check-in: flexible (from 2:00 PM)");
+    expect(lines).toContain("Check-out: flexible (by 11:00 AM)");
+    expect(waText()).not.toContain("Nights:");
   });
 
   it("the mailto Guests line updates when the count changes", async () => {
     const user = userEvent.setup();
     render(<Booking />);
     await user.click(screen.getByRole("button", { name: "Increase guests" }));
-    const body = bodyOf(bookLink().getAttribute("href")!);
+    const body = emailBody();
     expect(body).toContain("Guests: 3");
     expect(body).not.toContain("Guests: 2");
+    const text = waText();
+    expect(text.split("\n")).toContain("Guests: 3");
+    expect(text).not.toContain("Guests: 2");
   });
 
   it("with no dates the mailto subject says flexible dates", () => {
     render(<Booking />);
-    const href = bookLink().getAttribute("href")!;
+    const href = emailLink().getAttribute("href")!;
     const subject = decodeURIComponent(href.match(/subject=([^&]*)/)![1]);
     expect(subject).toContain("flexible dates");
   });
@@ -167,10 +238,16 @@ describe("Booking", () => {
     expect(checkOutButton()).toHaveTextContent("Thu, 18 Jun");
     expect(screen.getByText("3 nights · 2 guests")).toBeInTheDocument();
 
-    const body = bodyOf(bookLink().getAttribute("href")!);
+    const body = emailBody();
     expect(body).toContain("Check-in: 15 Jun 2026");
     expect(body).toContain("Check-out: 18 Jun 2026");
     expect(body).toContain("Nights: 3");
+
+    const lines = waText().split("\n");
+    expect(lines).toContain("Check-in: 15 Jun 2026 (from 2:00 PM)");
+    expect(lines).toContain("Check-out: 18 Jun 2026 (by 11:00 AM)");
+    expect(lines).toContain("Nights: 3");
+    expect(lines).toContain("Guests: 2");
     // Calendar closes once a full range is picked.
     await waitFor(() => expect(screen.queryByRole("grid")).toBeNull());
   });
@@ -194,6 +271,9 @@ describe("Booking", () => {
     expect(await screen.findByText("1 night · 2 guests")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Increase guests" }));
     expect(screen.getByText("1 night · 3 guests")).toBeInTheDocument();
+    const lines = waText().split("\n");
+    expect(lines).toContain("Nights: 1");
+    expect(lines).toContain("Guests: 3");
   });
 
   it("with only a check-in picked, the summary stays empty", async () => {
@@ -204,6 +284,9 @@ describe("Booking", () => {
     expect(
       screen.getByText("Select your dates to see your stay"),
     ).toBeInTheDocument();
-    expect(bodyOf(bookLink().getAttribute("href")!)).not.toContain("Nights:");
+    expect(emailBody()).not.toContain("Nights:");
+    expect(waText()).not.toContain("Nights:");
+    expect(waText().split("\n")).toContain("Check-in: 15 Jun 2026 (from 2:00 PM)");
+    expect(waText().split("\n")).toContain("Check-out: flexible (by 11:00 AM)");
   });
 });

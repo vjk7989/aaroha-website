@@ -49,9 +49,13 @@ describe("Footer", () => {
   it("renders all 5 nav links with their hrefs", () => {
     render(<Footer />);
     expect(navLinks).toHaveLength(5);
+    // next/link strips a non-root trailing slash when __NEXT_TRAILING_SLASH is unset (vitest);
+    // the build sets it from next.config trailingSlash.
+    const renderedHref = (href: string) => href.replace(/(.)\/(?=[?#]|$)/, "$1");
     for (const l of navLinks) {
-      expect(screen.getByRole("link", { name: l.label })).toHaveAttribute("href", l.href);
+      expect(screen.getByRole("link", { name: l.label })).toHaveAttribute("href", renderedHref(l.href));
     }
+    expect(screen.queryByRole("link", { name: "Location" })).toBeNull();
   });
 
   it("renders exactly the expected number of links (mail + socials + nav)", () => {

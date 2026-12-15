@@ -22,8 +22,8 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("Contact page", () => {
-  it('exports metadata.title "Contact · Nakshatra Wellness Retreat"', () => {
-    expect(metadata.title).toBe("Contact · Nakshatra Wellness Retreat");
+  it('exports metadata.title "Contact" (layout template appends " · Nakshatra Wellness Retreat")', () => {
+    expect(metadata.title).toBe("Contact");
   });
 
   it('renders exactly one h1 "Let\'s plan your stay."', () => {
