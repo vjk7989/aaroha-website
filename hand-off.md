@@ -1,3 +1,10 @@
+# Hand-off 2026-12-16 (Phase 12 done: mobile bottom tab bar + responsive LIVE)
+State: https://vjk7989.github.io/aaroha-website/ = Struxora layout + Aaroha skin + Hallmark polish (ADR-16) + AEO fixes (ADR-17) + mobile bottom tab bar/responsive pass (ADR-18, 8ca535b). Gate: lint 0 errors, tsc clean, 836/836 tests, build OK; sweep 320 to 1920 px: no overflow, all tap targets >=44px.
+In flight: none.
+Gotchas: low memory → vitest --maxWorkers=2 --testTimeout=20000, one agent at a time; npm --cache D:\Caches\npm; C: freed to ~15 GB (was 0); openaeo clone at D:\tools\openaeo (run with MSYS_NO_PATHCONV=1 and Windows paths); the `cn` npm package in components/ui is shadcn's official one (checked).
+User inputs pending: real reviews/photos, Instagram URL, booked dates, Search Console/Bing sitemap submission (or a custom domain).
+
+## Previous
 # Hand-off 2026-12-16 (Phase 10 done: Hallmark polish LIVE)
 State: https://vjk7989.github.io/aaroha-website/ = Struxora layout + Aaroha skin + Hallmark polish (ADR-16). Local gate: 712 tests (+19 excerpt cases); sloplint 0 FAIL/0 REFLEX (3 WARN: nav/dialog/sheet blur, 1 NOTE: hero 21 words). Deploys run tests+build in CI.
 In flight: none.
