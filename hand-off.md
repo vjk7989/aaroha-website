@@ -1,3 +1,11 @@
+# Hand-off 2026-12-15 (STOPPED by user mid-Phase 5/6)
+State: Live site = commit 973ecd3 (Phases 0-4). Phase 5/6 work is UNCOMMITTED in web/ and not deployed.
+Stopped mid-task: T17 journal (D2, partial files possible in src/lib/blog.ts, src/app/blog/), T13 page/nav assembly (D1, state unknown), T15/T16 tests (partial).
+Done, tests green, uncommitted: T10 WhatsApp FAB + phone; T11 booking panel + availability; T12 SEO/AEO/GEO (+f1); T15 testimonials marquee; T16 gallery.
+Pending: T11-f1 (ranges param seam), T13, T17, T18, T19 gate + deploy.
+Next step on resume: run `npx tsc --noEmit && npx vitest run` in web/ to see what the stop left behind, then finish T13, T17 and T18 and run the gate.
+
+## Previous hand-off
 # Hand-off 2026-12-15 (session 1 end)
 State: All tasks T0–T8 done. Live at https://vjk7989.github.io/nakshathra-website/ (repo vjk7989/nakshathra-website, public). First commit 1e9a5b4. Gate: lint 0 errors (14 unused-var warnings in tests), tsc clean, 236/236 vitest (×2), static export build OK.
 In flight: none

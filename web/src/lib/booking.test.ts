@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildBookingMailto, nightsBetween } from "@/lib/booking";
+import {
+  buildBookingMailto,
+  buildBookingWhatsApp,
+  nightsBetween,
+} from "@/lib/booking";
 
 const PREFIX = "mailto:stay@nakshatra.retreat?";
 
@@ -174,5 +178,119 @@ describe("buildBookingMailto", () => {
     expect(rawSubject).not.toMatch(/[—–]/);
     expect(rawBody).not.toContain("\n");
     expect(rawBody).toContain("%0A");
+  });
+});
+
+const WA_PREFIX = "https://wa.me/919742722000?text=";
+
+function parseWa(url: string) {
+  expect(url.startsWith(WA_PREFIX)).toBe(true);
+  const raw = url.slice(WA_PREFIX.length);
+  return { raw, text: decodeURIComponent(raw), lines: decodeURIComponent(raw).split("\n") };
+}
+
+describe("buildBookingWhatsApp", () => {
+  const from = new Date(2026, 5, 10);
+  const to = new Date(2026, 5, 13);
+
+  it("starts with the wa.me number and a text param", () => {
+    const url = buildBookingWhatsApp({ from, to, guests: 2 });
+    expect(url.startsWith(WA_PREFIX)).toBe(true);
+    expect(url).toMatch(/^https:\/\/wa\.me\/919742722000\?text=[^&?#]+$/);
+  });
+
+  it("with both dates: check-in/out carry the timings, plus Nights and Guests", () => {
+    const { lines } = parseWa(buildBookingWhatsApp({ from, to, guests: 4 }));
+    expect(lines).toContain("Check-in: 10 Jun 2026 (from 2:00 PM)");
+    expect(lines).toContain("Check-out: 13 Jun 2026 (by 11:00 AM)");
+    expect(lines).toContain("Nights: 3");
+    expect(lines).toContain("Guests: 4");
+  });
+
+  it("orders the lines check-in, check-out, nights, guests", () => {
+    const { lines } = parseWa(buildBookingWhatsApp({ from, to, guests: 2 }));
+    const idx = (p: string) => lines.findIndex((l) => l.startsWith(p));
+    expect(idx("Check-in:")).toBeGreaterThanOrEqual(0);
+    expect(idx("Check-in:")).toBeLessThan(idx("Check-out:"));
+    expect(idx("Check-out:")).toBeLessThan(idx("Nights:"));
+    expect(idx("Nights:")).toBeLessThan(idx("Guests:"));
+  });
+
+  it("with no dates: flexible wording, timings kept, no Nights line", () => {
+    const { lines, text } = parseWa(buildBookingWhatsApp({ guests: 2 }));
+    expect(lines).toContain("Check-in: flexible (from 2:00 PM)");
+    expect(lines).toContain("Check-out: flexible (by 11:00 AM)");
+    expect(text).not.toMatch(/Nights:/);
+    expect(lines).toContain("Guests: 2");
+  });
+
+  it("with explicit undefined dates behaves like no dates", () => {
+    const { text } = parseWa(
+      buildBookingWhatsApp({ from: undefined, to: undefined, guests: 3 }),
+    );
+    expect(text).toContain("Check-in: flexible (from 2:00 PM)");
+    expect(text).not.toMatch(/Nights:/);
+    expect(text).toContain("Guests: 3");
+  });
+
+  it("with only from: no Nights line, check-in shown, check-out flexible", () => {
+    const { lines, text } = parseWa(buildBookingWhatsApp({ from, guests: 2 }));
+    expect(text).not.toMatch(/Nights:/);
+    expect(lines).toContain("Check-in: 10 Jun 2026 (from 2:00 PM)");
+    expect(lines).toContain("Check-out: flexible (by 11:00 AM)");
+  });
+
+  it("with only to: no Nights line, check-out shown, check-in flexible", () => {
+    const { lines, text } = parseWa(buildBookingWhatsApp({ to, guests: 2 }));
+    expect(text).not.toMatch(/Nights:/);
+    expect(lines).toContain("Check-in: flexible (from 2:00 PM)");
+    expect(lines).toContain("Check-out: 13 Jun 2026 (by 11:00 AM)");
+  });
+
+  it("with same-day dates reports Nights: 0", () => {
+    const { lines } = parseWa(buildBookingWhatsApp({ from, to: from, guests: 1 }));
+    expect(lines).toContain("Nights: 0");
+  });
+
+  it("across a year boundary counts calendar nights", () => {
+    const { lines } = parseWa(
+      buildBookingWhatsApp({
+        from: new Date(2026, 11, 30),
+        to: new Date(2027, 0, 2),
+        guests: 2,
+      }),
+    );
+    expect(lines).toContain("Check-in: 30 Dec 2026 (from 2:00 PM)");
+    expect(lines).toContain("Check-out: 2 Jan 2027 (by 11:00 AM)");
+    expect(lines).toContain("Nights: 3");
+  });
+
+  it.each([1, 12, 0, 99])("shows guests as given (%i)", (g) => {
+    const { lines } = parseWa(buildBookingWhatsApp({ from, to, guests: g }));
+    expect(lines).toContain(`Guests: ${g}`);
+  });
+
+  it("encodes with encodeURIComponent (no '+' or raw spaces, round-trips)", () => {
+    const { raw, text } = parseWa(buildBookingWhatsApp({ from, to, guests: 2 }));
+    expect(raw).not.toContain("+");
+    expect(raw).not.toContain(" ");
+    expect(raw).not.toContain("\n");
+    expect(raw).toContain("%20");
+    expect(raw).toContain("%0A");
+    expect(encodeURIComponent(text)).toBe(raw);
+  });
+
+  it("special characters & ? # = + in values keep exactly one query param", () => {
+    const hostile = "2&text=evil?x=1#frag+plus" as unknown as number;
+    const url = buildBookingWhatsApp({ from, to, guests: hostile });
+    expect(url).not.toContain("#");
+    expect(url.split("?")).toHaveLength(2);
+    expect(url.split("&")).toHaveLength(1);
+    const query = url.split("?")[1];
+    expect(query.split("=")[0]).toBe("text");
+    expect(query.match(/=/g)).toHaveLength(1);
+    const params = new URL(url).searchParams;
+    expect([...params.keys()]).toEqual(["text"]);
+    expect(params.get("text")).toContain("Guests: 2&text=evil?x=1#frag+plus");
   });
 });

@@ -8,7 +8,10 @@ import { Reveal } from "@/components/site/reveal";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact · Nakshatra Wellness Retreat",
+  title: "Contact",
+  description:
+    "Plan your stay at Nakshatra in Muddenahalli, Nandi Hills. Message us on WhatsApp or email and we reply within one working day.",
+  alternates: { canonical: "./" },
 };
 
 const steps = [

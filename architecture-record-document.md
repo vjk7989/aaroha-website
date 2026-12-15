@@ -31,3 +31,22 @@ Consequences: Site URL https://vjk7989.github.io/nakshathra-website/. If Pages e
 Context: The generated shadcn calendar.tsx passed inline arrow components to react-day-picker `components`. The grid remounted on every render, which lost focus and detached day buttons mid-selection.
 Decision: Hoist the overrides to module-level components (a local edit to a generated shadcn file).
 Consequences: Re-running `shadcn add calendar` would overwrite this fix; re-apply it if that happens.
+
+## ADR-8: Booked dates in a static file  (2026-12-15, status: accepted)
+Context: The user chose "simple list in a file" for availability. The site is a static export with no backend.
+Decision: `src/lib/availability.ts` exports `bookedRanges` (ISO date strings, inclusive). The calendar disables those dates and past dates; a range cannot span booked days. Guests may request any future date (user decision). To update availability, edit the file and push, which redeploys.
+Consequences: Availability is only as fresh as the last push. Final confirmation happens on WhatsApp or email.
+
+## ADR-9: WhatsApp is the primary booking and enquiry channel  (2026-12-15, status: accepted, amends ADR-3)
+Decision: Booking requests open `https://wa.me/919742722000?text=<encoded details>` as the primary action, with mailto as the secondary. A floating WhatsApp button and a floating Book button (opening a panel with calendar, timings and booking window) appear on every page. Check-in 2:00 PM, check-out 11:00 AM (user decision).
+
+## ADR-10: SEO / AEO / GEO approach  (2026-12-15, status: accepted)
+Decision: Next Metadata API (metadataBase = the Pages URL, OG/Twitter image = hero, canonical URLs, title template). Static `robots.ts` and `sitemap.ts`. JSON-LD: Resort (LodgingBusiness) with address, contact, check-in/out times, rooms and amenities; FAQPage built from the same `lib/faq.ts` data as a visible FAQ section (answer-first copy for answer engines); WebSite. `public/llms.txt` gives generative engines a factual summary. Only facts from the brand files or the user go in; no invented geo coordinates, postcode, prices or ratings.
+
+## ADR-11: No fabricated social proof  (2026-12-15, status: accepted)
+Context: The user asked for testimonial cards (text, Instagram reels, Google reviews) and a guest-photo gallery. No real reviews or guest photos exist yet; the brand copy has 3 quotes with "[Guest name]" placeholders.
+Decision: Testimonials and gallery are driven by data files (`lib/testimonials.ts`, `lib/gallery.ts`) whose typed entries support text, google (rating + link) and instagram (reel URL) kinds. They ship with only the existing placeholder quotes and property photos. No invented names, star ratings or "Google review" labels, and no Review/AggregateRating JSON-LD until real reviews exist (Google treats fake review markup as spam).
+Consequences: The owner adds real entries to the files, then pushes to redeploy.
+
+## ADR-12: Journal articles as typed TS data, not MDX  (2026-12-15, status: accepted)
+Decision: `lib/blog.ts` holds posts as typed objects (slug, title, description, keywords, date, sections with h2/h3/paragraphs/lists). Pages are statically generated via generateStaticParams. No markdown or MDX dependency (YAGNI). The keyword map in `seo-keyword-map.md` assigns one primary intent per URL to prevent cannibalization.

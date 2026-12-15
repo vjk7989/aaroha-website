@@ -15,10 +15,28 @@ describe("Testimonials", () => {
     expect(screen.queryAllByRole("heading", { level: 1 })).toHaveLength(0);
   });
 
-  it("renders exactly 3 quotes", () => {
+  it("renders exactly 3 quotes outside aria-hidden marquee copies", () => {
     const { container } = render(<Testimonials />);
-    expect(container.querySelectorAll("blockquote")).toHaveLength(3);
-    expect(container.querySelectorAll("figure")).toHaveLength(3);
+    const visible = (sel: string) =>
+      Array.from(container.querySelectorAll(sel)).filter(
+        (el) => el.closest('[aria-hidden="true"]') === null,
+      );
+    expect(visible("blockquote")).toHaveLength(3);
+    expect(visible("figure")).toHaveLength(3);
+    const texts = visible("blockquote").map((q) => q.textContent ?? "");
+    expect(texts[0]).toMatch(/^\W*Woke to hill mist/);
+    expect(texts[1]).toMatch(/^\W*The food alone/);
+    expect(texts[2]).toMatch(/^\W*Booked a room/);
+
+    // the marquee duplicates exist, but only inside aria-hidden containers
+    const hiddenContainers = container.querySelectorAll('[aria-hidden="true"]');
+    const hiddenQuotes = Array.from(container.querySelectorAll("blockquote")).filter(
+      (el) => el.closest('[aria-hidden="true"]') !== null,
+    );
+    expect(hiddenContainers.length).toBeGreaterThan(0);
+    expect(hiddenQuotes.length).toBeGreaterThanOrEqual(3);
+    expect(hiddenQuotes.length % 3).toBe(0);
+    expect(container.querySelectorAll("blockquote")).toHaveLength(3 + hiddenQuotes.length);
   });
 
   it("renders the three expected quote texts in order", () => {
