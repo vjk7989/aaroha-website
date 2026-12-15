@@ -111,4 +111,24 @@ describe("Hero", () => {
     const { container } = render(<Hero />);
     expect(container.innerHTML).not.toMatch(/nakshatra/i);
   });
+
+  // ADR-18: fluid clamp size so "TOGETHERNESS" never breaks mid-word at 320px.
+  it("sizes the h1 with a fluid clamp and no mid-word breaking", () => {
+    render(<Hero />);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    expect(h1.className).toContain("text-[clamp(");
+    expect(h1.className).not.toMatch(/break-words|break-all|hyphens-auto/);
+    expect(h1.className).not.toMatch(/(^|\s)text-\[38px\]/);
+    expect(h1.className).not.toMatch(/(^|\s)sm:text-5xl/);
+  });
+
+  it("the h1 clamp has a sane min/max (min >= 24px, max > min)", () => {
+    render(<Hero />);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    const m = h1.className.match(/text-\[clamp\((\d+)px,[^,]+,(\d+)px\)\]/);
+    expect(m).not.toBeNull();
+    const [min, max] = [Number(m![1]), Number(m![2])];
+    expect(min).toBeGreaterThanOrEqual(24);
+    expect(max).toBeGreaterThan(min);
+  });
 });

@@ -50,4 +50,12 @@ describe("WhatsAppFab", () => {
     expect(svg).not.toBeNull();
     expect(svg).toHaveAttribute("aria-hidden", "true");
   });
+
+  // ADR-18: 48px on mobile, 56px from md; both sides stay at or above the 44px target.
+  it("is size-12 on mobile and md:size-14 from md (not a fixed size-14)", () => {
+    render(<WhatsAppFab />);
+    const link = screen.getByRole("link", { name: "Chat with us on WhatsApp" });
+    expect(link).toHaveClass("size-12", "md:size-14");
+    expect(link).not.toHaveClass("size-14");
+  });
 });

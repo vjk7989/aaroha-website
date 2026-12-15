@@ -24,7 +24,7 @@ export function BookingFab() {
         <button
           type="button"
           aria-label="Book a stay"
-          className="inline-flex h-14 items-center gap-2 rounded-full bg-olive px-6 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-olive/90"
+          className="inline-flex h-12 items-center gap-2 rounded-full bg-olive px-5 text-white md:h-14 md:px-6 shadow-lg ring-1 ring-white/20 transition hover:bg-olive/90"
         >
           <CalendarDays className="size-5 text-gold" aria-hidden />
           <span className="text-sm font-medium">Book</span>

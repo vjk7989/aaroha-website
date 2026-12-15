@@ -188,7 +188,7 @@ export function BookingForm() {
               type="button"
               variant="outline"
               size="icon"
-              className="rounded-full"
+              className="size-11 rounded-full"
               aria-label="Decrease guests"
               disabled={guests <= MIN_GUESTS}
               onClick={() => setGuests((g) => Math.max(MIN_GUESTS, g - 1))}
@@ -205,7 +205,7 @@ export function BookingForm() {
               type="button"
               variant="outline"
               size="icon"
-              className="rounded-full"
+              className="size-11 rounded-full"
               aria-label="Increase guests"
               disabled={guests >= MAX_GUESTS}
               onClick={() => setGuests((g) => Math.min(MAX_GUESTS, g + 1))}

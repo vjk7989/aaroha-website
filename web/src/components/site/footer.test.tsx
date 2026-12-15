@@ -132,4 +132,17 @@ describe("Footer", () => {
     expect(container.innerHTML).not.toContain("mailto:");
     expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
   });
+
+  // ADR-18: 44px tap targets on the contact links (were 20px).
+  it("gives the phone link min-h-11", () => {
+    render(<Footer />);
+    expect(within(footer()).getByRole("link", { name: "+91 97427 22000" })).toHaveClass("min-h-11");
+  });
+
+  it("gives every WhatsApp link min-h-11", () => {
+    const { container } = render(<Footer />);
+    const wa = Array.from(container.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]'));
+    expect(wa.length).toBeGreaterThan(0);
+    for (const a of wa) expect(a).toHaveClass("min-h-11");
+  });
 });
