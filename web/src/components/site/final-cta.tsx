@@ -3,44 +3,47 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MarkFull } from "@/components/site/logo";
+import { Monogram } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export function FinalCta() {
   return (
-    <section className="bg-paper pb-24 md:pb-32">
+    <section className="bg-cream pb-24 md:pb-32">
       <Reveal className="mx-4 md:mx-10">
-        <div className="relative overflow-hidden rounded-[28px]">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[18px] bg-kaala">
           <Image
-            src={asset("/images/hero-villa.jpg")}
-            alt="Nakshatra villa among the hills at dusk"
+            src={asset("/images/estate-sunset.jpg")}
+            alt=""
             fill
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-ink/70" />
+          <div className="absolute inset-0 bg-kaala/70" />
           <div className="relative flex flex-col items-center px-6 py-24 text-center md:py-32">
-            <MarkFull className="size-24 text-gold" />
-            <h2 className="mt-8 font-display text-4xl tracking-tight text-cream md:text-6xl">
-              Your stay is waiting
+            <Monogram className="size-24" />
+            <h2 className="mt-8 font-display text-3xl uppercase tracking-[0.04em] text-white md:text-5xl">
+              Your occasion, held here
             </h2>
-            <p className="mt-4 font-serif text-xl italic text-cream/80 md:text-2xl">
-              A hill, a home, and a sky full of stars.
+            <p className="mt-4 font-serif text-lg italic text-white/80">
+              An 8-hour social, or a 24-hour stay.
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Button asChild className="h-11 rounded-full bg-clay px-6 text-sm text-cream hover:bg-clay/90">
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <Button asChild size="pill" className="group">
                 <Link href="/#book">
-                  Check availability <ArrowUpRight />
+                  Plan your occasion
+                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               </Button>
               <Button
                 asChild
+                size="pill"
                 variant="outline"
-                className="h-11 rounded-full border-cream/60 bg-transparent px-6 text-sm text-cream hover:bg-cream/10 hover:text-cream"
+                className="border-gold bg-transparent text-gold hover:bg-gold/10 hover:text-gold"
               >
-                <Link href="/contact">
-                  Contact us <ArrowUpRight />
-                </Link>
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                  Message us on WhatsApp
+                </a>
               </Button>
             </div>
           </div>

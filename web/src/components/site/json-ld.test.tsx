@@ -32,17 +32,25 @@ describe("JsonLd", () => {
     expect(() => JSON.parse(raw)).not.toThrow();
   });
 
-  it("has a Resort/LodgingBusiness with the real contact and stay facts", () => {
+  it("has an EventVenue (also LocalBusiness) with the real contact and capacity facts", () => {
     const { data } = renderGraph();
-    const resort = data["@graph"].find((n) => hasType(n, "Resort") || hasType(n, "LodgingBusiness"));
-    expect(resort).toBeDefined();
-    expect(resort!.telephone).toBe("+91 97427 22000");
-    expect(typeof resort!.email).toBe("string");
-    expect(resort!.email as string).toMatch(/@/);
-    expect(resort!.checkinTime).toBe("14:00");
-    expect(resort!.checkoutTime).toBe("11:00");
-    expect(resort!.numberOfRooms).toBe(6);
-    expect((resort!.address as Node).addressCountry).toBe("IN");
+    const venue = data["@graph"].find((n) => hasType(n, "EventVenue"));
+    expect(venue).toBeDefined();
+    expect(venue!.name).toBe("Aaroha");
+    expect(venue!.telephone).toBe("+91 97427 22000");
+    expect(venue!.maximumAttendeeCapacity).toBe(50);
+    const address = venue!.address as Node;
+    expect(address.addressLocality).toBe("Anekal");
+    expect(address.addressCountry).toBe("IN");
+  });
+
+  it("all url/image/@id values are absolute https URLs", () => {
+    const { data } = renderGraph();
+    for (const n of data["@graph"]) {
+      for (const k of ["url", "image", "@id"]) {
+        if (n[k] !== undefined) expect(String(n[k]), k).toMatch(/^https:\/\//);
+      }
+    }
   });
 
   it("has a WebSite node", () => {
@@ -63,9 +71,9 @@ describe("JsonLd", () => {
     });
   });
 
-  it("invents no facts: no aggregateRating, review, geo or postalCode keys", () => {
+  it("invents no facts: no email, aggregateRating, review, geo or postalCode keys", () => {
     const keys = collectKeys(renderGraph().data);
-    for (const k of ["aggregateRating", "review", "geo", "postalCode"]) {
+    for (const k of ["email", "aggregateRating", "review", "geo", "postalCode"]) {
       expect(keys.has(k), k).toBe(false);
     }
   });
@@ -74,5 +82,11 @@ describe("JsonLd", () => {
     const { raw } = renderGraph();
     expect(raw).not.toContain("<");
     expect(raw.toLowerCase()).not.toContain("</script");
+  });
+
+  it("has no Nakshatra and no mailto anywhere in the graph", () => {
+    const { raw } = renderGraph();
+    expect(raw).not.toMatch(/nakshatra/i);
+    expect(raw).not.toContain("mailto:");
   });
 });

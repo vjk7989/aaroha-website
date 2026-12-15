@@ -6,9 +6,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { buildEnquiryMailto, validateEnquiry } from "@/lib/contact";
+import { buildEnquiryWhatsApp, validateEnquiry } from "@/lib/contact";
 
-const empty = { name: "", email: "", phone: "", dates: "", message: "" };
+const empty = {
+  name: "",
+  phone: "",
+  occasion: "",
+  date: "",
+  guests: "",
+  message: "",
+};
 
 export function ContactForm() {
   const [values, setValues] = useState(empty);
@@ -28,16 +35,16 @@ export function ContactForm() {
       return;
     }
     setSent(true);
-    window.location.href = buildEnquiryMailto(values);
+    window.open(buildEnquiryWhatsApp(values), "_blank", "noopener,noreferrer");
   }
 
-  const err = (k: "name" | "email" | "message") =>
+  const err = (k: "name" | "message") =>
     errors[k] && (
-      <p id={`${k}-error`} className="mt-1.5 text-sm text-clay">
+      <p id={`${k}-error`} className="mt-1.5 text-sm text-terracotta">
         {errors[k]}
       </p>
     );
-  const a11y = (k: "name" | "email" | "message") => ({
+  const a11y = (k: "name" | "message") => ({
     "aria-invalid": errors[k] ? true : undefined,
     "aria-describedby": errors[k] ? `${k}-error` : undefined,
   });
@@ -49,19 +56,22 @@ export function ContactForm() {
         <Input id="name" name="name" autoComplete="name" required value={values.name} onChange={set("name")} className="mt-2" {...a11y("name")} />
         {err("name")}
       </div>
-      <div>
-        <Label htmlFor="email">Email</Label>
-        <Input id="email" name="email" type="email" autoComplete="email" required value={values.email} onChange={set("email")} className="mt-2" {...a11y("email")} />
-        {err("email")}
-      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <Label htmlFor="phone">Phone (optional)</Label>
           <Input id="phone" name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={set("phone")} className="mt-2" />
         </div>
         <div>
-          <Label htmlFor="dates">Preferred dates (optional)</Label>
-          <Input id="dates" name="dates" value={values.dates} onChange={set("dates")} className="mt-2" />
+          <Label htmlFor="occasion">Occasion (optional)</Label>
+          <Input id="occasion" name="occasion" value={values.occasion} onChange={set("occasion")} className="mt-2" />
+        </div>
+        <div>
+          <Label htmlFor="date">Preferred date (optional)</Label>
+          <Input id="date" name="date" value={values.date} onChange={set("date")} className="mt-2" />
+        </div>
+        <div>
+          <Label htmlFor="guests">Guests (optional)</Label>
+          <Input id="guests" name="guests" inputMode="numeric" value={values.guests} onChange={set("guests")} className="mt-2" />
         </div>
       </div>
       <div>
@@ -70,12 +80,12 @@ export function ContactForm() {
         {err("message")}
       </div>
       <div className="flex items-center gap-4">
-        <Button type="submit" className="h-11 rounded-full bg-clay px-6 text-sm text-cream hover:bg-clay/90">
-          Send enquiry <ArrowUpRight />
+        <Button type="submit" className="h-11 rounded-full bg-gold px-6 text-sm text-olive hover:bg-gold/90">
+          Send on WhatsApp <ArrowUpRight />
         </Button>
         {sent && (
-          <p role="status" className="text-sm text-ink-soft">
-            Opening your email app…
+          <p role="status" className="text-sm text-olive/70">
+            Opening WhatsApp…
           </p>
         )}
       </div>

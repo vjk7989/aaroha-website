@@ -10,16 +10,21 @@ function parseLocal(iso: string): Date {
   return new Date(y, m - 1, d);
 }
 
-export function bookedMatchers(): { from: Date; to: Date }[] {
-  return bookedRanges.map((r) => ({
+export function bookedMatchers(
+  ranges: { from: string; to: string }[] = bookedRanges,
+): { from: Date; to: Date }[] {
+  return ranges.map((r) => ({
     from: parseLocal(r.from),
     to: parseLocal(r.to),
   }));
 }
 
-export function isBooked(date: Date): boolean {
+export function isBooked(
+  date: Date,
+  ranges: { from: string; to: string }[] = bookedRanges,
+): boolean {
   const t = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
-  return bookedMatchers().some(
+  return bookedMatchers(ranges).some(
     (r) => t >= r.from.getTime() && t <= r.to.getTime(),
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -18,6 +18,7 @@ const spans = {
 export function GalleryGrid({ items, limit }: { items: GalleryItem[]; limit?: number }) {
   const shown = limit ? items.slice(0, limit) : items;
   const [index, setIndex] = useState<number | null>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
   const step = (d: number) =>
     setIndex((i) => (i === null ? i : (i + d + shown.length) % shown.length));
   const current = index === null ? null : shown[index];
@@ -30,8 +31,11 @@ export function GalleryGrid({ items, limit }: { items: GalleryItem[]; limit?: nu
             <button
               type="button"
               aria-label={`View photo: ${item.alt}`}
-              onClick={() => setIndex(i)}
-              className="group relative block size-full overflow-hidden rounded-[20px] bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clay"
+              onClick={(e) => {
+                openerRef.current = e.currentTarget;
+                setIndex(i);
+              }}
+              className="group relative block size-full overflow-hidden rounded-[18px] bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <Image
                 src={item.src}
@@ -41,7 +45,7 @@ export function GalleryGrid({ items, limit }: { items: GalleryItem[]; limit?: nu
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
               {item.caption && (
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-4 pt-10 text-left text-sm text-cream opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-kaala/80 to-transparent p-4 pt-10 text-left text-sm text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                   {item.caption}
                 </span>
               )}
@@ -51,7 +55,11 @@ export function GalleryGrid({ items, limit }: { items: GalleryItem[]; limit?: nu
       </div>
       <Dialog open={index !== null} onOpenChange={(o) => !o && setIndex(null)}>
         <DialogContent
-          className="max-w-4xl gap-3 bg-ink p-3 text-cream sm:max-w-4xl"
+          className="max-w-4xl gap-3 border-gold/40 bg-kaala/95 p-3 text-white sm:max-w-4xl"
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            openerRef.current?.focus();
+          }}
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") step(1);
             if (e.key === "ArrowLeft") step(-1);
@@ -64,11 +72,11 @@ export function GalleryGrid({ items, limit }: { items: GalleryItem[]; limit?: nu
                 <Image src={current.src} alt={current.alt} fill sizes="(min-width: 896px) 896px, 100vw" className="object-contain" />
               </div>
               <div className="flex items-center justify-between gap-4 px-1 pb-1">
-                <button type="button" aria-label="Previous photo" onClick={() => step(-1)} className="rounded-full p-2 hover:bg-cream/10">
+                <button type="button" aria-label="Previous photo" onClick={() => step(-1)} className="rounded-full p-2 hover:bg-white/10">
                   <ChevronLeft className="size-6" />
                 </button>
                 <p className="text-center font-serif text-lg italic">{current.caption ?? current.alt}</p>
-                <button type="button" aria-label="Next photo" onClick={() => step(1)} className="rounded-full p-2 hover:bg-cream/10">
+                <button type="button" aria-label="Next photo" onClick={() => step(1)} className="rounded-full p-2 hover:bg-white/10">
                   <ChevronRight className="size-6" />
                 </button>
               </div>

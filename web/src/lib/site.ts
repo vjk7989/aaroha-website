@@ -1,24 +1,27 @@
 export const site = {
-  name: "Nakshatra",
-  email: "stay@nakshatra.retreat",
+  name: "Aaroha",
+  tagline: "An ascent into togetherness",
+  location: "Anekal, Bengaluru",
   phone: "+91 97427 22000",
   whatsapp: "919742722000",
-  checkIn: "2:00 PM",
-  checkOut: "11:00 AM",
-  address: ["Muddenahalli, Chikkaballapur", "Nandi Hills · Karnataka"],
+  formats: { social: "8-hour social", stay: "24-hour stay" },
+  capacity: 50,
+  bedrooms: 3,
+  sqft: "22,000",
+  acres: "0.5",
   socials: [
     { label: "Instagram", href: "#" },
     {
       label: "WhatsApp",
-      href: "https://wa.me/919742722000?text=Hi%20Nakshatra%2C%20I%27d%20like%20to%20know%20more%20about%20a%20stay.",
+      href: "https://wa.me/919742722000?text=Hi%20Aaroha%2C%20I%27d%20like%20to%20plan%20an%20occasion%20at%20the%20estate.",
     },
   ],
 };
 
 export const navLinks = [
-  { label: "Retreat", href: "/#retreat" },
   { label: "Experiences", href: "/#experiences" },
+  { label: "Estate", href: "/#estate" },
   { label: "Gallery", href: "/gallery/" },
-  { label: "Kitchen", href: "/#kitchen" },
-  { label: "Contact", href: "/contact" },
+  { label: "Journal", href: "/blog/" },
+  { label: "Contact", href: "/contact/" },
 ];

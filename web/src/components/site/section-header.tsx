@@ -21,8 +21,7 @@ export function SectionHeader({
     <Reveal className={cn(center && "text-center", className)}>
       <div
         className={cn(
-          "flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em]",
-          dark ? "text-gold" : "text-clay",
+          "flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-gold",
           center && "justify-center",
         )}
       >
@@ -31,8 +30,8 @@ export function SectionHeader({
       </div>
       <h2
         className={cn(
-          "mt-5 max-w-[16ch] font-display text-4xl leading-[1.05] tracking-tight md:text-6xl",
-          dark ? "text-cream" : "text-ink",
+          "mt-5 max-w-[20ch] font-display text-3xl uppercase leading-tight tracking-[0.04em] md:text-5xl",
+          dark ? "text-white" : "text-olive",
           center && "mx-auto",
         )}
       >
@@ -41,8 +40,8 @@ export function SectionHeader({
       {kicker && (
         <p
           className={cn(
-            "mt-4 font-serif text-xl italic md:text-2xl",
-            dark ? "text-cream/80" : "text-ink-soft",
+            "mt-4 font-serif text-lg italic",
+            dark ? "text-white/80" : "text-olive/75",
           )}
         >
           {kicker}

@@ -70,7 +70,7 @@ describe("components use the prefixed asset src", () => {
     const imgs = Array.from(container.querySelectorAll("img"));
     expect(imgs.length).toBeGreaterThan(0);
     for (const img of imgs) {
-      expect(img.getAttribute("src")).toMatch(/^\/nakshathra-website\/images\//);
+      expect(img.getAttribute("src")).toMatch(/^\/nakshathra-website\/(images|brand)\//);
     }
   }, 20_000);
 

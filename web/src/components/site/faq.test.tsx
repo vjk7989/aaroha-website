@@ -21,6 +21,11 @@ describe("Faq", () => {
     expect(all.filter((t) => faqs.some((f) => f.q === t))).toEqual(faqs.map((f) => f.q));
   });
 
+  it('renders no "Nakshatra" text', () => {
+    const { container } = render(<Faq />);
+    expect(container.textContent ?? "").not.toMatch(/nakshatra/i);
+  });
+
   it("answers start hidden", () => {
     render(<Faq />);
     for (const f of faqs) expect(screen.queryByText(f.a)).not.toBeInTheDocument();

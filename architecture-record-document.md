@@ -50,3 +50,7 @@ Consequences: The owner adds real entries to the files, then pushes to redeploy.
 
 ## ADR-12: Journal articles as typed TS data, not MDX  (2026-12-15, status: accepted)
 Decision: `lib/blog.ts` holds posts as typed objects (slug, title, description, keywords, date, sections with h2/h3/paragraphs/lists). Pages are statically generated via generateStaticParams. No markdown or MDX dependency (YAGNI). The keyword map in `seo-keyword-map.md` assigns one primary intent per URL to prevent cannibalization.
+
+## ADR-13: Rebuild as the Aaroha site in the same repo  (2026-12-15, status: accepted; supersedes ADR-2 content choices)
+Context: The user changed plans. The site is now for Aaroha (event and wellness estate, Anekal, Bengaluru), from the "Copy of aaroha.pdf" brand guide. The user chose to replace Nakshatra in the same repo and URL, keep every feature (WhatsApp/Book floating buttons, SEO/AEO/GEO, gallery + testimonials, journal), and use WhatsApp +91 97427 22000.
+Decision: Reuse the stack and components. Restyle to Aaroha tokens (gold #D8A170, olive #1E272D, terracotta #D69E7B, cream #F8F3EC, black) and fonts (Cinzel, Playfair Display, Inter). Content comes from the PDF. Experiences get their own static pages (/experiences/[slug]) so each commercial intent owns one URL (keyword map). The Nakshatra phase 5/6 work is archived on branch `nakshatra-archive` (c54ae93). No email channel (none given); WhatsApp and phone only. The repo/URL name stays `nakshathra-website` until the user renames it (that rename also changes basePath and siteUrl).

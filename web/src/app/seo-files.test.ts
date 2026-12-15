@@ -4,6 +4,8 @@ import path from "node:path";
 import robots, { dynamic as robotsDynamic } from "@/app/robots";
 import sitemap, { dynamic as sitemapDynamic } from "@/app/sitemap";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
+import { experiences } from "@/lib/experiences";
+import { posts } from "@/lib/blog";
 
 describe("robots.ts", () => {
   it('allows "/" for all user agents', () => {
@@ -45,6 +47,34 @@ describe("sitemap.ts", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
+  it("includes /gallery/ and /blog/", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(urls).toContain(absoluteUrl("/gallery/"));
+    expect(urls).toContain(absoluteUrl("/blog/"));
+  });
+
+  it("includes all 4 /experiences/<slug>/ pages", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(experiences).toHaveLength(4);
+    for (const slug of ["celebrations", "weddings", "corporate", "wellness"]) {
+      expect(urls).toContain(absoluteUrl(`/experiences/${slug}/`));
+    }
+  });
+
+  it("includes every /blog/<slug>/ from posts", () => {
+    const urls = sitemap().map((e) => e.url);
+    expect(posts.length).toBeGreaterThan(0);
+    for (const p of posts) expect(urls).toContain(absoluteUrl(`/blog/${p.slug}/`));
+  });
+
+  it("has exactly home + contact + gallery + blog + experiences + posts entries", () => {
+    expect(sitemap()).toHaveLength(4 + experiences.length + posts.length);
+  });
+
+  it("every URL ends with a trailing slash (static export)", () => {
+    for (const u of sitemap().map((e) => e.url)) expect(u.endsWith("/"), u).toBe(true);
+  });
+
   it('exports dynamic = "force-static"', () => {
     expect(sitemapDynamic).toBe("force-static");
   });
@@ -52,29 +82,48 @@ describe("sitemap.ts", () => {
 
 describe("public/llms.txt", () => {
   const file = path.resolve(__dirname, "../../public/llms.txt");
+  const read = () => readFileSync(file, "utf8").replace(/^\uFEFF/, "");
 
-  it("exists and starts with # Nakshatra", () => {
+  it('exists and starts with "# Aaroha"', () => {
     expect(existsSync(file)).toBe(true);
-    expect(readFileSync(file, "utf8").replace(/^﻿/, "").startsWith("# Nakshatra")).toBe(true);
+    expect(read().startsWith("# Aaroha")).toBe(true);
   });
 
-  it("includes the phone number and absolute links under siteUrl", () => {
-    const txt = readFileSync(file, "utf8");
+  it("mentions Anekal and the phone number", () => {
+    const txt = read();
+    expect(txt).toContain("Anekal");
     expect(txt).toContain("+91 97427 22000");
+  });
+
+  it("uses absolute links under siteUrl, including /contact/", () => {
+    const txt = read();
     const links = [...txt.matchAll(/\]\((https?:[^)\s]+)\)/g)].map((m) => m[1]);
     expect(links.length).toBeGreaterThan(0);
-    expect(links.some((l) => l.startsWith(`${siteUrl}/`))).toBe(true);
+    for (const l of links) expect(l.startsWith(`${siteUrl}/`), l).toBe(true);
     expect(txt).toContain(`${siteUrl}/contact/`);
+  });
+
+  it('has no "Nakshatra"', () => {
+    expect(read()).not.toMatch(/nakshatra/i);
   });
 });
 
-describe("app/icon.svg", () => {
-  const file = path.resolve(__dirname, "icon.svg");
+describe("app/icon.png", () => {
+  const file = path.resolve(__dirname, "icon.png");
 
-  it("exists, is an svg, and uses the clay colour #A4502E", () => {
+  it("replaces the old icon.svg", () => {
     expect(existsSync(file)).toBe(true);
-    const svg = readFileSync(file, "utf8");
-    expect(svg).toMatch(/<svg[\s>]/);
-    expect(svg.toLowerCase()).toContain("#a4502e");
+    expect(existsSync(path.resolve(__dirname, "icon.svg"))).toBe(false);
+  });
+
+  it("is a 512x512 PNG (signature + IHDR)", () => {
+    const buf = readFileSync(file);
+    expect(buf.length).toBeGreaterThan(24);
+    // PNG signature
+    expect([...buf.subarray(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    // first chunk must be IHDR; width and height are big-endian uint32 at 16 and 20
+    expect(buf.toString("ascii", 12, 16)).toBe("IHDR");
+    expect(buf.readUInt32BE(16)).toBe(512);
+    expect(buf.readUInt32BE(20)).toBe(512);
   });
 });

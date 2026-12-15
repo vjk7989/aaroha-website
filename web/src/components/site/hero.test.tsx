@@ -9,33 +9,52 @@ vi.mock("next/image", () => ({
 import { Hero } from "@/components/site/hero";
 
 describe("Hero", () => {
-  it("renders exactly one h1 with the headline", () => {
+  it("renders exactly one h1 with the headline (text as authored, CSS may uppercase)", () => {
     render(<Hero />);
     const h1s = screen.getAllByRole("heading", { level: 1 });
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]).toHaveTextContent("A wellness retreat under a hill of stars");
+    expect(h1s[0].textContent?.trim()).toMatch(/^an ascent into togetherness$/i);
   });
 
-  it("renders the eyebrow and kicker", () => {
+  it('renders the eyebrow "Anekal · Bengaluru"', () => {
     render(<Hero />);
-    expect(screen.getByText("Muddenahalli · Nandi Hills")).toBeInTheDocument();
-    expect(screen.getByText("Mind · Body · Soul")).toBeInTheDocument();
+    expect(screen.getByText(/Anekal\s*·\s*Bengaluru/)).toBeInTheDocument();
   });
 
-  it('links "Check availability" to "/#book"', () => {
+  it('renders the sub line mentioning "22,000 sq. ft."', () => {
     render(<Hero />);
-    expect(screen.getByRole("link", { name: /check availability/i })).toHaveAttribute("href", "/#book");
+    const sub = screen.getByText(/22,000 sq\. ft\./);
+    expect(sub.tagName).toBe("P");
   });
 
-  it('links "Explore the retreat" to the retreat section', () => {
+  it('links "Plan your occasion" to "/#book"', () => {
     render(<Hero />);
-    const href = screen.getByRole("link", { name: /explore the retreat/i }).getAttribute("href");
-    expect(["#retreat", "/#retreat"]).toContain(href);
+    expect(screen.getByRole("link", { name: /plan your occasion/i })).toHaveAttribute("href", "/#book");
   });
 
-  it("renders the image with non-empty alt text", () => {
+  it("links the secondary CTA to the estate section", () => {
     render(<Hero />);
-    const img = screen.getByRole("img");
-    expect(img.getAttribute("alt")?.trim()).toBeTruthy();
+    const href = screen.getByRole("link", { name: /explore the estate/i }).getAttribute("href");
+    expect(["#estate", "/#estate"]).toContain(href);
+  });
+
+  it("shows the light Aaroha logo", () => {
+    render(<Hero />);
+    const logo = screen.getByRole("img", { name: "Aaroha" });
+    expect(logo.getAttribute("src")).toContain("logo-light.png");
+  });
+
+  it("keeps the background image decorative", () => {
+    const { container } = render(<Hero />);
+    const bg = Array.from(container.querySelectorAll("img")).find((i) =>
+      i.getAttribute("src")?.includes("/images/"),
+    );
+    expect(bg).toBeDefined();
+    expect(bg).toHaveAttribute("alt", "");
+  });
+
+  it("contains no Nakshatra text", () => {
+    const { container } = render(<Hero />);
+    expect(container.innerHTML).not.toMatch(/nakshatra/i);
   });
 });

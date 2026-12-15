@@ -15,68 +15,89 @@ describe("bookedRanges", () => {
   });
 });
 
-describe("bookedMatchers", () => {
+describe("bookedMatchers(ranges)", () => {
+  it("returns [] for an empty ranges list", () => {
+    expect(bookedMatchers([])).toEqual([]);
+  });
+
   it("returns one matcher per range", () => {
-    expect(bookedMatchers()).toHaveLength(bookedRanges.length);
+    const ranges = [
+      { from: "2027-03-12", to: "2027-03-15" },
+      { from: "2027-12-31", to: "2028-01-01" },
+    ];
+    expect(bookedMatchers(ranges)).toHaveLength(2);
   });
 
-  it("parses each range as LOCAL midnight dates matching the ISO parts", () => {
-    bookedMatchers().forEach((m, i) => {
-      const [fy, fm, fd] = bookedRanges[i].from.split("-").map(Number);
-      const [ty, tm, td] = bookedRanges[i].to.split("-").map(Number);
-      expect([m.from.getFullYear(), m.from.getMonth() + 1, m.from.getDate()]).toEqual([fy, fm, fd]);
-      expect([m.to.getFullYear(), m.to.getMonth() + 1, m.to.getDate()]).toEqual([ty, tm, td]);
-      expect(m.from.getHours()).toBe(0);
-      expect(m.to.getHours()).toBe(0);
-    });
+  it("parses yyyy-mm-dd as LOCAL midnight, not UTC", () => {
+    const [m] = bookedMatchers([{ from: "2027-03-10", to: "2027-03-15" }]);
+    expect([m.from.getFullYear(), m.from.getMonth(), m.from.getDate()]).toEqual([2027, 2, 10]);
+    expect([m.to.getFullYear(), m.to.getMonth(), m.to.getDate()]).toEqual([2027, 2, 15]);
+    expect(m.from.getHours()).toBe(0);
+    expect(m.from.getMinutes()).toBe(0);
+    expect(m.from.getTime()).toBe(new Date(2027, 2, 10).getTime());
+    expect(m.to.getTime()).toBe(new Date(2027, 2, 15).getTime());
   });
 
-  it("with empty bookedRanges returns an empty list", () => {
-    if (bookedRanges.length === 0) expect(bookedMatchers()).toEqual([]);
+  it("default (no argument) uses bookedRanges", () => {
+    expect(bookedMatchers()).toEqual(bookedMatchers(bookedRanges));
   });
 });
 
-describe("isBooked", () => {
-  it("with empty bookedRanges nothing is booked", () => {
-    if (bookedRanges.length !== 0) return;
-    for (const d of [
-      new Date(2026, 0, 1),
-      new Date(2026, 5, 10, 23, 59),
-      new Date(2027, 2, 10),
-      new Date(2028, 1, 29),
-      new Date(0),
-    ]) {
-      expect(isBooked(d)).toBe(false);
-    }
+describe("isBooked(date, ranges)", () => {
+  const ranges = [{ from: "2027-03-12", to: "2027-03-15" }];
+
+  it("is inclusive at both ends", () => {
+    expect(isBooked(new Date(2027, 2, 12), ranges)).toBe(true);
+    expect(isBooked(new Date(2027, 2, 15), ranges)).toBe(true);
+    expect(isBooked(new Date(2027, 2, 13), ranges)).toBe(true);
   });
 
-  it("each configured range is booked inclusive at both ends and free just outside", () => {
-    for (const r of bookedRanges) {
-      const [fy, fm, fd] = r.from.split("-").map(Number);
-      const [ty, tm, td] = r.to.split("-").map(Number);
-      expect(isBooked(new Date(fy, fm - 1, fd, 0, 0))).toBe(true);
-      expect(isBooked(new Date(fy, fm - 1, fd, 23, 59))).toBe(true);
-      expect(isBooked(new Date(ty, tm - 1, td, 0, 0))).toBe(true);
-      expect(isBooked(new Date(ty, tm - 1, td, 23, 59))).toBe(true);
-      const before = new Date(fy, fm - 1, fd - 1, 23, 59);
-      const after = new Date(ty, tm - 1, td + 1, 0, 0);
-      const coveredByOther = (d: Date) =>
-        bookedRanges.some((o) => o !== r && (() => {
-          const [a, b, c] = o.from.split("-").map(Number);
-          const [x, y, z] = o.to.split("-").map(Number);
-          const t = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-          return t >= new Date(a, b - 1, c).getTime() && t <= new Date(x, y - 1, z).getTime();
-        })());
-      if (!coveredByOther(before)) expect(isBooked(before)).toBe(false);
-      if (!coveredByOther(after)) expect(isBooked(after)).toBe(false);
-    }
+  it("is false the day before and the day after", () => {
+    expect(isBooked(new Date(2027, 2, 11), ranges)).toBe(false);
+    expect(isBooked(new Date(2027, 2, 16), ranges)).toBe(false);
   });
 
-  // FINDING: no seam to inject ranges. bookedMatchers()/isBooked() read the
-  // module-local `bookedRanges` binding, so vi.doMock("@/lib/availability")
-  // with importOriginal cannot redirect them, and mutating the exported array
-  // is the module-state hack the AC rules out. These need a pure seam such as
-  // bookedMatchers(ranges = bookedRanges) / isBooked(date, ranges = bookedRanges).
-  it.todo('a "2027-03-10" range includes local 10 Mar 2027 at 00:00 and 23:59 (needs seam)');
-  it.todo("a 2027-03-12..2027-03-15 range is booked on 12 and 15, free on 11 and 16 (needs seam)");
+  it("ignores the time of day (00:00 and 23:59 of a single-day range)", () => {
+    const one = [{ from: "2027-03-10", to: "2027-03-10" }];
+    expect(isBooked(new Date(2027, 2, 10, 0, 0), one)).toBe(true);
+    expect(isBooked(new Date(2027, 2, 10, 23, 59, 59), one)).toBe(true);
+    expect(isBooked(new Date(2027, 2, 9, 23, 59, 59), one)).toBe(false);
+    expect(isBooked(new Date(2027, 2, 11, 0, 0), one)).toBe(false);
+  });
+
+  it("the end-day at 23:59 is still booked", () => {
+    expect(isBooked(new Date(2027, 2, 15, 23, 59), ranges)).toBe(true);
+  });
+
+  it("handles a range spanning a year end", () => {
+    const ny = [{ from: "2027-12-30", to: "2028-01-02" }];
+    expect(isBooked(new Date(2027, 11, 29), ny)).toBe(false);
+    expect(isBooked(new Date(2027, 11, 31), ny)).toBe(true);
+    expect(isBooked(new Date(2028, 0, 1), ny)).toBe(true);
+    expect(isBooked(new Date(2028, 0, 3), ny)).toBe(false);
+  });
+
+  it("matches any of several ranges", () => {
+    const many = [
+      { from: "2027-03-01", to: "2027-03-01" },
+      { from: "2027-04-10", to: "2027-04-11" },
+    ];
+    expect(isBooked(new Date(2027, 2, 1), many)).toBe(true);
+    expect(isBooked(new Date(2027, 3, 11), many)).toBe(true);
+    expect(isBooked(new Date(2027, 2, 2), many)).toBe(false);
+  });
+
+  it("an empty ranges list books nothing", () => {
+    expect(isBooked(new Date(2027, 2, 12), [])).toBe(false);
+  });
+
+  it("the default (empty bookedRanges) books nothing", () => {
+    if (bookedRanges.length === 0) {
+      expect(isBooked(new Date())).toBe(false);
+      expect(isBooked(new Date(2027, 2, 12))).toBe(false);
+    }
+    expect(isBooked(new Date(2027, 2, 12))).toBe(
+      isBooked(new Date(2027, 2, 12), bookedRanges),
+    );
+  });
 });

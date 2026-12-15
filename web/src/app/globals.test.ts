@@ -5,16 +5,15 @@ import path from "node:path";
 const css = readFileSync(path.resolve(__dirname, "globals.css"), "utf8");
 
 const palette: Record<string, string> = {
-  clay: "#a4502e",
-  ink: "#231e19",
-  gold: "#c2974a",
-  sage: "#6e7553",
-  paper: "#ede6d8",
-  cream: "#f1e7d4",
-  line: "#d8cebb",
+  gold: "#d8a170",
+  olive: "#1e272d",
+  forest: "#1b2920",
+  terracotta: "#d69e7b",
+  cream: "#f8f3ec",
+  kaala: "#0a0a0a",
 };
 
-describe("globals.css palette", () => {
+describe("globals.css Aaroha palette", () => {
   it("declares tokens inside an @theme block", () => {
     expect(css).toMatch(/@theme[^{]*\{/);
   });
@@ -25,4 +24,15 @@ describe("globals.css palette", () => {
       expect(css).toMatch(re);
     });
   }
+
+  for (const old of ["clay", "ink", "sage", "paper"]) {
+    it(`no longer declares the old --color-${old} token`, () => {
+      // match the token itself and any suffixed variant (e.g. --color-ink-soft)
+      expect(css).not.toMatch(new RegExp(`--color-${old}(-[\\w-]+)?\\s*:`, "i"));
+    });
+  }
+
+  it("still defines the marquee keyframes", () => {
+    expect(css).toMatch(/@keyframes\s+marquee\s*\{/);
+  });
 });

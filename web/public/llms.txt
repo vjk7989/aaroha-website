@@ -1,21 +1,29 @@
-# Nakshatra Wellness Retreat
+# Aaroha
 
-Nakshatra is a boutique wellness retreat under a hill of stars in Muddenahalli, near Nandi Hills, Chikkaballapur district, Karnataka, India. Six en-suite rooms sit in a brick-and-timber villa with a mini spa, a healing Ayurvedic kitchen and a rooftop stargazing deck with a telescope. Guests can book a single room or take the whole villa. It opens in 2027.
+Aaroha is a private event estate in Anekal, on the southern edge of Bengaluru, India. Half an acre of lush lawn, a pool and a hall for 50 sit above a forest valley, facing the sunset. It hosts celebrations, weddings and engagements, corporate offsites and wellness gatherings, as an 8-hour social or a 24-hour private stay. Tagline: "An ascent into togetherness".
 
 ## Key facts
 
-- Location: Muddenahalli, Chikkaballapur district, Nandi Hills, Karnataka, India
-- Distances: about 40 min from Bengaluru International Airport, about 30 min from Nandi Hills viewpoint, about 35 min from the Skandagiri trek base, about 1.5 hr from central Bengaluru
-- Rooms: six en-suite rooms with private terraces; book a room or the whole villa
-- Check-in 2:00 PM, check-out 11:00 AM
-- Experiences: mini spa (steam bath, massage suite, tea and therapy-drink bar), ice bath, sound and music therapy, meditation spaces, rooftop stargazing deck with telescope, guided nature walks and treks, pool, library and co-working, bonfire deck
-- Kitchen: wellness-nutritionist menu of Ayurvedic meals, detox bowls, farm-to-table plates and South Indian classics
-- Best suited to couples, small wellness cohorts and whole-villa escapes
-- Booking: pick dates on the website, then request on WhatsApp +91 97427 22000 (https://wa.me/919742722000) or email stay@nakshatra.retreat. Any future date can be requested; confirmation within one working day
-- Opening: 2027
+- Location: Anekal, Bengaluru, Karnataka, India
+- Formats: 8-hour social (day and evening); 24-hour stay (private estate, family stays over)
+- Capacity: 50 guests seated in the hall; up to fifty across the lawn
+- Spaces: lush lawn, hall for 50, swimming pool, 3 bedrooms with attached baths, terrace machan, kitchenette, fire altar
+- Food: South and North Indian menus, live counters, dietary customisation; kitchenette open for family cooking on private stays
+- Wellness: five elements, practitioner-led; 60-minute session, half-day journey or full 24-hour immersion
+- Decor and music: in-house directory (floral mandaps, PA system, DJ, live classical ensemble)
+- Booking: use the Book button on the site, then send the request on WhatsApp +91 97427 22000 (https://wa.me/919742722000). The team confirms the date and plans the details.
+
+## Experiences
+
+- [Celebrations](https://vjk7989.github.io/nakshathra-website/experiences/celebrations/): birthdays, baby showers, anniversaries and milestones
+- [Weddings & Engagements](https://vjk7989.github.io/nakshathra-website/experiences/weddings/): intimate weddings, haldi, mehendi and engagements
+- [Corporate & Teams](https://vjk7989.github.io/nakshathra-website/experiences/corporate/): offsites and team building
+- [Wellness](https://vjk7989.github.io/nakshathra-website/experiences/wellness/): sound healing, meditation and mud baths
 
 ## Pages
 
-- [Home](https://vjk7989.github.io/nakshathra-website/): the retreat, experiences, kitchen, location and booking
-- [Contact](https://vjk7989.github.io/nakshathra-website/contact/): enquiry form and contact details
+- [Home](https://vjk7989.github.io/nakshathra-website/): the estate, experiences, booking and FAQ
+- [Gallery](https://vjk7989.github.io/nakshathra-website/gallery/): photos of the estate
+- [Journal](https://vjk7989.github.io/nakshathra-website/blog/): planning guides
+- [Contact & Bookings](https://vjk7989.github.io/nakshathra-website/contact/): WhatsApp, phone and enquiry form
 - [FAQ](https://vjk7989.github.io/nakshathra-website/#faq): common questions answered

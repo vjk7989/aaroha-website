@@ -1,85 +1,72 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
+
+vi.mock("next/image", () => ({
+  // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+  default: ({ fill: _f, priority: _p, ...props }: Record<string, unknown>) => <img {...props} />,
+}));
+
 import { Footer } from "@/components/site/footer";
-import { navLinks, site } from "@/lib/site";
+import { navLinks } from "@/lib/site";
+
+// next/link strips a non-root trailing slash when __NEXT_TRAILING_SLASH is unset (vitest).
+const renderedHref = (href: string) => href.replace(/(.)\/(?=[?#]|$)/, "$1");
+
+function footer() {
+  return screen.getByRole("contentinfo");
+}
 
 describe("Footer", () => {
-  it("renders a contentinfo landmark on a footer element", () => {
+  it("renders a contentinfo footer", () => {
     render(<Footer />);
-    const footer = screen.getByRole("contentinfo");
-    expect(footer.tagName).toBe("FOOTER");
+    expect(footer().tagName).toBe("FOOTER");
   });
 
-  it("renders no h1", () => {
+  it("shows the Aaroha logo", () => {
     render(<Footer />);
-    expect(screen.queryAllByRole("heading", { level: 1 })).toHaveLength(0);
+    const logo = within(footer()).getByRole("img", { name: "Aaroha" });
+    expect(logo.getAttribute("src")).toMatch(/logo-(light|dark)\.png/);
   });
 
-  it("renders a mailto link whose href is exactly mailto:<site.email>", () => {
+  it("shows the phone number as a tel: link without spaces", () => {
     render(<Footer />);
-    const link = screen.getByRole("link", { name: site.email });
-    expect(link).toHaveAttribute("href", `mailto:${site.email}`);
-    expect(site.email.trim()).not.toBe("");
+    const tel = within(footer()).getByRole("link", { name: "+91 97427 22000" });
+    expect(tel).toHaveAttribute("href", "tel:+919742722000");
   });
 
-  it("renders the phone", () => {
-    render(<Footer />);
-    expect(screen.getByText(site.phone)).toBeInTheDocument();
-  });
-
-  it("renders both address lines inside an address element", () => {
+  it("links to WhatsApp at wa.me/919742722000", () => {
     const { container } = render(<Footer />);
-    const address = container.querySelector("address") as HTMLElement;
-    expect(address).not.toBeNull();
-    expect(site.address).toHaveLength(2);
-    for (const line of site.address) {
-      expect(within(address).getByText(line)).toBeInTheDocument();
-    }
+    const wa = Array.from(container.querySelectorAll("a")).filter((a) =>
+      a.getAttribute("href")?.startsWith("https://wa.me/"),
+    );
+    expect(wa.length).toBeGreaterThan(0);
+    for (const a of wa) expect(a.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/919742722000(\?|$)/);
   });
 
-  it("renders Instagram and WhatsApp links", () => {
-    render(<Footer />);
-    for (const s of site.socials) {
-      expect(screen.getByRole("link", { name: s.label })).toHaveAttribute("href", s.href);
-    }
-    expect(screen.getByRole("link", { name: "Instagram" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "WhatsApp" })).toBeInTheDocument();
-  });
-
-  it("renders all 5 nav links with their hrefs", () => {
+  it("lists all 5 nav links with their hrefs", () => {
     render(<Footer />);
     expect(navLinks).toHaveLength(5);
-    // next/link strips a non-root trailing slash when __NEXT_TRAILING_SLASH is unset (vitest);
-    // the build sets it from next.config trailingSlash.
-    const renderedHref = (href: string) => href.replace(/(.)\/(?=[?#]|$)/, "$1");
     for (const l of navLinks) {
-      expect(screen.getByRole("link", { name: l.label })).toHaveAttribute("href", renderedHref(l.href));
+      const links = within(footer()).getAllByRole("link", { name: l.label });
+      expect(links.some((a) => a.getAttribute("href") === renderedHref(l.href))).toBe(true);
     }
-    expect(screen.queryByRole("link", { name: "Location" })).toBeNull();
   });
 
-  it("renders exactly the expected number of links (mail + socials + nav)", () => {
+  it('renders "© 2027 Aaroha"', () => {
     render(<Footer />);
-    expect(screen.getAllByRole("link")).toHaveLength(1 + site.socials.length + navLinks.length);
+    expect(within(footer()).getByText("© 2027 Aaroha")).toBeInTheDocument();
   });
 
-  it("renders the copyright line", () => {
+  it('renders the "Stories & Xodeep" credit', () => {
     render(<Footer />);
-    expect(screen.getByText("© 2027 Nakshatra Wellness Retreat")).toBeInTheDocument();
+    expect(within(footer()).getByText("Stories & Xodeep")).toBeInTheDocument();
   });
 
-  it('renders "Powered by STORIES" (tolerant of split elements)', () => {
-    render(<Footer />);
-    const footer = screen.getByRole("contentinfo");
-    expect(footer.textContent?.replace(/\s+/g, " ")).toMatch(/Powered by\s*STORIES/);
-    const matches = screen.getAllByText((_, el) => {
-      const text = el?.textContent?.replace(/\s+/g, " ").trim() ?? "";
-      if (!/^Powered by\s*STORIES$/.test(text)) return false;
-      // deepest element whose full text matches
-      return !Array.from(el?.children ?? []).some((c) =>
-        /^Powered by\s*STORIES$/.test(c.textContent?.replace(/\s+/g, " ").trim() ?? ""),
-      );
-    });
-    expect(matches).toHaveLength(1);
+  it("contains no Nakshatra text and no mailto: link anywhere", () => {
+    const { container } = render(<Footer />);
+    expect(container.textContent).not.toMatch(/nakshatra/i);
+    expect(container.innerHTML).not.toMatch(/nakshatra/i);
+    expect(container.innerHTML).not.toContain("mailto:");
+    expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
   });
 });

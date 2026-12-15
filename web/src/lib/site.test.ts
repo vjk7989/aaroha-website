@@ -1,24 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { navLinks, site } from "@/lib/site";
 
+const loose = site as unknown as Record<string, unknown>;
+
 describe("site", () => {
-  it("exposes the contact email", () => {
-    expect(site.email).toBe("stay@nakshatra.retreat");
+  it('is named "Aaroha" with its tagline', () => {
+    expect(site.name).toBe("Aaroha");
+    expect(site.tagline).toBe("An ascent into togetherness");
   });
 
-  it("exposes a non-empty phone string", () => {
-    expect(typeof site.phone).toBe("string");
-    expect(site.phone.trim().length).toBeGreaterThan(0);
-  });
-
-  it("has exactly two non-empty address lines", () => {
-    expect(site.address).toHaveLength(2);
-    for (const line of site.address) expect(line.trim().length).toBeGreaterThan(0);
-  });
-
-  it("lists Instagram and WhatsApp socials with hrefs", () => {
-    expect(site.socials.map((s) => s.label)).toEqual(["Instagram", "WhatsApp"]);
-    for (const s of site.socials) expect(typeof s.href).toBe("string");
+  it("is located in Anekal, Bengaluru", () => {
+    expect(site.location).toBe("Anekal, Bengaluru");
   });
 
   it("exposes the real phone number", () => {
@@ -34,33 +26,50 @@ describe("site", () => {
     expect(site.phone.replace(/\D/g, "")).toBe(site.whatsapp);
   });
 
-  it("exposes check-in and check-out times", () => {
-    expect(site.checkIn).toBe("2:00 PM");
-    expect(site.checkOut).toBe("11:00 AM");
+  it("names the two booking formats", () => {
+    expect(site.formats).toEqual({ social: "8-hour social", stay: "24-hour stay" });
+  });
+
+  it("holds 50 guests across 3 bedrooms", () => {
+    expect(site.capacity).toBe(50);
+    expect(site.bedrooms).toBe(3);
+  });
+
+  it("drops the old email / check-in / check-out keys", () => {
+    expect(loose.email).toBeUndefined();
+    expect(loose.checkIn).toBeUndefined();
+    expect(loose.checkOut).toBeUndefined();
+    expect("email" in site).toBe(false);
+    expect("checkIn" in site).toBe(false);
+    expect("checkOut" in site).toBe(false);
+  });
+
+  it("carries no Nakshatra text anywhere", () => {
+    expect(JSON.stringify({ site, navLinks })).not.toMatch(/nakshatra/i);
   });
 
   it("points the WhatsApp social at wa.me with the number", () => {
     const wa = site.socials.find((s) => s.label === "WhatsApp");
     expect(wa).toBeDefined();
     expect(wa!.href.startsWith("https://wa.me/919742722000")).toBe(true);
-    expect(wa!.href).not.toBe("#");
     // must not continue with more digits (e.g. a typo'd longer number)
     expect(wa!.href).toMatch(/^https:\/\/wa\.me\/919742722000(\?|$)/);
   });
 });
 
 describe("navLinks", () => {
-  it("lists the five links in order with their hrefs", () => {
+  it("lists exactly the five links in order with their hrefs", () => {
     expect(navLinks).toEqual([
-      { label: "Retreat", href: "/#retreat" },
       { label: "Experiences", href: "/#experiences" },
+      { label: "Estate", href: "/#estate" },
       { label: "Gallery", href: "/gallery/" },
-      { label: "Kitchen", href: "/#kitchen" },
-      { label: "Contact", href: "/contact" },
+      { label: "Journal", href: "/blog/" },
+      { label: "Contact", href: "/contact/" },
     ]);
   });
 
-  it("has unique hrefs", () => {
+  it("has unique hrefs and labels", () => {
     expect(new Set(navLinks.map((l) => l.href)).size).toBe(navLinks.length);
+    expect(new Set(navLinks.map((l) => l.label)).size).toBe(navLinks.length);
   });
 });

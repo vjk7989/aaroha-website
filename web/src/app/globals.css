@@ -3,19 +3,18 @@
 @import "shadcn/tailwind.css";
 
 @theme inline {
-  --color-clay: #a4502e;
-  --color-clay-deep: #7e3a22;
-  --color-ink: #231e19;
-  --color-ink-soft: #5c544a;
-  --color-gold: #c2974a;
-  --color-sage: #6e7553;
-  --color-paper: #ede6d8;
-  --color-cream: #f1e7d4;
-  --color-line: #d8cebb;
+  --color-kaala: #0a0a0a;
+  --color-gold: #d8a170;
+  --color-olive: #1e272d;
+  --color-forest: #1b2920;
+  --color-terracotta: #d69e7b;
+  --color-cream: #f8f3ec;
+  --color-white: #ffffff;
+  --color-line: #e6dccd;
 
-  --font-display: var(--font-playfair), serif;
-  --font-serif: var(--font-cormorant), serif;
-  --font-sans: var(--font-hanken), sans-serif;
+  --font-display: var(--font-cinzel), serif;
+  --font-serif: var(--font-playfair), serif;
+  --font-sans: var(--font-inter), sans-serif;
   --font-heading: var(--font-sans);
 
   --color-background: var(--background);
@@ -46,24 +45,24 @@
 }
 
 :root {
-  --background: var(--color-paper);
-  --foreground: var(--color-ink);
-  --card: var(--color-cream);
-  --card-foreground: var(--color-ink);
-  --popover: var(--color-cream);
-  --popover-foreground: var(--color-ink);
-  --primary: var(--color-clay);
-  --primary-foreground: var(--color-cream);
-  --secondary: var(--color-cream);
-  --secondary-foreground: var(--color-ink);
+  --background: var(--color-cream);
+  --foreground: var(--color-olive);
+  --card: var(--color-white);
+  --card-foreground: var(--color-olive);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-olive);
+  --primary: var(--color-gold);
+  --primary-foreground: var(--color-olive);
+  --secondary: var(--color-white);
+  --secondary-foreground: var(--color-olive);
   --muted: var(--color-cream);
-  --muted-foreground: var(--color-ink-soft);
+  --muted-foreground: #4a5358;
   --accent: var(--color-cream);
-  --accent-foreground: var(--color-ink);
+  --accent-foreground: var(--color-olive);
   --destructive: oklch(0.577 0.245 27.325);
   --border: var(--color-line);
   --input: var(--color-line);
-  --ring: var(--color-clay);
+  --ring: var(--color-gold);
   --radius: 0.625rem;
 }
 
@@ -72,7 +71,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-cream text-olive font-sans antialiased;
   }
 }
 

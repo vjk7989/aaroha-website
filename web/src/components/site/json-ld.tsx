@@ -3,42 +3,37 @@ import { absoluteUrl } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const amenities = [
-  "Steam bath",
-  "Massage suite",
-  "Ice bath",
-  "Sound & music therapy",
-  "Rooftop stargazing deck with telescope",
-  "Pool",
-  "Library & co-working",
-  "Bonfire deck",
-  "Wellness kitchen",
+  "Lush lawn",
+  "Hall for 50",
+  "Swimming pool",
+  "3 bedrooms with attached baths",
+  "Terrace machan",
+  "Kitchenette",
+  "Fire altar",
 ];
 
 const description =
-  "A boutique wellness retreat under a hill of stars in Muddenahalli, Nandi Hills: six en-suite rooms, mini spa, Ayurvedic healing kitchen and a rooftop stargazing deck.";
+  "Aaroha is a private event estate in Anekal, Bengaluru: a lush lawn, a hall for 50, a pool and 3 bedrooms for celebrations, weddings, offsites and wellness, as an 8-hour social or a 24-hour stay.";
 
 const graph = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["Resort", "LodgingBusiness"],
-      "@id": absoluteUrl("/#resort"),
-      name: "Nakshatra Wellness Retreat",
+      "@type": ["EventVenue", "LocalBusiness"],
+      "@id": absoluteUrl("/#venue"),
+      name: "Aaroha",
       description,
+      slogan: site.tagline,
       url: absoluteUrl("/"),
-      image: absoluteUrl("/images/hero-villa.jpg"),
+      image: absoluteUrl("/images/estate-sunset.jpg"),
       telephone: site.phone,
-      email: site.email,
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Muddenahalli, Chikkaballapur district, Nandi Hills",
-        addressLocality: "Muddenahalli",
+        addressLocality: "Anekal",
         addressRegion: "Karnataka",
         addressCountry: "IN",
       },
-      checkinTime: "14:00",
-      checkoutTime: "11:00",
-      numberOfRooms: 6,
+      maximumAttendeeCapacity: site.capacity,
       amenityFeature: amenities.map((name) => ({
         "@type": "LocationFeatureSpecification",
         name,
@@ -48,7 +43,7 @@ const graph = {
     {
       "@type": "WebSite",
       "@id": absoluteUrl("/#website"),
-      name: "Nakshatra Wellness Retreat",
+      name: "Aaroha",
       url: absoluteUrl("/"),
       inLanguage: "en-IN",
     },
