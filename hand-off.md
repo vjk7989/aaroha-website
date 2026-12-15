@@ -1,3 +1,10 @@
+# Hand-off 2026-12-16 (Phase 10 done: Hallmark polish LIVE)
+State: https://vjk7989.github.io/aaroha-website/ = Struxora layout + Aaroha skin + Hallmark polish (ADR-16). Local gate: 712 tests (+19 excerpt cases); sloplint 0 FAIL/0 REFLEX (3 WARN: nav/dialog/sheet blur, 1 NOTE: hero 21 words). Deploys run tests+build in CI.
+In flight: none.
+Gotchas: the PC is low on memory → vitest with --maxWorkers=2 --testTimeout=20000; one agent at a time. C: was at 0 MB free (causes the git.exe 0xc000012d popups). Hallmark clone at D:\tools\hallmark (read-only; sloplint runs from D:\tools\hl-run). hallmark-polish.test.ts enforces the rules.
+User inputs pending: real reviews/photos, Instagram URL, booked dates.
+
+## Previous
 # Hand-off 2026-12-15 (Phase 9 done: Struxora layout v2 LIVE)
 State: https://vjk7989.github.io/aaroha-website/ shows the Struxora layout with the Aaroha skin (ADR-15). Gate: 677/677 x2, lint 0 errors, build OK. The old /nakshathra-website/ URL returns 404 (repo renamed, ADR-14).
 In flight: none.
