@@ -2,6 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
+vi.mock("next/image", () => ({
+  // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
+  default: ({ fill: _f, priority: _p, ...props }: Record<string, unknown>) => <img {...props} />,
+}));
+
 const pathnameMock = vi.fn(() => "/");
 vi.mock("next/navigation", () => ({
   usePathname: () => pathnameMock(),
@@ -32,16 +37,23 @@ function header() {
   return screen.getByRole("banner");
 }
 
+function logoSrc() {
+  return within(header()).getByRole("img", { name: "Aaroha" }).getAttribute("src") ?? "";
+}
+
 function expectTransparent() {
-  expect(header()).toHaveClass("bg-transparent", "text-cream");
-  expect(header()).not.toHaveClass("text-ink");
+  expect(header()).toHaveClass("bg-transparent", "text-white");
+  expect(header()).not.toHaveClass("text-olive");
   expect(header()).not.toHaveClass("backdrop-blur");
+  expect(logoSrc()).toContain("logo-light.png");
 }
 
 function expectSolid() {
-  expect(header()).toHaveClass("bg-paper/85", "backdrop-blur", "text-ink");
+  expect(header()).toHaveClass("backdrop-blur", "text-olive");
+  expect(header().className).toMatch(/\bbg-cream/);
   expect(header()).not.toHaveClass("bg-transparent");
-  expect(header()).not.toHaveClass("text-cream");
+  expect(header()).not.toHaveClass("text-white");
+  expect(logoSrc()).toContain("logo-dark.png");
 }
 
 describe("Nav", () => {
@@ -59,12 +71,12 @@ describe("Nav", () => {
     expect(header()).toHaveClass("fixed", "top-0");
   });
 
-  it('is transparent with cream text on "/" at scrollY 0', () => {
+  it('is transparent with white text on "/" at scrollY 0', () => {
     render(<Nav />);
     expectTransparent();
   });
 
-  it("switches to the solid paper/blur/ink style after scrolling past 40px", () => {
+  it("switches to the solid cream/blur/olive style after scrolling past 40px", () => {
     render(<Nav />);
     scrollTo(41);
     expectSolid();
@@ -113,22 +125,45 @@ describe("Nav", () => {
     expect(navLinks).toHaveLength(5);
     expect(links).toHaveLength(5);
     expect(links.map((a) => a.textContent?.trim())).toEqual([
-      "Retreat",
       "Experiences",
+      "Estate",
       "Gallery",
-      "Kitchen",
+      "Journal",
       "Contact",
     ]);
-    expect(within(nav).queryByRole("link", { name: "Location" })).toBeNull();
     expectedLinks.forEach(([label, href], i) => {
       expect(links[i]).toHaveTextContent(label);
       expect(links[i]).toHaveAttribute("href", href);
     });
   });
 
-  it('renders a "Book a stay" link to "/#book"', () => {
+  it("pins the rendered hrefs literally", () => {
     render(<Nav />);
-    expect(screen.getByRole("link", { name: /book a stay/i })).toHaveAttribute("href", "/#book");
+    const nav = within(header()).getAllByRole("navigation")[0];
+    expect(within(nav).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
+      "/#experiences",
+      "/#estate",
+      renderedHref("/gallery/"),
+      renderedHref("/blog/"),
+      renderedHref("/contact/"),
+    ]);
+  });
+
+  it('renders a "Plan your occasion" link to "/#book"', () => {
+    render(<Nav />);
+    expect(screen.getByRole("link", { name: /plan your occasion/i })).toHaveAttribute("href", "/#book");
+  });
+
+  it("renders the Aaroha logo inside a home link", () => {
+    render(<Nav />);
+    const logo = within(header()).getByRole("img", { name: "Aaroha" });
+    expect(logo.closest("a")).toHaveAttribute("href", "/");
+  });
+
+  it("contains no Nakshatra text", () => {
+    const { container } = render(<Nav />);
+    expect(container.textContent).not.toMatch(/nakshatra/i);
+    expect(container.innerHTML).not.toMatch(/nakshatra/i);
   });
 
   it("renders no h1", () => {
@@ -145,15 +180,14 @@ describe("Nav", () => {
     for (const [label, href] of expectedLinks) {
       expect(within(dialog).getByRole("link", { name: label })).toHaveAttribute("href", href);
     }
-    expect(within(dialog).queryByRole("link", { name: "Location" })).toBeNull();
-    // nav links (in order) plus "Book a stay"
+    // nav links (in order) plus "Plan your occasion"
     expect(
       within(dialog)
         .getAllByRole("link")
         .map((a) => a.textContent?.trim())
-        .filter((t) => !/book a stay/i.test(t ?? "")),
+        .filter((t) => !/plan your occasion/i.test(t ?? "")),
     ).toEqual(navLinks.map((l) => l.label));
-    expect(within(dialog).getByRole("link", { name: /book a stay/i })).toHaveAttribute("href", "/#book");
+    expect(within(dialog).getByRole("link", { name: /plan your occasion/i })).toHaveAttribute("href", "/#book");
   });
 
   it("closes the sheet when a link inside it is clicked", async () => {
@@ -161,16 +195,16 @@ describe("Nav", () => {
     render(<Nav />);
     await user.click(screen.getByRole("button", { name: "Open menu" }));
     const dialog = await screen.findByRole("dialog");
-    await user.click(within(dialog).getByRole("link", { name: "Kitchen" }));
+    await user.click(within(dialog).getByRole("link", { name: "Journal" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 
-  it('closes the sheet when its "Book a stay" link is clicked', async () => {
+  it('closes the sheet when its "Plan your occasion" link is clicked', async () => {
     const user = userEvent.setup();
     render(<Nav />);
     await user.click(screen.getByRole("button", { name: "Open menu" }));
     const dialog = await screen.findByRole("dialog");
-    await user.click(within(dialog).getByRole("link", { name: /book a stay/i }));
+    await user.click(within(dialog).getByRole("link", { name: /plan your occasion/i }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 

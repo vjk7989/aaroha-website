@@ -1,38 +1,38 @@
 export const faqs: { q: string; a: string }[] = [
   {
-    q: "Where is Nakshatra Wellness Retreat?",
-    a: "Nakshatra is in Muddenahalli, near Nandi Hills, in Chikkaballapur district, Karnataka. It sits on a quiet rise wrapped in hills and orchards.",
+    q: "Where is Aaroha?",
+    a: "Aaroha is a private event estate in Anekal, on the southern edge of Bengaluru. It spreads across half an acre of lawn, pool and hall, facing the forest and the sunset.",
   },
   {
-    q: "How far is Nakshatra from Bengaluru?",
-    a: "It is about 40 minutes from Bengaluru International Airport and about 1.5 hours from central Bengaluru. Nandi Hills viewpoint is about 30 minutes away and the Skandagiri trek base about 35 minutes.",
+    q: "What occasions can I host at Aaroha?",
+    a: "Birthdays, baby showers and anniversaries; weddings and engagements, including haldi and mehendi; corporate offsites and team building; and wellness gatherings. If you are marking something else, tell us and we will plan it with you.",
   },
   {
-    q: "What rooms are available?",
-    a: "There are six en-suite rooms, each opening onto a private terrace. You can book a single room or take the whole villa.",
+    q: "What is the difference between the 8-hour social and the 24-hour stay?",
+    a: "The 8-hour social is a day and evening gathering at the estate. The 24-hour stay gives your group the private estate for a full day and night, with the family staying over in the bedrooms.",
   },
   {
-    q: "What are the check-in and check-out times?",
-    a: "Check-in is at 2:00 PM and check-out is at 11:00 AM.",
+    q: "How many guests can Aaroha host?",
+    a: "The hall seats 50 guests, and the lawn can hold up to fifty as well. Gatherings range from an intimate ten to a full fifty. For more than 50, message us and we will plan it with you.",
   },
   {
-    q: "What wellness experiences does Nakshatra offer?",
-    a: "The retreat has a mini spa with a steam bath and massage suite, an ice bath, sound and music therapy, and meditation spaces. Guests can also stargaze from the rooftop deck with a telescope, or go on guided nature walks and treks.",
+    q: "Are there bedrooms for overnight guests?",
+    a: "Yes. There are 3 bedrooms with attached baths, usually held for the immediate family. On a 24-hour stay the family stays over at the estate.",
   },
   {
-    q: "What is the food like?",
-    a: "The healing kitchen serves a wellness-nutritionist menu of Ayurvedic meals, detox bowls and farm-to-table plates. South Indian classics such as dosa, idli, rice bowls and filter coffee are on the menu too.",
+    q: "What food is served?",
+    a: "Menus cover South and North Indian cooking, with live counters such as dosa and idli, a tandoor grill and street-style chaat. Dietary customisation is available. On private stays the kitchenette is open for a family member's own recipe.",
   },
   {
-    q: "Who is Nakshatra for?",
-    a: "It is built for couples, small wellness cohorts and whole-villa escapes with family or friends. It suits anyone who wants slow, restful days in the hills.",
+    q: "What wellness experiences are offered?",
+    a: "Wellness at Aaroha moves through five elements and is held by a practitioner rather than left self-guided. It includes sound healing, guided meditation and mud baths. Sessions come as a 60-minute single element, a half-day journey of three elements, or a full 24-hour immersion of all five.",
   },
   {
-    q: "How do I book a stay?",
-    a: "Pick your dates on the site, then send the request on WhatsApp at +91 97427 22000 or by email at stay@nakshatra.retreat. You can request any future date, and we confirm within one working day.",
+    q: "Can Aaroha arrange decor and music?",
+    a: "Yes. An in-house directory covers floral canopies and mandaps, a full PA system across hall and lawn, lawn and tree uplighting, a DJ console with dance-floor lighting, a resident DJ and a live classical ensemble.",
   },
   {
-    q: "When does Nakshatra open?",
-    a: "Nakshatra opens in 2027.",
+    q: "How do I book Aaroha?",
+    a: "Use the Book button on this site: choose a format and date, then send the request on WhatsApp to +91 97427 22000. The team confirms the date and plans the details with you.",
   },
 ];

@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { Play, Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/site/section-header";
 import { testimonials, type Testimonial } from "@/lib/testimonials";
 import { cn } from "@/lib/utils";
+import { whatsappLink } from "@/lib/whatsapp";
 
 const cardBase = "w-[320px] shrink-0 md:w-[380px]";
 
@@ -32,10 +34,10 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
 
   if (item.kind === "text") {
     return (
-      <figure className={cn(cardBase, "rounded-[20px] border border-line bg-cream p-8")}>
+      <figure className={cn(cardBase, "rounded-[18px] border border-line bg-white p-8")}>
         <div className="text-xl text-gold" aria-hidden="true">✦</div>
-        <blockquote className="mt-4 font-serif text-2xl italic leading-snug text-ink">“{item.quote}”</blockquote>
-        <figcaption className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">
+        <blockquote className="mt-4 font-serif text-2xl italic leading-snug text-olive">“{item.quote}”</blockquote>
+        <figcaption className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-olive/70">
           {item.name}
           {item.place ? ` · ${item.place}` : ""}
         </figcaption>
@@ -48,9 +50,9 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
       <a
         href={item.url}
         {...linkProps}
-        className={cn(cardBase, "block rounded-[20px] border border-line bg-cream p-8 transition-colors hover:border-gold")}
+        className={cn(cardBase, "block rounded-[18px] border border-line bg-white p-8 transition-colors hover:border-gold")}
       >
-        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.15em] text-ink-soft">
+        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.15em] text-olive/70">
           <GoogleG />
           Google review
         </div>
@@ -59,8 +61,8 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
             <Star key={i} className={cn("size-4", i < item.rating ? "fill-current" : "opacity-30")} />
           ))}
         </div>
-        <p className="mt-4 font-serif text-xl italic leading-snug text-ink">“{item.quote}”</p>
-        <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">{item.name}</p>
+        <p className="mt-4 font-serif text-xl italic leading-snug text-olive">“{item.quote}”</p>
+        <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-olive/70">{item.name}</p>
       </a>
     );
   }
@@ -69,16 +71,16 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
     <a
       href={item.url}
       {...linkProps}
-      className={cn(cardBase, "group relative block aspect-[9/16] overflow-hidden rounded-[20px] bg-ink text-cream")}
+      className={cn(cardBase, "group relative block aspect-[9/16] overflow-hidden rounded-[18px] bg-kaala text-white")}
     >
       {item.thumb ? (
         <Image src={item.thumb} alt="" fill sizes="380px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-clay via-clay/70 to-ink" />
+        <div className="absolute inset-0 bg-gradient-to-br from-terracotta via-terracotta/70 to-kaala" />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/20" />
+      <div className="absolute inset-0 bg-gradient-to-t from-kaala/85 via-transparent to-kaala/20" />
       <InstagramGlyph className="absolute left-5 top-5 size-7" />
-      <span className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream/20 backdrop-blur">
+      <span className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 backdrop-blur">
         <Play className="size-6 fill-current" />
       </span>
       <div className="absolute inset-x-0 bottom-0 p-6">
@@ -109,10 +111,27 @@ function Half({ copy }: { copy: boolean }) {
 }
 
 export function Testimonials() {
+  if (testimonials.length === 0) {
+    return (
+      <section className="bg-cream py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-6 text-center md:px-10">
+          <SectionHeader eyebrow="Guest words" title="Rested, celebrated, returning" align="center" />
+          <p className="mt-6 font-serif text-lg italic text-olive/75">
+            Our first guests are on their way. Their words will live here.
+          </p>
+          <Button asChild size="pill" className="mt-8">
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+              Be among the first
+            </a>
+          </Button>
+        </div>
+      </section>
+    );
+  }
   return (
-    <section className="bg-paper py-24 md:py-32">
+    <section className="bg-cream py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
-        <SectionHeader eyebrow="Guest words" title="Rested, restored, returning" align="center" />
+        <SectionHeader eyebrow="Guest words" title="Rested, celebrated, returning" align="center" />
       </div>
       <div className="marquee mt-14">
         <div className="marquee-track">

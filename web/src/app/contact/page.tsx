@@ -1,104 +1,96 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { Nav } from "@/components/site/nav";
 import { ContactForm } from "@/components/site/contact-form";
 import { FinalCta } from "@/components/site/final-cta";
 import { Footer } from "@/components/site/footer";
 import { Reveal } from "@/components/site/reveal";
 import { site } from "@/lib/site";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact & Bookings",
   description:
-    "Plan your stay at Nakshatra in Muddenahalli, Nandi Hills. Message us on WhatsApp or email and we reply within one working day.",
-  alternates: { canonical: "./" },
+    "Plan an occasion at Aaroha in Anekal, Bengaluru. Message us on WhatsApp or call, and tell us the format, date and guest count. We confirm the details with you.",
+  alternates: { canonical: "/contact/" },
 };
 
 const steps = [
-  { n: "01", title: "Send your enquiry", text: "Tell us when you would like to come and who is coming with you. A few lines is plenty." },
-  { n: "02", title: "We confirm availability & rates", text: "We reply within one working day with open dates, rates and anything you might want to know." },
-  { n: "03", title: "Arrive and unwind", text: "Come up the hill at your own pace. The rooms are ready, the kettle is warm, and nothing is hurried." },
+  { n: "01", title: "Tell us your occasion", text: "Share the format, a date and roughly how many are coming. A few lines is plenty." },
+  { n: "02", title: "Send it on WhatsApp", text: "The form opens WhatsApp with your details filled in, ready to send to the Aaroha team." },
+  { n: "03", title: "We confirm & plan", text: "We confirm the date and work through the details with you, from food and decor to wellness." },
 ];
 
-const whatsapp = site.socials.find((s) => s.label === "WhatsApp");
+const labelClass = "text-[11px] font-medium uppercase tracking-[0.2em] text-olive/70";
 
 export default function ContactPage() {
   return (
     <>
       <Nav />
       <main>
-        <section className="bg-paper pb-16 pt-36">
+        <section className="bg-cream pb-16 pt-36">
           <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-clay">
+            <div className="flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-gold">
               <span className="h-px w-6 bg-gold" />
-              Get in touch
+              Contact
             </div>
-            <h1 className="mt-5 font-display text-5xl leading-[1.05] tracking-tight text-ink md:text-7xl">
-              Let&apos;s plan your stay.
+            <h1 className="mt-5 font-display text-4xl uppercase leading-tight tracking-[0.04em] text-olive md:text-6xl">
+              Begin your ascent.
             </h1>
           </div>
         </section>
 
-        <section className="bg-paper pb-24">
+        <section className="bg-cream pb-24">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 md:px-10 lg:grid-cols-2 lg:gap-20">
             <Reveal>
-              <h2 className="font-display text-3xl tracking-tight text-ink md:text-4xl">
+              <h2 className="font-display text-2xl uppercase tracking-[0.04em] text-olive md:text-3xl">
                 We&apos;d love to hear from you.
               </h2>
               <ul className="mt-8 space-y-6">
                 <li className="flex gap-4">
-                  <Mail className="mt-1 size-5 shrink-0 text-clay" aria-hidden="true" />
+                  <MessageCircle className="mt-1 size-5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
-                    <div className="text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">Reservations</div>
-                    <a href={`mailto:${site.email}`} className="text-ink hover:text-clay">{site.email}</a>
+                    <div className={labelClass}>WhatsApp</div>
+                    <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-olive hover:text-gold">
+                      Message us on WhatsApp
+                    </a>
                   </div>
                 </li>
                 <li className="flex gap-4">
-                  <Phone className="mt-1 size-5 shrink-0 text-clay" aria-hidden="true" />
+                  <Phone className="mt-1 size-5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
-                    <div className="text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">Phone</div>
-                    <span className="text-ink">{site.phone}</span>
+                    <div className={labelClass}>Call</div>
+                    <a href="tel:+919742722000" className="text-olive hover:text-gold">{site.phone}</a>
                   </div>
                 </li>
                 <li className="flex gap-4">
-                  <MapPin className="mt-1 size-5 shrink-0 text-clay" aria-hidden="true" />
+                  <MapPin className="mt-1 size-5 shrink-0 text-gold" aria-hidden="true" />
                   <div>
-                    <div className="text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">Address</div>
-                    {site.address.map((l) => (
-                      <div key={l} className="text-ink">{l}</div>
-                    ))}
+                    <div className={labelClass}>Location</div>
+                    <div className="text-olive">{site.location}</div>
                   </div>
                 </li>
-                {whatsapp && (
-                  <li className="flex gap-4">
-                    <MessageCircle className="mt-1 size-5 shrink-0 text-clay" aria-hidden="true" />
-                    <div>
-                      <div className="text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">WhatsApp</div>
-                      <a href={whatsapp.href} className="text-ink hover:text-clay">Message us on WhatsApp</a>
-                    </div>
-                  </li>
-                )}
               </ul>
-              <p className="mt-8 font-serif text-xl italic text-ink-soft">Replies within one working day.</p>
+              <p className="mt-8 font-serif text-xl italic text-olive/75">{site.tagline}.</p>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="rounded-[20px] bg-cream p-6 md:p-10">
+              <div className="rounded-[20px] border border-line bg-white p-6 md:p-10">
                 <ContactForm />
               </div>
             </Reveal>
           </div>
         </section>
 
-        <section className="bg-cream py-24">
+        <section className="bg-terracotta/20 py-24">
           <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <h2 className="font-display text-3xl tracking-tight text-ink md:text-4xl">How it works</h2>
+            <h2 className="font-display text-2xl uppercase tracking-[0.04em] text-olive md:text-3xl">How it works</h2>
             <ol className="mt-12 grid gap-10 md:grid-cols-3">
               {steps.map((s, i) => (
                 <Reveal key={s.n} delay={i * 0.1}>
                   <li className="list-none">
                     <div className="font-display text-4xl text-gold">{s.n}</div>
-                    <h3 className="mt-3 font-display text-xl text-ink">{s.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{s.text}</p>
+                    <h3 className="mt-3 font-display text-lg uppercase tracking-[0.04em] text-olive">{s.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-olive/75">{s.text}</p>
                   </li>
                 </Reveal>
               ))}
@@ -106,9 +98,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <div className="bg-paper pt-24">
-          <FinalCta />
-        </div>
+        <FinalCta />
       </main>
       <Footer />
     </>

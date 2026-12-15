@@ -4,10 +4,10 @@ import { SectionHeader } from "@/components/site/section-header";
 
 describe("SectionHeader", () => {
   it("renders the eyebrow and an h2 with the title", () => {
-    render(<SectionHeader eyebrow="The Retreat" title="Under the stars" />);
-    expect(screen.getByText("The Retreat")).toBeInTheDocument();
+    render(<SectionHeader eyebrow="The setting" title="Above a forest" />);
+    expect(screen.getByText("The setting")).toBeInTheDocument();
     const h2 = screen.getByRole("heading", { level: 2 });
-    expect(h2).toHaveTextContent("Under the stars");
+    expect(h2).toHaveTextContent("Above a forest");
   });
 
   it("renders exactly one heading", () => {
@@ -16,9 +16,8 @@ describe("SectionHeader", () => {
   });
 
   it("renders the kicker when given", () => {
-    render(<SectionHeader eyebrow="E" title="T" kicker="Slow mornings" />);
-    const kicker = screen.getByText("Slow mornings");
-    expect(kicker.tagName).toBe("P");
+    render(<SectionHeader eyebrow="E" title="T" kicker="Slow evenings" />);
+    expect(screen.getByText("Slow evenings").tagName).toBe("P");
   });
 
   it("renders no kicker element when absent", () => {
@@ -33,35 +32,39 @@ describe("SectionHeader", () => {
 
   it("is left aligned by default (no centering classes)", () => {
     const { container } = render(<SectionHeader eyebrow="E" title="T" />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root).not.toHaveClass("text-center");
+    expect(container.firstElementChild).not.toHaveClass("text-center");
     expect(screen.getByRole("heading")).not.toHaveClass("mx-auto");
   });
 
   it('centers when align="center"', () => {
     const { container } = render(<SectionHeader eyebrow="Eyebrow" title="T" align="center" />);
-    const root = container.firstElementChild as HTMLElement;
-    expect(root).toHaveClass("text-center");
+    expect(container.firstElementChild).toHaveClass("text-center");
     expect(screen.getByRole("heading")).toHaveClass("mx-auto");
     expect(screen.getByText("Eyebrow")).toHaveClass("justify-center");
   });
 
-  it("uses light-background colours by default", () => {
+  it("uses olive (dark) text on light backgrounds by default", () => {
     render(<SectionHeader eyebrow="Eyebrow" title="T" kicker="K" />);
-    expect(screen.getByText("Eyebrow")).toHaveClass("text-clay");
-    expect(screen.getByRole("heading")).toHaveClass("text-ink");
-    expect(screen.getByText("K")).toHaveClass("text-ink-soft");
+    expect(screen.getByText("Eyebrow")).toHaveClass("text-gold");
+    const h2 = screen.getByRole("heading");
+    expect(h2).toHaveClass("text-olive");
+    expect(h2).not.toHaveClass("text-white");
+    expect(screen.getByText("K").className).toMatch(/\btext-olive/);
   });
 
-  it("switches colour classes when dark", () => {
+  it("switches to light text classes when dark", () => {
     render(<SectionHeader eyebrow="Eyebrow" title="T" kicker="K" dark />);
-    const eyebrow = screen.getByText("Eyebrow");
     const h2 = screen.getByRole("heading");
-    expect(eyebrow).toHaveClass("text-gold");
-    expect(eyebrow).not.toHaveClass("text-clay");
-    expect(h2).toHaveClass("text-cream");
-    expect(h2).not.toHaveClass("text-ink");
-    expect(screen.getByText("K")).toHaveClass("text-cream/80");
+    expect(h2).toHaveClass("text-white");
+    expect(h2).not.toHaveClass("text-olive");
+    const kicker = screen.getByText("K");
+    expect(kicker.className).toMatch(/\btext-white/);
+    expect(kicker.className).not.toMatch(/\btext-olive/);
+  });
+
+  it("uses none of the old Nakshatra palette classes", () => {
+    const { container } = render(<SectionHeader eyebrow="E" title="T" kicker="K" dark />);
+    expect(container.innerHTML).not.toMatch(/\b(?:text|bg)-(?:clay|ink|sage|paper)\b/);
   });
 
   it("merges a custom className onto the root", () => {

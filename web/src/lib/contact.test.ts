@@ -1,184 +1,121 @@
 import { describe, expect, it } from "vitest";
-import { buildEnquiryMailto, validateEnquiry, type Enquiry } from "@/lib/contact";
-import { site } from "@/lib/site";
+import { buildEnquiryWhatsApp, validateEnquiry, type Enquiry } from "@/lib/contact";
 
-const valid: Enquiry = {
+const base: Enquiry = {
   name: "Asha",
-  email: "asha@example.com",
   phone: "",
-  dates: "",
-  message: "Two nights in March please.",
+  occasion: "",
+  date: "",
+  guests: "",
+  message: "Hello",
 };
 
-const enq = (over: Partial<Enquiry> = {}): Enquiry => ({ ...valid, ...over });
+const PREFIX = "https://wa.me/919742722000?text=";
+
+function decode(link: string): string {
+  expect(link.startsWith(PREFIX)).toBe(true);
+  const raw = link.slice(PREFIX.length);
+  expect(raw).not.toMatch(/[&?#=+ ]/);
+  expect([...new URL(link).searchParams.keys()]).toEqual(["text"]);
+  return decodeURIComponent(raw);
+}
 
 describe("validateEnquiry", () => {
-  it("returns {} with no keys for a fully valid input", () => {
-    const errs = validateEnquiry(valid);
-    expect(errs).toEqual({});
-    expect(Object.keys(errs)).toHaveLength(0);
+  it("returns no errors for a name and a message", () => {
+    expect(validateEnquiry(base)).toEqual({});
   });
 
-  it("returns all three exact messages for empty input", () => {
-    expect(
-      validateEnquiry({ name: "", email: "", phone: "", dates: "", message: "" }),
-    ).toEqual({
-      name: "Please tell us your name",
-      email: "Please enter a valid email",
-      message: "Please add a short message",
+  it("requires a name", () => {
+    expect(validateEnquiry({ ...base, name: "" }).name).toBeTruthy();
+  });
+
+  it("requires a message", () => {
+    expect(validateEnquiry({ ...base, message: "" }).message).toBeTruthy();
+  });
+
+  it("treats whitespace-only name and message as empty", () => {
+    const e = validateEnquiry({ ...base, name: "   ", message: "\n\t " });
+    expect(Object.keys(e).sort()).toEqual(["message", "name"]);
+  });
+
+  it("accepts a single non-space character", () => {
+    expect(validateEnquiry({ ...base, name: " A ", message: " x " })).toEqual({});
+  });
+
+  it("phone is optional, whatever its content", () => {
+    expect(validateEnquiry({ ...base, phone: "" })).toEqual({});
+    expect(validateEnquiry({ ...base, phone: "not a number" })).toEqual({});
+  });
+
+  it("only ever reports name and message; never an email key", () => {
+    const e = validateEnquiry({
+      name: "",
+      phone: "",
+      occasion: "",
+      date: "",
+      guests: "",
+      message: "",
     });
-  });
-
-  it("treats a whitespace-only name as invalid", () => {
-    expect(validateEnquiry(enq({ name: "   \t\n " }))).toEqual({
-      name: "Please tell us your name",
-    });
-  });
-
-  it("treats a whitespace-only message as invalid", () => {
-    expect(validateEnquiry(enq({ message: " \n\n  " }))).toEqual({
-      message: "Please add a short message",
-    });
-  });
-
-  it("accepts a single non-space character name and message (boundary)", () => {
-    expect(validateEnquiry(enq({ name: "A", message: "x" }))).toEqual({});
-  });
-
-  it.each(["a@b", "a b@c.com", "@c.com", "a@.com", "a@b.", "abc", "a@@b.com", "   "])(
-    "rejects invalid email %j",
-    (email) => {
-      expect(validateEnquiry(enq({ email }))).toEqual({
-        email: "Please enter a valid email",
-      });
-    },
-  );
-
-  it.each(["a@b.co", "guest@example.co.in", " guest@example.co.in ", "\tx@y.io\n"])(
-    "accepts valid email %j (trimmed)",
-    (email) => {
-      expect(validateEnquiry(enq({ email }))).toEqual({});
-    },
-  );
-
-  it("never produces errors for phone or dates, whatever their content", () => {
-    for (const v of ["", "   ", "not a phone", "!!!", "x".repeat(500)]) {
-      const errs = validateEnquiry(enq({ phone: v, dates: v }));
-      expect(errs).toEqual({});
-      expect(errs).not.toHaveProperty("phone");
-      expect(errs).not.toHaveProperty("dates");
-    }
-  });
-
-  it("does not report phone/dates keys even when other fields are invalid", () => {
-    const errs = validateEnquiry({ name: "", email: "", phone: "", dates: "", message: "" });
-    expect(Object.keys(errs).sort()).toEqual(["email", "message", "name"]);
+    expect(Object.keys(e).sort()).toEqual(["message", "name"]);
+    expect(e).not.toHaveProperty("email");
   });
 });
 
-function parse(mailto: string) {
-  expect(mailto.startsWith(`mailto:${site.email}?`)).toBe(true);
-  const query = mailto.slice(mailto.indexOf("?") + 1);
-  const params = new URLSearchParams(query);
-  return { query, params };
-}
-
-describe("buildEnquiryMailto", () => {
-  it("targets stay@nakshatra.retreat with subject then body", () => {
-    const url = buildEnquiryMailto(valid);
-    expect(site.email).toBe("stay@nakshatra.retreat");
-    expect(url).toMatch(/^mailto:stay@nakshatra\.retreat\?subject=[^&]*&body=[^&]*$/);
+describe("buildEnquiryWhatsApp", () => {
+  it("builds a wa.me link with a single text param and no '+'", () => {
+    const link = buildEnquiryWhatsApp(base);
+    decode(link);
+    expect(link).not.toContain("+");
   });
 
-  it('uses the subject "Stay enquiry — <name>" (trimmed name)', () => {
-    const { params } = parse(buildEnquiryMailto(enq({ name: "  Asha  " })));
-    expect(params.get("subject")).toBe("Stay enquiry — Asha");
-  });
-
-  it("encodes with encodeURIComponent: %20 not + for spaces, and round-trips", () => {
-    const v = enq({ name: "Asha Rao", message: "Hello there friend" });
-    const url = buildEnquiryMailto(v);
-    expect(url).not.toContain("+");
-    expect(url).toContain("%20");
-    const subjectRaw = url.match(/subject=([^&]*)/)![1];
-    expect(subjectRaw).toBe(encodeURIComponent("Stay enquiry — Asha Rao"));
-    expect(decodeURIComponent(subjectRaw)).toBe("Stay enquiry — Asha Rao");
-    const bodyRaw = url.match(/body=([^&]*)/)![1];
-    expect(decodeURIComponent(bodyRaw)).toBe(
-      "Name: Asha Rao\nEmail: asha@example.com\n\nHello there friend",
+  it("includes all lines when filled, plus the message", () => {
+    const text = decode(
+      buildEnquiryWhatsApp({
+        name: "Asha",
+        phone: "+91 98450 00000",
+        occasion: "Birthday",
+        date: "12 March",
+        guests: "30",
+        message: "Can we bring a cake?",
+      }),
     );
+    const lines = text.split("\n");
+    expect(lines).toContain("Name: Asha");
+    expect(lines).toContain("Phone: +91 98450 00000");
+    expect(lines).toContain("Occasion: Birthday");
+    expect(lines).toContain("Date: 12 March");
+    expect(lines).toContain("Guests: 30");
+    expect(lines).toContain("Can we bring a cake?");
   });
 
-  it("omits Phone and Dates lines when empty or whitespace-only", () => {
-    const { params } = parse(buildEnquiryMailto(enq({ phone: "  ", dates: "" })));
-    const body = params.get("body")!;
-    expect(body).toBe("Name: Asha\nEmail: asha@example.com\n\nTwo nights in March please.");
-    expect(body).not.toContain("Phone:");
-    expect(body).not.toContain("Dates:");
-  });
-
-  it("includes Phone and Dates lines (trimmed) when given, before the blank line", () => {
-    const { params } = parse(
-      buildEnquiryMailto(enq({ phone: " +91 98765 43210 ", dates: " 12–14 March " })),
+  it("omits Phone/Occasion/Date/Guests lines when empty or whitespace", () => {
+    const text = decode(
+      buildEnquiryWhatsApp({ ...base, phone: "  ", occasion: "", date: " ", guests: "" }),
     );
-    expect(params.get("body")).toBe(
-      "Name: Asha\nEmail: asha@example.com\nPhone: +91 98765 43210\nDates: 12–14 March\n\nTwo nights in March please.",
+    expect(text).toContain("Name: Asha");
+    expect(text).not.toMatch(/Phone:|Occasion:|Date:|Guests:/);
+    expect(text).toContain("Hello");
+  });
+
+  it("trims name, optional fields and message", () => {
+    const text = decode(
+      buildEnquiryWhatsApp({ ...base, name: "  Asha  ", guests: " 12 ", message: "  Hi  " }),
     );
+    const lines = text.split("\n");
+    expect(lines).toContain("Name: Asha");
+    expect(lines).toContain("Guests: 12");
+    expect(lines[lines.length - 1]).toBe("Hi");
   });
 
-  it("includes only Phone when dates is empty, and only Dates when phone is empty", () => {
-    const p = parse(buildEnquiryMailto(enq({ phone: "123" }))).params.get("body")!;
-    expect(p).toContain("Phone: 123");
-    expect(p).not.toContain("Dates:");
-    const d = parse(buildEnquiryMailto(enq({ dates: "May" }))).params.get("body")!;
-    expect(d).toContain("Dates: May");
-    expect(d).not.toContain("Phone:");
+  it("never contains an email line", () => {
+    expect(decode(buildEnquiryWhatsApp(base)).toLowerCase()).not.toContain("email");
   });
 
-  it("trims the email in the body", () => {
-    const body = parse(buildEnquiryMailto(enq({ email: " guest@example.co.in " }))).params.get(
-      "body",
-    )!;
-    expect(body).toContain("Email: guest@example.co.in\n");
-  });
-
-  it("cannot be injected with & ? # = or newlines: exactly subject and body params", () => {
-    const evil = "x&cc=evil@bad.com?bcc=b@b.com#frag=1\r\nTo: z@z.com";
-    const v: Enquiry = {
-      name: evil,
-      email: "a@b.co&to=c@d.com",
-      phone: "1&body=pwn",
-      dates: "#?=&",
-      message: `hi\n&subject=override\n${evil}`,
-    };
-    const url = buildEnquiryMailto(v);
-    expect(url).not.toContain("#");
-    const { query, params } = parse(url);
-    expect(query.split("&")).toHaveLength(2);
-    expect([...params.keys()]).toEqual(["subject", "body"]);
-    expect(params.getAll("subject")).toHaveLength(1);
-    expect(params.getAll("body")).toHaveLength(1);
-    expect(params.get("subject")).toBe(`Stay enquiry — ${evil.trim()}`);
-    expect(params.get("body")).toBe(
-      [
-        `Name: ${evil.trim()}`,
-        "Email: a@b.co&to=c@d.com",
-        "Phone: 1&body=pwn",
-        "Dates: #?=&",
-        "",
-        `hi\n&subject=override\n${evil}`.trim(),
-      ].join("\n"),
-    );
-  });
-
-  it("parses with the WHATWG URL parser to the same two params", () => {
-    const url = new URL(
-      buildEnquiryMailto(enq({ name: "a=b&c", message: "d?e#f" })),
-    );
-    expect(url.protocol).toBe("mailto:");
-    expect(url.pathname).toBe("stay@nakshatra.retreat");
-    expect(url.hash).toBe("");
-    expect([...url.searchParams.keys()]).toEqual(["subject", "body"]);
-    expect(url.searchParams.get("subject")).toBe("Stay enquiry — a=b&c");
+  it("special characters cannot inject params", () => {
+    const evil = "a&text=b?c=d#e+f";
+    const link = buildEnquiryWhatsApp({ ...base, name: evil, message: evil });
+    const text = decode(link);
+    expect(new URL(link).searchParams.get("text")).toBe(text);
+    expect(text).toContain(`Name: ${evil}`);
   });
 });

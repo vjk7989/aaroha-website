@@ -1,9 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import type { Metadata } from "next";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 
 vi.mock("next/font/google", () => {
   const font = () => ({ variable: "x", className: "x" });
-  return { Playfair_Display: font, Cormorant_Garamond: font, Hanken_Grotesk: font };
+  return { Cinzel: font, Playfair_Display: font, Inter: font };
 });
 
 describe("seo helpers", () => {
@@ -39,41 +40,52 @@ describe("seo helpers", () => {
 });
 
 describe("root layout metadata", () => {
-  it("metadataBase, title, description, openGraph, twitter and robots", async () => {
-    const { metadata } = await import("@/app/layout");
+  let metadata: Metadata;
+  // The layout pulls in the whole client tree; the first import can be slow.
+  beforeAll(async () => {
+    ({ metadata } = await import("@/app/layout"));
+  }, 60_000);
 
+  it('title.default names "Private Event Estate" and "Bengaluru"; template "%s · Aaroha"', () => {
     expect((metadata.metadataBase as URL).href.startsWith(siteUrl)).toBe(true);
-
     const title = metadata.title as { default: string; template: string };
-    expect(title.template).toContain("%s");
-    expect(title.template).toContain("Nakshatra");
-    expect(title.default).toContain("Nandi Hills");
+    expect(title.default).toContain("Private Event Estate");
+    expect(title.default).toContain("Bengaluru");
+    expect(title.template).toBe("%s · Aaroha");
+    expect(JSON.stringify(metadata)).not.toMatch(/nakshatra wellness|nandi hills/i);
+  });
 
+  it('description is 50..160 chars and contains "private event estate in Bengaluru"', () => {
     const description = metadata.description as string;
     expect(description.length).toBeGreaterThanOrEqual(50);
     expect(description.length).toBeLessThanOrEqual(160);
-    expect(description).toContain("Nandi Hills");
+    expect(description.toLowerCase()).toContain("private event estate in bengaluru");
+  });
 
+  it("openGraph: absolute estate-sunset.jpg 1024x768, locale en_IN, siteName Aaroha", () => {
     const og = metadata.openGraph as {
       locale: string;
       type: string;
+      siteName: string;
       images: { url: string; width: number; height: number }[];
     };
     expect(og.locale).toBe("en_IN");
     expect(og.type).toBe("website");
-    const img = og.images.find((i) => String(i.url).endsWith("hero-villa.jpg"));
+    expect(og.siteName).toBe("Aaroha");
+    const img = og.images.find((i) => String(i.url).endsWith("/images/estate-sunset.jpg"));
     expect(img).toBeDefined();
-    expect(String(img!.url).startsWith(`${siteUrl}/`)).toBe(true);
-    expect(img!.width).toBe(1201);
-    expect(img!.height).toBe(880);
+    expect(String(img!.url)).toBe(`${siteUrl}/images/estate-sunset.jpg`);
+    expect(img!.width).toBe(1024);
+    expect(img!.height).toBe(768);
+  });
 
+  it("twitter card and robots", () => {
     expect((metadata.twitter as { card: string }).card).toBe("summary_large_image");
     expect((metadata.robots as { index: boolean }).index).toBe(true);
   });
 
-  it("the contact page title fits the layout template", async () => {
-    const { metadata } = await import("@/app/layout");
+  it("the contact page title fits the layout template", () => {
     const { template } = metadata.title as { template: string };
-    expect(template.replace("%s", "Contact")).toBe("Contact · Nakshatra Wellness Retreat");
+    expect(template.replace("%s", "Contact & Bookings")).toBe("Contact & Bookings · Aaroha");
   });
 });

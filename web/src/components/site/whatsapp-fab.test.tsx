@@ -26,6 +26,14 @@ describe("WhatsAppFab", () => {
     expect(href).not.toContain("+");
   });
 
+  it('the prefilled text mentions "Aaroha" and not Nakshatra', () => {
+    render(<WhatsAppFab />);
+    const href = screen.getByRole("link", { name: "Chat with us on WhatsApp" }).getAttribute("href")!;
+    const text = new URL(href).searchParams.get("text")!;
+    expect(text).toContain("Aaroha");
+    expect(text).not.toMatch(/nakshatra/i);
+  });
+
   it('opens in a new tab with rel "noopener" and "noreferrer"', () => {
     render(<WhatsAppFab />);
     const link = screen.getByRole("link", { name: "Chat with us on WhatsApp" });

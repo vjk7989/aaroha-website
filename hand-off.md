@@ -1,3 +1,11 @@
+# Hand-off 2026-12-15 (Aaroha rebuild in progress)
+State: The user switched the site to AAROHA (PDF brand guide) and chose to replace Nakshatra in the same repo/URL (ADR-13). Nakshatra WIP is archived on branch nakshatra-archive (c54ae93, pushed). Local main = c54ae93 + Aaroha assets (not pushed). Live site still shows Nakshatra (973ecd3).
+In flight: A1 foundation → new lean-developer.
+Next: A2 (D1) / A3 (D2) / A4 (D3) in parallel after A1, then A5, A6, tests, gate, deploy.
+Assets: PDF extraction in scratchpad/aaroha (text.txt, sheet1/2.png, img/, logo/). Photos in web/public/images (23), logos in web/public/brand.
+Gotchas: npm needs --cache D:\Caches\npm; D: ~1.8 GB free. There is no Aaroha email; WhatsApp only.
+
+## Previous
 # Hand-off 2026-12-15 (STOPPED by user mid-Phase 5/6)
 State: Live site = commit 973ecd3 (Phases 0-4). Phase 5/6 work is UNCOMMITTED in web/ and not deployed.
 Stopped mid-task: T17 journal (D2, partial files possible in src/lib/blog.ts, src/app/blog/), T13 page/nav assembly (D1, state unknown), T15/T16 tests (partial).

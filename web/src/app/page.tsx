@@ -1,14 +1,13 @@
 import { Nav } from "@/components/site/nav";
 import { Hero } from "@/components/site/hero";
-import { Pillars } from "@/components/site/pillars";
-import { Stats } from "@/components/site/stats";
-import { About } from "@/components/site/about";
-import { Spaces } from "@/components/site/spaces";
+import { TheName } from "@/components/site/the-name";
+import { Setting } from "@/components/site/setting";
+import { Invitation } from "@/components/site/invitation";
+import { EstateAmenities } from "@/components/site/estate-amenities";
 import { Experiences } from "@/components/site/experiences";
-import { Kitchen } from "@/components/site/kitchen";
+import { WellnessElements } from "@/components/site/wellness-elements";
+import { Culinary } from "@/components/site/culinary";
 import { GalleryTeaser } from "@/components/site/gallery-teaser";
-import { Essence } from "@/components/site/essence";
-import { Location } from "@/components/site/location";
 import { Testimonials } from "@/components/site/testimonials";
 import { Faq } from "@/components/site/faq";
 import { Booking } from "@/components/site/booking";
@@ -21,15 +20,14 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Pillars />
-        <Stats />
-        <About />
-        <Spaces />
+        <TheName />
+        <Setting />
+        <Invitation />
         <Experiences />
-        <Kitchen />
+        <WellnessElements />
+        <EstateAmenities />
+        <Culinary />
         <GalleryTeaser />
-        <Essence />
-        <Location />
         <Testimonials />
         <Faq />
         <Booking />

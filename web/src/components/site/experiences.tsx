@@ -1,78 +1,56 @@
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/site/section-header";
 import { Reveal } from "@/components/site/reveal";
+import { experiences } from "@/lib/experiences";
+import { asset } from "@/lib/asset";
 
-const items = [
-  {
-    tag: "Nature",
-    title: "Hill & trail",
-    body: "Skandagiri sunrise-trek point, guided nature walks, and the community parks & gardens at the foot of Nandi Hills.",
-  },
-  {
-    tag: "Rejuvenation",
-    title: "Mini spa",
-    body: "Steam bath, massage suite and a tea & therapy-drink bar, with on-demand therapists at your door.",
-  },
-  {
-    tag: "Meditation",
-    title: "Stillness & sky",
-    body: "Hill-view mindful spaces, a garden gazebo, and a rooftop stargazing deck with a telescope.",
-  },
-  {
-    tag: "Revitals",
-    title: "Mind & body",
-    body: "Ice bath, sound and music therapy, art, cooking sessions and a pool — for a genuine reset.",
-  },
-  {
-    tag: "Community",
-    title: "Clubhouse",
-    body: "A shared lounge with indoor games, a library nook and co-working, plus a bonfire deck and event lawn.",
-  },
-  {
-    tag: "Nourishment",
-    title: "Healing kitchen",
-    body: "A wellness-nutritionist menu of Ayurvedic meals, detox bowls, farm-to-table plates and South Indian classics.",
-  },
-];
+function excerpt(s: string) {
+  const first = s.split(/(?<=[.—])\s/)[0];
+  return first.length > 120 ? `${first.slice(0, 117).trimEnd()}…` : first;
+}
 
 export function Experiences() {
   return (
-    <section id="experiences" className="bg-paper py-24 md:py-32">
+    <section id="experiences" className="bg-terracotta py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeader
-            eyebrow="The experience"
-            title="Your journey to inner peace"
-            kicker="Six ways to switch off"
-          />
-          <Reveal>
-            <Button asChild className="h-11 rounded-full px-6 text-sm">
-              <Link href="/#book">
-                Plan your stay
-                <ArrowUpRight className="size-4" />
-              </Link>
-            </Button>
-          </Reveal>
-        </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((it, i) => (
-            <Reveal key={it.title} delay={(i % 3) * 0.08}>
-              <article className="h-full rounded-[20px] border border-line bg-cream p-8 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-sm tabular-nums text-clay">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="rounded-full bg-sage/15 px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-sage">
-                    {it.tag}
+        <SectionHeader
+          eyebrow="Experiences"
+          title="Four ways to hold time here"
+          kicker="Each shaped by the same estate, told a different way."
+        />
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
+          {experiences.map((e, i) => (
+            <Reveal key={e.slug} delay={(i % 2) * 0.08}>
+              <Link
+                href={`/experiences/${e.slug}/`}
+                className="group block h-full overflow-hidden rounded-[18px] bg-cream transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image
+                    src={asset(e.hero)}
+                    alt={`${e.title} at Aaroha estate`}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-4 top-4 rounded-full bg-olive/80 px-3 py-1 font-sans text-[11px] uppercase tracking-[0.2em] text-gold">
+                    {e.format}
                   </span>
                 </div>
-                <h3 className="mt-8 font-display text-2xl text-ink">{it.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-ink-soft">
-                  {it.body}
-                </p>
-              </article>
+                <div className="p-7">
+                  <span className="font-display text-sm tracking-[0.2em] text-gold">{e.number}</span>
+                  <h3 className="mt-3 font-display text-2xl uppercase tracking-[0.06em] text-olive">
+                    {e.title}
+                  </h3>
+                  <p className="mt-3 font-serif text-base italic text-olive/75">{excerpt(e.story)}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 font-sans text-[12px] font-medium uppercase tracking-[0.2em] text-olive">
+                    Explore
+                    <ArrowUpRight className="size-4 text-gold transition group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </Link>
             </Reveal>
           ))}
         </div>

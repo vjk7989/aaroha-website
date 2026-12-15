@@ -8,12 +8,12 @@ import { gallery } from "@/lib/gallery";
 
 export function GalleryTeaser() {
   return (
-    <section className="bg-paper py-24 md:py-32">
+    <section className="bg-cream py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeader eyebrow="Gallery" title="Moments at Nakshatra" />
+          <SectionHeader eyebrow="Gallery" title="Moments at Aaroha" />
           <Reveal delay={0.08}>
-            <Button asChild className="group h-11 rounded-full bg-clay px-6 text-sm text-cream hover:bg-clay/90">
+            <Button asChild size="pill" className="group">
               <Link href="/gallery/">
                 View the full gallery
                 <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

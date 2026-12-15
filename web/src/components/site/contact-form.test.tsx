@@ -1,176 +1,141 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ContactForm } from "@/components/site/contact-form";
-import { buildEnquiryMailto } from "@/lib/contact";
+import { buildEnquiryWhatsApp } from "@/lib/contact";
 
-const originalLocation = window.location;
-let fakeLocation: { href: string };
+let openSpy: ReturnType<typeof vi.fn>;
+const originalOpen = window.open;
 
 beforeEach(() => {
-  fakeLocation = { href: "http://localhost/contact" };
-  Object.defineProperty(window, "location", {
-    configurable: true,
-    writable: true,
-    value: fakeLocation,
-  });
+  openSpy = vi.fn();
+  window.open = openSpy as unknown as typeof window.open;
 });
 
 afterEach(() => {
-  Object.defineProperty(window, "location", {
-    configurable: true,
-    writable: true,
-    value: originalLocation,
-  });
+  window.open = originalOpen;
 });
 
-const field = (name: RegExp) => screen.getByLabelText(name);
-const submit = () => screen.getByRole("button", { name: /send enquiry/i });
+const submit = () => screen.getByRole("button", { name: /send on whatsapp/i });
 
 describe("ContactForm", () => {
   it("labels every field accessibly", () => {
     render(<ContactForm />);
     expect(screen.getByRole("textbox", { name: /^name$/i })).toHaveAttribute("id", "name");
-    expect(screen.getByRole("textbox", { name: /^email$/i })).toHaveAttribute("id", "email");
     expect(screen.getByRole("textbox", { name: /phone/i })).toHaveAttribute("id", "phone");
-    expect(screen.getByRole("textbox", { name: /dates/i })).toHaveAttribute("id", "dates");
+    expect(screen.getByRole("textbox", { name: /occasion/i })).toHaveAttribute("id", "occasion");
+    expect(screen.getByRole("textbox", { name: /date/i })).toHaveAttribute("id", "date");
+    expect(screen.getByRole("textbox", { name: /guests/i })).toHaveAttribute("id", "guests");
     expect(screen.getByRole("textbox", { name: /message/i })).toHaveAttribute("id", "message");
   });
 
-  it('has a submit button "Send enquiry"', () => {
-    render(<ContactForm />);
-    const btn = submit();
-    expect(btn).toHaveAttribute("type", "submit");
-    expect(btn).toHaveTextContent("Send enquiry");
+  it("has no email field at all", () => {
+    const { container } = render(<ContactForm />);
+    expect(screen.queryByLabelText(/email/i)).toBeNull();
+    expect(container.querySelector('input[type="email"]')).toBeNull();
+    expect(container.querySelector('[name="email"], #email')).toBeNull();
+    expect(container.innerHTML).not.toContain("mailto:");
   });
 
-  it("shows no errors, no aria-invalid and no status before submitting", () => {
+  it('has a submit button "Send on WhatsApp"', () => {
     render(<ContactForm />);
-    expect(screen.queryByText(/please/i)).toBeNull();
-    expect(screen.queryByRole("status")).toBeNull();
-    for (const n of [/^name$/i, /^email$/i, /message/i]) {
-      expect(field(n)).not.toHaveAttribute("aria-invalid");
-      expect(field(n)).not.toHaveAttribute("aria-describedby");
-    }
+    expect(submit()).toHaveAttribute("type", "submit");
   });
 
-  it("submitting empty shows 3 linked errors and does not navigate", async () => {
-    const user = userEvent.setup();
+  it("starts with no errors and no aria-invalid", () => {
     render(<ContactForm />);
-    await user.click(submit());
-
-    const cases: [RegExp, string][] = [
-      [/^name$/i, "Please tell us your name"],
-      [/^email$/i, "Please enter a valid email"],
-      [/message/i, "Please add a short message"],
-    ];
-    for (const [label, msg] of cases) {
-      const input = field(label);
-      expect(input).toHaveAttribute("aria-invalid", "true");
-      const id = input.getAttribute("aria-describedby");
-      expect(id).toBeTruthy();
-      const errEl = document.getElementById(id!);
-      expect(errEl).not.toBeNull();
-      expect(errEl).toHaveTextContent(msg);
-      expect(input).toHaveAccessibleDescription(msg);
-    }
-    expect(field(/phone/i)).not.toHaveAttribute("aria-invalid");
-    expect(field(/dates/i)).not.toHaveAttribute("aria-invalid");
-    expect(fakeLocation.href).toBe("http://localhost/contact");
+    expect(screen.getByLabelText(/^name$/i)).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByLabelText(/message/i)).not.toHaveAttribute("aria-invalid");
     expect(screen.queryByRole("status")).toBeNull();
   });
 
-  it("whitespace-only fields are still rejected and do not navigate", async () => {
+  it("empty submit shows inline errors with aria-invalid/aria-describedby and does not open WhatsApp", async () => {
     const user = userEvent.setup();
-    render(<ContactForm />);
-    await user.type(field(/^name$/i), "   ");
-    await user.type(field(/^email$/i), "   ");
-    await user.type(field(/message/i), "   ");
+    const { container } = render(<ContactForm />);
     await user.click(submit());
-    expect(screen.getByText("Please tell us your name")).toBeInTheDocument();
-    expect(screen.getByText("Please enter a valid email")).toBeInTheDocument();
-    expect(screen.getByText("Please add a short message")).toBeInTheDocument();
-    expect(fakeLocation.href).toBe("http://localhost/contact");
+    const name = screen.getByLabelText(/^name$/i);
+    const message = screen.getByLabelText(/message/i);
+    expect(name).toHaveAttribute("aria-invalid", "true");
+    expect(name).toHaveAttribute("aria-describedby", "name-error");
+    expect(message).toHaveAttribute("aria-invalid", "true");
+    expect(message).toHaveAttribute("aria-describedby", "message-error");
+    expect(container.querySelector("#name-error")?.textContent).toBeTruthy();
+    expect(container.querySelector("#message-error")?.textContent).toBeTruthy();
+    expect(openSpy).not.toHaveBeenCalled();
+    expect(screen.queryByRole("status")).toBeNull();
   });
 
-  it("fixing a field and resubmitting clears only that error", async () => {
+  it("whitespace-only name and message are rejected", async () => {
     const user = userEvent.setup();
     render(<ContactForm />);
+    await user.type(screen.getByLabelText(/^name$/i), "   ");
+    await user.type(screen.getByLabelText(/message/i), "   ");
     await user.click(submit());
-    await user.type(field(/^name$/i), "Asha");
-    await user.click(submit());
-
-    expect(screen.queryByText("Please tell us your name")).toBeNull();
-    expect(field(/^name$/i)).not.toHaveAttribute("aria-invalid");
-    expect(field(/^name$/i)).not.toHaveAttribute("aria-describedby");
-    expect(screen.getByText("Please enter a valid email")).toBeInTheDocument();
-    expect(screen.getByText("Please add a short message")).toBeInTheDocument();
-    expect(fakeLocation.href).toBe("http://localhost/contact");
+    expect(screen.getByLabelText(/^name$/i)).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText(/message/i)).toHaveAttribute("aria-invalid", "true");
+    expect(openSpy).not.toHaveBeenCalled();
   });
 
-  it("an invalid email (a@b) keeps the email error after resubmit", async () => {
+  it("only the missing field is flagged", async () => {
     const user = userEvent.setup();
     render(<ContactForm />);
-    await user.type(field(/^name$/i), "Asha");
-    await user.type(field(/^email$/i), "a@b");
-    await user.type(field(/message/i), "Hi");
+    await user.type(screen.getByLabelText(/^name$/i), "Asha");
     await user.click(submit());
-    expect(field(/^email$/i)).toHaveAttribute("aria-invalid", "true");
-    expect(field(/^email$/i)).toHaveAccessibleDescription("Please enter a valid email");
-    expect(fakeLocation.href).toBe("http://localhost/contact");
+    expect(screen.getByLabelText(/^name$/i)).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByLabelText(/message/i)).toHaveAttribute("aria-invalid", "true");
+    expect(openSpy).not.toHaveBeenCalled();
   });
 
-  it("a valid submit sets window.location.href to the mailto and shows the status", async () => {
+  it("valid submit (phone empty) opens the WhatsApp link in a new tab", async () => {
     const user = userEvent.setup();
     render(<ContactForm />);
-    await user.type(field(/^name$/i), "Asha Rao");
-    await user.type(field(/^email$/i), " guest@example.co.in ");
-    await user.type(field(/phone/i), "+91 98765 43210");
-    await user.type(field(/dates/i), "12-14 March");
-    await user.type(field(/message/i), "Two nights & a & b?");
+    await user.type(screen.getByLabelText(/^name$/i), "Asha");
+    await user.type(screen.getByLabelText(/message/i), "Hello there");
     await user.click(submit());
-
-    expect(fakeLocation.href).toBe(
-      buildEnquiryMailto({
-        name: "Asha Rao",
-        email: " guest@example.co.in ",
-        phone: "+91 98765 43210",
-        dates: "12-14 March",
-        message: "Two nights & a & b?",
+    expect(openSpy).toHaveBeenCalledTimes(1);
+    const [url, target] = openSpy.mock.calls[0];
+    expect(url).toBe(
+      buildEnquiryWhatsApp({
+        name: "Asha",
+        phone: "",
+        occasion: "",
+        date: "",
+        guests: "",
+        message: "Hello there",
       }),
     );
-    expect(fakeLocation.href.startsWith("mailto:stay@nakshatra.retreat?subject=")).toBe(true);
-    expect(screen.getByRole("status")).toHaveTextContent("Opening your email app…");
-    expect(screen.queryByText(/^Please /)).toBeNull();
-  });
-
-  it("valid submit after errors clears all errors and navigates", async () => {
-    const user = userEvent.setup();
-    render(<ContactForm />);
-    await user.click(submit());
-    await user.type(field(/^name$/i), "A");
-    await user.type(field(/^email$/i), "a@b.co");
-    await user.type(field(/message/i), "x");
-    await user.click(submit());
-    expect(screen.queryByText(/^Please /)).toBeNull();
-    for (const n of [/^name$/i, /^email$/i, /message/i]) {
-      expect(field(n)).not.toHaveAttribute("aria-invalid");
-    }
-    expect(fakeLocation.href.startsWith("mailto:")).toBe(true);
+    expect(String(url)).toMatch(/^https:\/\/wa\.me\/919742722000\?text=/);
+    expect(target).toBe("_blank");
     expect(screen.getByRole("status")).toBeInTheDocument();
   });
 
-  it("hides the status again if a later submit is invalid", async () => {
+  it("valid submit carries optional fields into the WhatsApp text", async () => {
     const user = userEvent.setup();
     render(<ContactForm />);
-    await user.type(field(/^name$/i), "A");
-    await user.type(field(/^email$/i), "a@b.co");
-    await user.type(field(/message/i), "x");
+    await user.type(screen.getByLabelText(/^name$/i), "Asha");
+    await user.type(screen.getByLabelText(/phone/i), "98450 00000");
+    await user.type(screen.getByLabelText(/occasion/i), "Birthday");
+    await user.type(screen.getByLabelText(/guests/i), "30");
+    await user.type(screen.getByLabelText(/message/i), "Hi");
     await user.click(submit());
-    expect(screen.getByRole("status")).toBeInTheDocument();
-    await user.clear(field(/message/i));
+    const text = decodeURIComponent(String(openSpy.mock.calls[0][0]).split("?text=")[1]);
+    const lines = text.split("\n");
+    expect(lines).toContain("Name: Asha");
+    expect(lines).toContain("Phone: 98450 00000");
+    expect(lines).toContain("Occasion: Birthday");
+    expect(lines).toContain("Guests: 30");
+    expect(text).not.toContain("Date:");
+  });
+
+  it("fixing errors and resubmitting clears aria-invalid and opens WhatsApp", async () => {
+    const user = userEvent.setup();
+    render(<ContactForm />);
     await user.click(submit());
-    expect(screen.queryByRole("status")).toBeNull();
-    expect(screen.getByText("Please add a short message")).toBeInTheDocument();
+    await user.type(screen.getByLabelText(/^name$/i), "Asha");
+    await user.type(screen.getByLabelText(/message/i), "Hi");
+    await user.click(submit());
+    expect(screen.getByLabelText(/^name$/i)).not.toHaveAttribute("aria-invalid");
+    expect(screen.getByLabelText(/^name$/i)).not.toHaveAttribute("aria-describedby");
+    expect(openSpy).toHaveBeenCalledTimes(1);
   });
 });

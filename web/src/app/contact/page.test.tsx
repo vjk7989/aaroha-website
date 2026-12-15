@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import ContactPage, { metadata } from "@/app/contact/page";
-import { site } from "@/lib/site";
 
 vi.mock("next/image", () => ({
   default: ({
@@ -21,58 +20,71 @@ vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
 }));
 
-describe("Contact page", () => {
-  it('exports metadata.title "Contact" (layout template appends " · Nakshatra Wellness Retreat")', () => {
-    expect(metadata.title).toBe("Contact");
+describe("Contact page metadata", () => {
+  it('title is "Contact & Bookings" (layout template appends " · Aaroha")', () => {
+    expect(metadata.title).toBe("Contact & Bookings");
   });
 
-  it('renders exactly one h1 "Let\'s plan your stay."', () => {
+  it('canonical is "/contact/"', () => {
+    expect(metadata.alternates?.canonical).toBe("/contact/");
+  });
+
+  it("description is set, at most 160 chars, and has no Nakshatra", () => {
+    const d = String(metadata.description ?? "");
+    expect(d.length).toBeGreaterThan(0);
+    expect(d.length).toBeLessThanOrEqual(160);
+    expect(d).not.toMatch(/nakshatra/i);
+  });
+});
+
+describe("Contact page", () => {
+  it('renders exactly one h1 "Begin your ascent."', () => {
     render(<ContactPage />);
     const h1s = screen.getAllByRole("heading", { level: 1 });
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]).toHaveTextContent("Let's plan your stay.");
+    expect(h1s[0]).toHaveTextContent("Begin your ascent.");
   });
 
-  it('renders an h2 "We\'d love to hear from you."', () => {
+  it("has a tel:+919742722000 link", () => {
     render(<ContactPage />);
-    expect(
-      screen.getByRole("heading", { level: 2, name: "We'd love to hear from you." }),
-    ).toBeInTheDocument();
-  });
-
-  it("links to site.email with a mailto href", () => {
-    render(<ContactPage />);
-    const links = screen
+    const tels = screen
       .getAllByRole("link")
-      .filter((a) => a.getAttribute("href") === `mailto:${site.email}`);
-    expect(links.length).toBeGreaterThanOrEqual(1);
-    expect(links.some((a) => a.textContent === site.email)).toBe(true);
+      .filter((a) => a.getAttribute("href") === "tel:+919742722000");
+    expect(tels.length).toBeGreaterThanOrEqual(1);
   });
 
-  it('shows "Replies within one working day."', () => {
+  it("has a wa.me link opening in a new tab", () => {
     render(<ContactPage />);
-    expect(screen.getByText("Replies within one working day.")).toBeInTheDocument();
+    const wa = screen
+      .getAllByRole("link")
+      .filter((a) => (a.getAttribute("href") ?? "").startsWith("https://wa.me/919742722000"));
+    expect(wa.length).toBeGreaterThanOrEqual(1);
+    expect(wa.some((a) => a.getAttribute("target") === "_blank")).toBe(true);
   });
 
-  it("lists the 3 steps in order with their numbers", () => {
+  it('has no "mailto:" anywhere', () => {
+    const { container } = render(<ContactPage />);
+    expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(container.innerHTML).not.toContain("mailto:");
+  });
+
+  it("lists 3 steps in order with their numbers", () => {
     render(<ContactPage />);
     const howItWorks = screen.getByRole("heading", { level: 2, name: "How it works" });
     const ol = howItWorks.parentElement!.querySelector("ol")!;
-    const titles = within(ol).getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    const titles = within(ol)
+      .getAllByRole("heading", { level: 3 })
+      .map((h) => h.textContent);
     expect(titles).toEqual([
-      "Send your enquiry",
-      "We confirm availability & rates",
-      "Arrive and unwind",
+      "Tell us your occasion",
+      "Send it on WhatsApp",
+      "We confirm & plan",
     ]);
-    const items = within(ol).getAllByRole("listitem").filter((li) => /^0[1-3]/.test(li.textContent ?? ""));
-    expect(items.map((li) => li.textContent!.slice(0, 2))).toEqual(["01", "02", "03"]);
-    expect(items[0]).toHaveTextContent("Send your enquiry");
-    expect(items[1]).toHaveTextContent("We confirm availability & rates");
-    expect(items[2]).toHaveTextContent("Arrive and unwind");
   });
 
-  it("embeds the contact form", () => {
+  it("embeds the contact form with no email field", () => {
     render(<ContactPage />);
-    expect(screen.getByRole("button", { name: /send enquiry/i })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /send on whatsapp/i }).length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByLabelText(/email/i)).toBeNull();
   });
 });

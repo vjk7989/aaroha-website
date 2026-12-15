@@ -1,21 +1,28 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { Experiences } from "@/components/site/experiences";
+import { experiences } from "@/lib/experiences";
 
-function headingLevels(container: HTMLElement) {
-  return Array.from(container.querySelectorAll("h1,h2,h3,h4,h5,h6")).map((h) =>
-    Number(h.tagName[1]),
-  );
+vi.mock("next/image", () => ({
+  default: ({
+    src,
+    alt,
+    fill: _fill,
+    priority: _priority,
+    ...rest
+  }: Record<string, unknown>) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src as string} alt={alt as string} {...rest} />
+  ),
+}));
+
+const slugs = ["celebrations", "weddings", "corporate", "wellness"];
+
+function cardLinks() {
+  return screen
+    .getAllByRole("link")
+    .filter((a) => /^\/experiences\/[^/]+\/?$/.test(a.getAttribute("href") ?? ""));
 }
-
-const expected = [
-  { n: "01", tag: "Nature", title: "Hill & trail" },
-  { n: "02", tag: "Rejuvenation", title: "Mini spa" },
-  { n: "03", tag: "Meditation", title: "Stillness & sky" },
-  { n: "04", tag: "Revitals", title: "Mind & body" },
-  { n: "05", tag: "Community", title: "Clubhouse" },
-  { n: "06", tag: "Nourishment", title: "Healing kitchen" },
-];
 
 describe("Experiences", () => {
   it('renders a section with id="experiences"', () => {
@@ -23,55 +30,51 @@ describe("Experiences", () => {
     expect(container.querySelector("section")).toHaveAttribute("id", "experiences");
   });
 
-  it("renders the h2 and kicker", () => {
+  it("renders exactly one h2", () => {
     render(<Experiences />);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
-      "Your journey to inner peace",
-    );
-    expect(screen.getByText("Six ways to switch off")).toBeInTheDocument();
+    const h2s = screen.getAllByRole("heading", { level: 2 });
+    expect(h2s).toHaveLength(1);
+    expect(h2s[0].textContent?.trim()).not.toBe("");
   });
 
-  it("renders exactly 6 cards", () => {
+  it("renders exactly 4 cards linking to /experiences/<slug>/ in order", () => {
     render(<Experiences />);
-    expect(screen.getAllByRole("article")).toHaveLength(6);
-  });
-
-  it("numbers cards 01-06 in order with matching category and h3 title", () => {
-    render(<Experiences />);
-    const cards = screen.getAllByRole("article");
-    cards.forEach((card, i) => {
-      const c = within(card);
-      expect(c.getByText(expected[i].n)).toBeInTheDocument();
-      expect(c.getByText(expected[i].tag)).toBeInTheDocument();
-      expect(c.getByRole("heading", { level: 3 })).toHaveTextContent(expected[i].title);
+    const links = cardLinks();
+    expect(links).toHaveLength(4);
+    links.forEach((a, i) => {
+      expect(a.getAttribute("href")).toMatch(new RegExp(`^/experiences/${slugs[i]}/?$`));
     });
   });
 
-  it("lists h3 titles in the exact order", () => {
+  it("renders no links other than the 4 cards", () => {
     render(<Experiences />);
-    expect(
-      screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent?.trim()),
-    ).toEqual(expected.map((e) => e.title));
+    expect(screen.getAllByRole("link")).toHaveLength(4);
   });
 
-  it('renders a "Plan your stay" link to /#book', () => {
+  it("shows each card's number and title as an h3", () => {
     render(<Experiences />);
-    const link = screen.getByRole("link", { name: /Plan your stay/ });
-    expect(link).toHaveAttribute("href", "/#book");
+    const links = cardLinks();
+    links.forEach((a, i) => {
+      const e = experiences[i];
+      expect(within(a).getByText(e.number)).toBeInTheDocument();
+      expect(within(a).getByRole("heading", { level: 3 })).toHaveTextContent(e.title);
+    });
   });
 
-  it("has exactly one h2 and no h1", () => {
+  it("gives every card image a non-empty alt and an /images/ src", () => {
     render(<Experiences />);
-    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(1);
-    expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
+    const imgs = screen.getAllByRole("img");
+    expect(imgs).toHaveLength(4);
+    imgs.forEach((img, i) => {
+      expect(img.getAttribute("alt")).toContain(experiences[i].title);
+      expect(img.getAttribute("src")).toMatch(/\/images\/.+\.(jpg|jpeg|png|webp)$/);
+    });
   });
 
-  it("orders headings without skipping levels, starting at h2", () => {
-    const { container } = render(<Experiences />);
-    const levels = headingLevels(container);
-    expect(levels[0]).toBe(2);
-    for (let i = 1; i < levels.length; i++) {
-      expect(levels[i]).toBeLessThanOrEqual(levels[i - 1] + 1);
+  it("no longer renders the old Nakshatra cards", () => {
+    render(<Experiences />);
+    for (const old of ["Hill & trail", "Mini spa", "Clubhouse", "Healing kitchen"]) {
+      expect(screen.queryByText(old)).toBeNull();
     }
   });
 });
