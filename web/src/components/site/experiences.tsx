@@ -5,7 +5,7 @@ import { Reveal } from "@/components/site/reveal";
 import { experiences } from "@/lib/experiences";
 
 function excerpt(s: string) {
-  const first = s.split(/(?<=.)\s/)[0];
+  const first = s.split(/(?<=[.!?])\s/)[0];
   return first.length > 140 ? `${first.slice(0, 137).trimEnd()}…` : first;
 }
 
