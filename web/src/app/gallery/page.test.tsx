@@ -55,6 +55,18 @@ describe("gallery page", () => {
     expect(h1s[0]).toHaveTextContent("Photos of the estate");
   });
 
+  it('the PageHero description\'s first sentence names "Aaroha" and "Anekal, Bengaluru" (ADR-17)', () => {
+    render(<GalleryPage />);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    const desc = h1.nextElementSibling as HTMLElement | null;
+    expect(desc?.tagName).toBe("P");
+    const text = desc!.textContent!.replace(/\s+/g, " ").trim();
+    const first = text.split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
+    expect(first).toContain("Aaroha");
+    expect(first).toContain("Anekal, Bengaluru");
+    expect(first).toMatch(/Aaroha, an event estate in Anekal, Bengaluru/);
+  });
+
   it("renders the full gallery", () => {
     render(<GalleryPage />);
     expect(screen.getAllByRole("button", { name: /^View photo:/ })).toHaveLength(gallery.length);

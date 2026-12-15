@@ -33,8 +33,8 @@ export function Hero() {
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end md:pr-28 lg:pr-32">
             <Reveal delay={0.1}>
               <p className="max-w-md text-[15px] leading-relaxed text-white/85">
-                A 22,000 sq. ft. sanctuary above a deep forest valley, where celebration, ceremony, and
-                stillness share one address in Anekal, Bengaluru.
+                Aaroha is a 22,000 sq. ft. event estate in Anekal, Bengaluru, above a deep forest valley,
+                where celebration, ceremony and stillness share one address.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button asChild size="pill" variant="light">

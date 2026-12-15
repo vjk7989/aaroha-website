@@ -104,6 +104,34 @@ describe("experiences/[slug] page", () => {
     expect(h1s[0]).toHaveTextContent(getExperience(slug)!.title);
   });
 
+  it.each(slugs)(
+    '%s: a lede "<Title> at Aaroha, an event estate in Anekal, Bengaluru." comes right before the story (ADR-17)',
+    async (slug) => {
+      const e = getExperience(slug)!;
+      const { container } = await renderPage(slug);
+      const lede = `${e.title} at Aaroha, an event estate in Anekal, Bengaluru.`;
+      const ps = Array.from(container.querySelectorAll("p"));
+      const ledeIdx = ps.findIndex((el) => el.textContent?.replace(/\s+/g, " ").trim() === lede);
+      expect(ledeIdx, lede).toBeGreaterThanOrEqual(0);
+      const storyIdx = ps.findIndex((el) => el.textContent?.trim() === e.story.trim());
+      expect(storyIdx).toBeGreaterThan(ledeIdx);
+      // No body paragraph comes between the lede and the story.
+      expect(storyIdx).toBe(ledeIdx + 1);
+      // It is the first paragraph of the body after the h1.
+      const h1 = screen.getByRole("heading", { level: 1 });
+      const firstBodyP = ps.find(
+        (el) => (h1.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      );
+      expect(firstBodyP).toBe(ps[ledeIdx]);
+    },
+  );
+
+  it.each(slugs)("%s: the lede appears exactly once", async (slug) => {
+    const e = getExperience(slug)!;
+    await renderPage(slug);
+    expect(screen.getAllByText(`${e.title} at Aaroha, an event estate in Anekal, Bengaluru.`)).toHaveLength(1);
+  });
+
   it.each(slugs)("%s: renders the experience and added-value lists", async (slug) => {
     const e = getExperience(slug)!;
     await renderPage(slug);

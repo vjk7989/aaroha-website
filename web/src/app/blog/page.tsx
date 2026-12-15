@@ -21,7 +21,7 @@ export default function BlogIndex() {
       <main>
         <PageHero
           title="Notes from the estate"
-          description="Slow, practical guides for the occasions we host."
+          description="Notes from Aaroha, an event estate in Anekal, Bengaluru: slow, practical guides for the occasions we host."
         />
         <section className="bg-white pb-20 md:pb-28">
           <div className="mx-auto grid max-w-[1240px] gap-x-8 gap-y-12 px-5 md:grid-cols-2 md:px-8 lg:grid-cols-3">

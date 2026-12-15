@@ -71,6 +71,46 @@ describe("JsonLd", () => {
     });
   });
 
+  describe("disambiguation (ADR-17)", () => {
+    const venue = () => renderGraph().data["@graph"].find((n) => hasType(n, "EventVenue"))!;
+
+    it('alternateName is "Aaroha Estate, Anekal"', () => {
+      expect(venue().alternateName).toBe("Aaroha Estate, Anekal");
+    });
+
+    it("disambiguatingDescription names Anekal, Bengaluru, Karnataka, India", () => {
+      const d = String(venue().disambiguatingDescription ?? "");
+      expect(d.length).toBeGreaterThan(0);
+      expect(d).toContain("Anekal, Bengaluru, Karnataka, India");
+    });
+
+    it('description starts "Aaroha is a private event and wellness estate in Anekal, Bengaluru"', () => {
+      expect(String(venue().description)).toMatch(
+        /^Aaroha is a private event and wellness estate in Anekal, Bengaluru/,
+      );
+    });
+
+    it("keeps the name exactly Aaroha (the disambiguation lives in the other fields)", () => {
+      expect(venue().name).toBe("Aaroha");
+    });
+
+    it("the FAQPage has 13 questions and ends with the booking question", () => {
+      const page = renderGraph().data["@graph"].find((n) => hasType(n, "FAQPage"))!;
+      const main = page.mainEntity as Node[];
+      expect(main).toHaveLength(13);
+      expect(main[main.length - 1].name).toBe("How do I book Aaroha?");
+      expect(main.map((q) => q.name)).toContain("How much does it cost to book Aaroha?");
+    });
+
+    it("has no price, offer or currency keys", () => {
+      const keys = collectKeys(renderGraph().data);
+      for (const k of ["priceRange", "offers", "price", "priceCurrency", "currenciesAccepted"]) {
+        expect(keys.has(k), k).toBe(false);
+      }
+      expect(renderGraph().raw).not.toContain("\u20b9");
+    });
+  });
+
   it("invents no facts: no email, aggregateRating, review, geo or postalCode keys", () => {
     const keys = collectKeys(renderGraph().data);
     for (const k of ["email", "aggregateRating", "review", "geo", "postalCode"]) {

@@ -53,6 +53,18 @@ describe("/blog render", () => {
     expect(h1s[0]).toHaveTextContent(/Notes from the estate/i);
   });
 
+  it('the PageHero description\'s first sentence names "Aaroha" and "Anekal, Bengaluru" (ADR-17)', () => {
+    render(<BlogIndex />);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    const desc = h1.nextElementSibling as HTMLElement | null;
+    expect(desc?.tagName).toBe("P");
+    const text = desc!.textContent!.replace(/\s+/g, " ").trim();
+    const first = text.split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
+    expect(first).toContain("Aaroha");
+    expect(first).toContain("Anekal, Bengaluru");
+    expect(first).toMatch(/Aaroha, an event estate in Anekal, Bengaluru/);
+  });
+
   it("renders 5 cards linking to each post in order", () => {
     render(<BlogIndex />);
     const hrefs = screen

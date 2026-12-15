@@ -29,7 +29,10 @@ export default function ContactPage() {
     <>
       <Nav />
       <main>
-        <PageHero title="Begin your ascent." />
+        <PageHero
+          title="Begin your ascent."
+          description="Plan your occasion at Aaroha, an event estate in Anekal, Bengaluru. Message us on WhatsApp or call, and we'll confirm the details."
+        />
 
         <section className="bg-white pb-20 md:pb-28">
           <div className="mx-auto grid max-w-[1240px] gap-12 px-5 md:px-8 lg:grid-cols-2 lg:gap-16">
