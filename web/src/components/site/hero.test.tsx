@@ -16,14 +16,23 @@ describe("Hero", () => {
     expect(h1s[0].textContent?.trim()).toMatch(/^an ascent into togetherness$/i);
   });
 
-  it('has no eyebrow: the sub ends "share one address in Anekal, Bengaluru." (ADR-16)', () => {
+  it('has no eyebrow: the sub starts "Aaroha is a 22,000 sq. ft. event estate in Anekal, Bengaluru," (ADR-16, ADR-17)', () => {
     const { container } = render(<Hero />);
     const sub = screen.getByText(/22,000 sq\. ft\./);
-    expect(sub.textContent!.replace(/\s+/g, " ").trim()).toMatch(
-      /share one address in Anekal, Bengaluru\.$/,
-    );
+    const text = sub.textContent!.replace(/\s+/g, " ").trim();
+    expect(text.startsWith("Aaroha is a 22,000 sq. ft. event estate in Anekal, Bengaluru,")).toBe(true);
+    expect(text).toMatch(/share one address\.$/);
     expect(container.textContent).not.toContain("\u00b7");
     expect(screen.queryByText(/Anekal\s*·\s*Bengaluru/)).toBeNull();
+  });
+
+  it("the sub's first sentence names Aaroha and Anekal, Bengaluru (ADR-17)", () => {
+    render(<Hero />);
+    const text = screen.getByText(/22,000 sq\. ft\./).textContent!.replace(/\s+/g, " ").trim();
+    const first = text.split(/(?<=\.)\s+(?=[A-Z])/)[0];
+    expect(first).toContain("Aaroha");
+    expect(first).toContain("Anekal, Bengaluru");
+    expect(first.indexOf("Aaroha")).toBe(0);
   });
 
   it('renders the sub line mentioning "22,000 sq. ft."', () => {

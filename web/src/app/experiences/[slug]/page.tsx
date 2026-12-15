@@ -98,7 +98,10 @@ export default async function ExperiencePage({
         <section className="bg-white py-20 md:py-28">
           <div className={`${wrap} grid gap-12 md:grid-cols-2 md:gap-16`}>
             <Reveal>
-              <p className="font-sans text-xl leading-relaxed text-olive">{e.story}</p>
+              <p className="font-sans text-base text-olive/70">
+                {e.title} at Aaroha, an event estate in Anekal, Bengaluru.
+              </p>
+              <p className="mt-4 font-sans text-xl leading-relaxed text-olive">{e.story}</p>
               <ul className="mt-8 flex flex-wrap gap-2">
                 {e.chips.map((c) => (
                   <li

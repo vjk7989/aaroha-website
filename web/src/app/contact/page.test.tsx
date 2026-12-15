@@ -45,6 +45,18 @@ describe("Contact page", () => {
     expect(h1s[0]).toHaveTextContent("Begin your ascent.");
   });
 
+  it('the PageHero description\'s first sentence names "Aaroha" and "Anekal, Bengaluru" (ADR-17)', () => {
+    render(<ContactPage />);
+    const h1 = screen.getByRole("heading", { level: 1 });
+    const desc = h1.nextElementSibling as HTMLElement | null;
+    expect(desc?.tagName).toBe("P");
+    const text = desc!.textContent!.replace(/\s+/g, " ").trim();
+    const first = text.split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
+    expect(first).toContain("Aaroha");
+    expect(first).toContain("Anekal, Bengaluru");
+    expect(first).toMatch(/Aaroha, an event estate in Anekal, Bengaluru/);
+  });
+
   it("has a tel:+919742722000 link", () => {
     render(<ContactPage />);
     const tels = screen

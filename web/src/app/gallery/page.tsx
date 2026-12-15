@@ -23,7 +23,7 @@ export default function GalleryPage() {
       <main>
         <PageHero
           title="Photos of the estate"
-          description="Lawn, hall, pool and terrace, held in golden-hour light above the forest."
+          description="Photos of Aaroha, an event estate in Anekal, Bengaluru: lawn, hall, pool and terrace in golden-hour light above the forest."
           image="/images/estate-garden-path.jpg"
           imageAlt="The garden path at Aaroha in golden-hour light"
         />

@@ -103,6 +103,31 @@ describe("public/llms.txt", () => {
     expect(txt).toContain(`${siteUrl}/contact/`);
   });
 
+  it('has the "> Aaroha is a private event and wellness estate in Anekal, Bengaluru" blockquote right under "# Aaroha" (ADR-17)', () => {
+    const lines = read().split(/\r?\n/);
+    expect(lines[0]).toBe("# Aaroha");
+    const next = lines.slice(1).find((l) => l.trim() !== "");
+    expect(next).toBeDefined();
+    expect(next!.startsWith("> Aaroha is a private event and wellness estate in Anekal, Bengaluru")).toBe(true);
+  });
+
+  it('has a "Pricing:" line with the phone number and no currency amount (ADR-17)', () => {
+    const lines = read().split(/\r?\n/).filter((l) => /Pricing:/.test(l));
+    expect(lines).toHaveLength(1);
+    const line = lines[0];
+    expect(line).toContain("+91 97427 22000");
+    expect(line).not.toContain("\u20b9");
+    expect(line).not.toMatch(/\b(Rs\.?|INR|lakh|rupees?)\b/i);
+    // No digits besides the phone number and the 8-hour / 24-hour format names.
+    const rest = ["+91 97427 22000", "8-hour", "24-hour"].reduce((s, t) => s.split(t).join(""), line);
+    expect(rest).not.toMatch(/\d/);
+  });
+
+  it("has no currency amount anywhere in the file", () => {
+    const txt = read();
+    expect(txt).not.toContain("\u20b9");
+    expect(txt).not.toMatch(/\b(Rs\.?|INR)\s?\d/i);
+  });
   it('has no "Nakshatra"', () => {
     expect(read()).not.toMatch(/nakshatra/i);
   });

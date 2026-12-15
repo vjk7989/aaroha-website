@@ -32,6 +32,22 @@ export const faqs: { q: string; a: string }[] = [
     a: "Yes. An in-house directory covers floral canopies and mandaps, a full PA system across hall and lawn, lawn and tree uplighting, a DJ console with dance-floor lighting, a resident DJ and a live classical ensemble.",
   },
   {
+    q: "How much does it cost to book Aaroha?",
+    a: "Aaroha quotes each occasion, because prices depend on the format (an 8-hour social or a 24-hour stay), the date and the number of guests. Send your date and guest count on WhatsApp to +91 97427 22000 and we'll reply with a quote.",
+  },
+  {
+    q: "Is there a farmhouse or estate near Bangalore for a party of 50 with an overnight stay?",
+    a: "Yes. Aaroha is an event estate in Anekal, on the southern edge of Bengaluru. The hall seats 50, with a lawn and a pool, and a 24-hour stay includes 3 en-suite bedrooms for the family. Message us on WhatsApp with your date and guest count.",
+  },
+  {
+    q: "Where can we host a small wedding or haldi near Bangalore?",
+    a: "Aaroha in Anekal hosts intimate weddings as a 24-hour estate takeover: haldi and mehendi on the lawn, the phera at the fire altar, a machan after-party, and 3 en-suite bedrooms for the family. Message us on WhatsApp to check your date.",
+  },
+  {
+    q: "Where can our team do a one-day offsite near Bangalore?",
+    a: "Aaroha in Anekal offers an AV-ready hall for 50, team building on the lawn, and a sunset debrief on the terrace machan. Add an overnight stay if you like. Message us on WhatsApp with your date and team size.",
+  },
+  {
     q: "How do I book Aaroha?",
     a: "Use the Book button on this site: choose a format and date, then send the request on WhatsApp to +91 97427 22000. The team confirms the date and plans the details with you.",
   },
