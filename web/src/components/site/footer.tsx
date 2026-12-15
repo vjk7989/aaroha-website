@@ -21,7 +21,7 @@ export function Footer() {
             <ul className="mt-4 space-y-1 text-sm">
               {navLinks.map((l) => (
                 <li key={l.label}>
-                  <Link href={l.href} className="hover:text-olive">
+                  <Link href={l.href} className="inline-flex min-h-11 items-center hover:text-olive">
                     {l.label}
                   </Link>
                 </li>
@@ -31,10 +31,10 @@ export function Footer() {
           <div>
             <h3 className={heading}>Bookings</h3>
             <div className="mt-4 space-y-1 text-sm">
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="block hover:text-olive">
+              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="flex min-h-11 items-center hover:text-olive">
                 {site.phone}
               </a>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="block hover:text-olive">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center hover:text-olive">
                 WhatsApp us
               </a>
             </div>
@@ -44,7 +44,7 @@ export function Footer() {
             <ul className="mt-4 space-y-1 text-sm">
               {site.socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} className="hover:text-olive">
+                  <a href={s.href} className="inline-flex min-h-11 items-center hover:text-olive">
                     {s.label}
                   </a>
                 </li>

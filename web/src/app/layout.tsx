@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cinzel, Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { FloatingActions } from "@/components/site/floating-actions";
@@ -61,13 +61,15 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = { viewportFit: "cover" };
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IN"
-      className={`${cinzel.variable} ${playfair.variable} ${inter.variable} scroll-smooth scroll-pt-20`}
+      className={`${cinzel.variable} ${playfair.variable} ${inter.variable} scroll-smooth scroll-pt-16 md:scroll-pt-20`}
     >
-      <body className="min-h-screen flex flex-col bg-cream text-olive font-sans antialiased"><JsonLd />
+      <body className="min-h-screen flex flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0 bg-cream text-olive font-sans antialiased"><JsonLd />
         {children}
         <FloatingActions />
       </body>

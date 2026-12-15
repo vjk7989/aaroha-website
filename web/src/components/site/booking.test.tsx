@@ -256,3 +256,32 @@ describe("BookingForm: selects and link", () => {
     expect(link.getAttribute("href")).not.toContain("+");
   });
 });
+
+// ADR-18: responsive pass (320px stat cards, 44px tap targets).
+describe("Booking: responsive pass (ADR-18)", () => {
+  it("keeps every stat card value on one line (whitespace-nowrap)", () => {
+    const { container } = render(<Booking />);
+    const values = Array.from(container.querySelectorAll("dl dt"));
+    expect(values.map((v) => v.textContent?.trim())).toEqual(["8 HRS", "24 HRS", "50"]);
+    for (const v of values) expect(v).toHaveClass("whitespace-nowrap");
+  });
+
+  it("makes both guest stepper buttons size-11 (44px), overriding the icon size-8", () => {
+    render(<Booking />);
+    for (const name of ["Increase guests", "Decrease guests"]) {
+      const b = screen.getByRole("button", { name });
+      expect(b).toHaveClass("size-11");
+      expect(b).not.toHaveClass("size-8");
+    }
+  });
+
+  it("keeps the stepper at size-11 once disabled at the lower bound (size is state-independent)", async () => {
+    const user = userEvent.setup();
+    render(<Booking />);
+    const dec = screen.getByRole("button", { name: "Decrease guests" });
+    for (let i = 0; i < 60 && !(dec as HTMLButtonElement).disabled; i++) await user.click(dec);
+    expect(dec).toBeDisabled();
+    expect(dec).toHaveClass("size-11");
+  });
+});
+

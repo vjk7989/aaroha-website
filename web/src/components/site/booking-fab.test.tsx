@@ -83,4 +83,17 @@ describe("BookingFab", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(await openPanel(user)).toBeInTheDocument();
   });
+
+  // ADR-18: 48px tall on mobile, 56px from md.
+  it("the trigger is h-12 on mobile and md:h-14 from md (not a fixed h-14)", () => {
+    render(<BookingFab />);
+    expect(trigger()).toHaveClass("h-12", "md:h-14");
+    expect(trigger()).not.toHaveClass("h-14");
+  });
+
+  it("the trigger keeps a visible 'Book' label and an aria-hidden icon", () => {
+    render(<BookingFab />);
+    expect(within(trigger()).getByText("Book")).toBeVisible();
+    expect(trigger().querySelector("svg")).toHaveAttribute("aria-hidden", "true");
+  });
 });

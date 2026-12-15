@@ -19,10 +19,10 @@ export function Booking() {
               An 8-hour social, or a 24-hour stay. Pick a date, tell us what
               you&apos;re marking, and we&apos;ll confirm on WhatsApp.
             </p>
-            <dl className="mt-10 grid max-w-md grid-cols-3 gap-3">
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-2 sm:gap-3">
               {formats.map((f) => (
-                <div key={f.n} className="rounded-[16px] border border-line bg-cream p-4">
-                  <dt className="font-display text-2xl text-olive">{f.n}</dt>
+                <div key={f.n} className="rounded-[16px] border border-line bg-cream p-3 sm:p-4">
+                  <dt className="whitespace-nowrap font-display text-[20px] text-olive sm:text-2xl">{f.n}</dt>
                   <dd className="mt-1 text-xs leading-snug text-olive/60">{f.label}</dd>
                 </div>
               ))}

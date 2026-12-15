@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 
 vi.mock("next/image", () => ({
   // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
@@ -171,40 +170,163 @@ describe("Nav", () => {
     expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
   });
 
-  it('opens a dialog listing the links from the "Open menu" button', async () => {
-    const user = userEvent.setup();
+  // ADR-18: the side-sheet menu is replaced by a fixed bottom tab bar below md.
+  it('has no side-sheet menu: no "Open menu" button and no dialog', () => {
     render(<Nav />);
+    expect(screen.queryByRole("button", { name: /open menu/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /menu/i })).toBeNull();
     expect(screen.queryByRole("dialog")).toBeNull();
-    await user.click(screen.getByRole("button", { name: "Open menu" }));
-    const dialog = await screen.findByRole("dialog");
-    for (const [label, href] of expectedLinks) {
-      expect(within(dialog).getByRole("link", { name: label })).toHaveAttribute("href", href);
-    }
-    // nav links (in order) plus "Plan your occasion"
-    expect(
-      within(dialog)
-        .getAllByRole("link")
-        .map((a) => a.textContent?.trim())
-        .filter((t) => !/plan your occasion/i.test(t ?? "")),
-    ).toEqual(navLinks.map((l) => l.label));
-    expect(within(dialog).getByRole("link", { name: /plan your occasion/i })).toHaveAttribute("href", "/#book");
   });
 
-  it("closes the sheet when a link inside it is clicked", async () => {
-    const user = userEvent.setup();
-    render(<Nav />);
-    await user.click(screen.getByRole("button", { name: "Open menu" }));
-    const dialog = await screen.findByRole("dialog");
-    await user.click(within(dialog).getByRole("link", { name: "Journal" }));
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  describe("mobile bottom tab bar (ADR-18)", () => {
+    const mobileNav = () => screen.getByRole("navigation", { name: "Mobile" });
+    const tabs = () => within(mobileNav()).getAllByRole("link");
+    const current = () => tabs().filter((a) => a.getAttribute("aria-current") === "page");
+
+    it('renders exactly one <nav aria-label="Mobile">, outside the header', () => {
+      render(<Nav />);
+      expect(screen.getAllByRole("navigation", { name: "Mobile" })).toHaveLength(1);
+      expect(header()).not.toContainElement(mobileNav());
+      expect(mobileNav().tagName).toBe("NAV");
+    });
+
+    it("is fixed to the bottom and hidden from md up", () => {
+      render(<Nav />);
+      expect(mobileNav()).toHaveClass("fixed", "bottom-0", "inset-x-0", "md:hidden");
+      expect(mobileNav()).not.toHaveClass("top-0");
+    });
+
+    it("pads for the iOS home indicator (safe-area inset)", () => {
+      render(<Nav />);
+      expect(mobileNav().className).toContain("env(safe-area-inset-bottom)");
+    });
+
+    it("has exactly 5 links in order: Home, Experiences, Gallery, Journal, Contact", () => {
+      render(<Nav />);
+      expect(tabs()).toHaveLength(5);
+      expect(tabs().map((a) => a.textContent?.trim())).toEqual(["Home", "Experiences", "Gallery", "Journal", "Contact"]);
+    });
+
+    it("links to /, /#experiences, /gallery/, /blog/, /contact/", () => {
+      render(<Nav />);
+      expect(tabs().map((a) => a.getAttribute("href"))).toEqual([
+        "/",
+        "/#experiences",
+        renderedHref("/gallery/"),
+        renderedHref("/blog/"),
+        renderedHref("/contact/"),
+      ]);
+    });
+
+    it("gives each tab an accessible name from its visible label", () => {
+      render(<Nav />);
+      for (const name of ["Home", "Experiences", "Gallery", "Journal", "Contact"]) {
+        const link = within(mobileNav()).getByRole("link", { name });
+        const label = within(link).getByText(name);
+        expect(label).toBeVisible();
+        expect(label).not.toHaveClass("sr-only");
+      }
+    });
+
+    it("gives each tab one decorative (aria-hidden) icon", () => {
+      render(<Nav />);
+      for (const link of tabs()) {
+        const svgs = link.querySelectorAll("svg");
+        expect(svgs).toHaveLength(1);
+        expect(svgs[0]).toHaveAttribute("aria-hidden", "true");
+      }
+    });
+
+    it("makes each tab at least 44px tall (min-h-11 or larger)", () => {
+      render(<Nav />);
+      const ok = /(^|\s)min-h-(11|12|14|16|20|24)(\s|$)/;
+      for (const link of tabs()) expect(link.className).toMatch(ok);
+    });
+
+    it.each([
+      ["/", "Home"],
+      ["/experiences/weddings", "Experiences"],
+      ["/experiences/weddings/", "Experiences"],
+      ["/experiences", "Experiences"],
+      ["/gallery", "Gallery"],
+      ["/gallery/", "Gallery"],
+      ["/blog", "Journal"],
+      ["/blog/", "Journal"],
+      ["/blog/what-is-a-sound-bath", "Journal"],
+      ["/contact/", "Contact"],
+      ["/contact", "Contact"],
+    ])('on "%s" exactly one tab (%s) has aria-current="page"', (path, label) => {
+      pathnameMock.mockReturnValue(path);
+      render(<Nav />);
+      expect(current()).toHaveLength(1);
+      expect(current()[0]).toHaveTextContent(label);
+    });
+
+    it.each(["/unknown/", "/estate", "/blog-archive", "/gallery/extra", "/contacts", "/experiencesx", ""])(
+      'on "%s" no tab is current',
+      (path) => {
+        pathnameMock.mockReturnValue(path);
+        render(<Nav />);
+        expect(current()).toHaveLength(0);
+      },
+    );
+
+    it('does not mark Home current off "/" (e.g. on /blog/)', () => {
+      pathnameMock.mockReturnValue("/blog/");
+      render(<Nav />);
+      expect(within(mobileNav()).getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
+    });
+
+    it("tints only the active tab icon with text-gold-ink; no plain text-gold on the bar", () => {
+      pathnameMock.mockReturnValue("/gallery/");
+      render(<Nav />);
+      for (const link of tabs()) {
+        const icon = link.querySelector("svg")!;
+        const active = link.getAttribute("aria-current") === "page";
+        expect(icon.classList.contains("text-gold-ink")).toBe(active);
+      }
+      const all = [mobileNav(), ...Array.from(mobileNav().querySelectorAll("*"))];
+      for (const el of all) expect(el.classList.contains("text-gold")).toBe(false);
+    });
+
+    it("re-evaluates the active tab when the pathname changes", () => {
+      pathnameMock.mockReturnValue("/");
+      const { rerender } = render(<Nav />);
+      expect(current()[0]).toHaveTextContent("Home");
+      pathnameMock.mockReturnValue("/contact/");
+      rerender(<Nav />);
+      expect(current()).toHaveLength(1);
+      expect(current()[0]).toHaveTextContent("Contact");
+    });
   });
 
-  it('closes the sheet when its "Plan your occasion" link is clicked', async () => {
-    const user = userEvent.setup();
-    render(<Nav />);
-    await user.click(screen.getByRole("button", { name: "Open menu" }));
-    const dialog = await screen.findByRole("dialog");
-    await user.click(within(dialog).getByRole("link", { name: /plan your occasion/i }));
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+  describe("desktop header (ADR-18 unchanged content, larger hit areas)", () => {
+    const desktopNav = () => within(header()).getByRole("navigation");
+
+    it("keeps the desktop links unchanged and gives each py-3", () => {
+      render(<Nav />);
+      const links = within(desktopNav()).getAllByRole("link");
+      expect(links.map((a) => a.textContent?.trim())).toEqual(["Experiences", "Estate", "Gallery", "Journal", "Contact"]);
+      for (const link of links) expect(link).toHaveClass("py-3");
+    });
+
+    it("hides the desktop nav and CTA below md", () => {
+      render(<Nav />);
+      expect(desktopNav()).toHaveClass("hidden", "md:flex");
+      expect(within(header()).getByRole("link", { name: /plan your occasion/i })).toHaveClass("hidden", "md:inline-flex");
+    });
+
+    it("keeps exactly one Plan your occasion CTA (in the header, not the tab bar)", () => {
+      render(<Nav />);
+      expect(screen.getAllByRole("link", { name: /plan your occasion/i })).toHaveLength(1);
+      expect(
+        within(screen.getByRole("navigation", { name: "Mobile" })).queryByRole("link", { name: /plan your occasion/i }),
+      ).toBeNull();
+    });
+
+    it("gives the logo home link min-h-11", () => {
+      render(<Nav />);
+      expect(within(header()).getByRole("link", { name: /aaroha home/i })).toHaveClass("min-h-11");
+    });
   });
 });
