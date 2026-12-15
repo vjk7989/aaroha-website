@@ -1,5 +1,6 @@
 import { asset } from "@/lib/asset";
 import type { Metadata } from "next";
+import { PageHero } from "@/components/site/page-hero";
 import { Nav } from "@/components/site/nav";
 import { GalleryGrid } from "@/components/site/gallery-grid";
 import { FinalCta } from "@/components/site/final-cta";
@@ -20,22 +21,15 @@ export default function GalleryPage() {
     <>
       <Nav />
       <main>
-        <section className="bg-cream pb-12 pt-36">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
-            <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-gold">
-              <span className="h-px w-6 bg-gold" />
-              Gallery
-            </div>
-            <h1 className="mt-5 font-display text-4xl uppercase leading-tight tracking-[0.04em] text-olive md:text-6xl">
-              Photos of the estate
-            </h1>
-            <p className="mt-4 max-w-xl font-serif text-lg italic text-olive/75">
-              Lawn, hall, pool and terrace, held in golden-hour light above the forest.
-            </p>
-          </div>
-        </section>
-        <section className="bg-cream pb-24">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <PageHero
+          eyebrow="Gallery"
+          title="Photos of the estate"
+          description="Lawn, hall, pool and terrace, held in golden-hour light above the forest."
+          image="/images/estate-garden-path.jpg"
+          imageAlt="The garden path at Aaroha in golden-hour light"
+        />
+        <section className="bg-white pb-20 md:pb-28">
+          <div className="mx-auto max-w-[1240px] px-5 md:px-8">
             <GalleryGrid items={gallery} />
             <p className="mt-10 text-olive/70">
               Celebrated with us? Share your photos on{" "}
@@ -43,7 +37,7 @@ export default function GalleryPage() {
                 href={whatsappLink("Hi Aaroha, I'd like to share my photos from our occasion.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gold underline underline-offset-4"
+                className="text-olive underline decoration-gold underline-offset-4 hover:text-gold"
               >
                 WhatsApp
               </a>{" "}

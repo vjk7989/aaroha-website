@@ -1,3 +1,10 @@
+# Hand-off 2026-12-15 (Phase 9: Struxora layout v2 in progress)
+State: Repo renamed → vjk7989/aaroha-website; live https://vjk7989.github.io/aaroha-website/ (c9f38e7, PDF-slide look). The user asked for the Struxora structure with the Aaroha skin (ADR-15, design-spec "Layout v2").
+In flight: L1 (D1 core sections + page.tsx), L2 (D2 experiences/spaces/wellness/culinary/experience pages), L3 (D3 gallery/testimonials/journal teaser/faq/booking/FABs/inner pages).
+Next: test writers update the tests for the layout changes → Haiku gate → push → screenshots to the user.
+Reference shots: scratchpad/shots/strux-overview.png, strux-desktop-full.png.
+
+## Previous
 # Hand-off 2026-12-15 (Aaroha LIVE)
 State: Aaroha site deployed at https://vjk7989.github.io/nakshathra-website/ (commit 035311c, Actions green). Gate: lint 0 errors, tsc clean, vitest 622/622 twice, build 18 pages. Nakshatra work archived on branch nakshatra-archive.
 In flight: none.

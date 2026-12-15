@@ -38,10 +38,47 @@ describe("Hero", () => {
     expect(["#estate", "/#estate"]).toContain(href);
   });
 
-  it("shows the light Aaroha logo", () => {
+  // Layout v2: the logo lives in the always-solid nav; the hero card carries no logo.
+  it("renders no logo image inside the hero card (v2)", () => {
     render(<Hero />);
-    const logo = screen.getByRole("img", { name: "Aaroha" });
-    expect(logo.getAttribute("src")).toContain("logo-light.png");
+    expect(screen.queryByRole("img", { name: "Aaroha" })).toBeNull();
+  });
+
+  it('renders the CTAs as pills: "Plan your occasion" light, "Explore the estate" glass', () => {
+    render(<Hero />);
+    const plan = screen.getByRole("link", { name: /plan your occasion/i });
+    const explore = screen.getByRole("link", { name: /explore the estate/i });
+    expect(plan).toHaveAttribute("data-variant", "light");
+    expect(plan).toHaveAttribute("data-size", "pill");
+    expect(explore).toHaveAttribute("data-variant", "glass");
+    expect(explore).toHaveAttribute("data-size", "pill");
+  });
+
+  it("renders exactly 3 glass mini cards: Celebrations, Weddings, Offsites", () => {
+    const { container } = render(<Hero />);
+    const cards = Array.from(container.querySelectorAll("li"));
+    expect(cards).toHaveLength(3);
+    expect(cards[0]).toHaveTextContent("01");
+    expect(cards[0]).toHaveTextContent("Celebrations");
+    expect(cards[0]).toHaveTextContent("8 or 24 hours");
+    expect(cards[1]).toHaveTextContent("02");
+    expect(cards[1]).toHaveTextContent("Weddings");
+    expect(cards[1]).toHaveTextContent("Estate takeover");
+    expect(cards[2]).toHaveTextContent("03");
+    expect(cards[2]).toHaveTextContent("Offsites");
+    expect(cards[2]).toHaveTextContent("Up to 50 guests");
+    cards.forEach((c) => expect(c).toHaveClass("backdrop-blur", "bg-white/10"));
+  });
+
+  it("hides the glass cards below md", () => {
+    const { container } = render(<Hero />);
+    const list = container.querySelector("ul");
+    expect(list).toHaveClass("hidden", "md:flex");
+  });
+
+  it("renders the hero as a rounded inset card", () => {
+    const { container } = render(<Hero />);
+    expect(container.querySelector(".rounded-\\[24px\\]")).not.toBeNull();
   });
 
   it("keeps the background image decorative", () => {

@@ -41,19 +41,13 @@ function logoSrc() {
   return within(header()).getByRole("img", { name: "Aaroha" }).getAttribute("src") ?? "";
 }
 
-function expectTransparent() {
-  expect(header()).toHaveClass("bg-transparent", "text-white");
-  expect(header()).not.toHaveClass("text-olive");
-  expect(header()).not.toHaveClass("backdrop-blur");
-  expect(logoSrc()).toContain("logo-light.png");
-}
-
+// Layout v2: the nav is always solid (white/90 + blur, olive text, dark logo); no scroll state.
 function expectSolid() {
-  expect(header()).toHaveClass("backdrop-blur", "text-olive");
-  expect(header().className).toMatch(/\bbg-cream/);
+  expect(header()).toHaveClass("bg-white/90", "backdrop-blur", "text-olive");
   expect(header()).not.toHaveClass("bg-transparent");
   expect(header()).not.toHaveClass("text-white");
   expect(logoSrc()).toContain("logo-dark.png");
+  expect(logoSrc()).not.toContain("logo-light.png");
 }
 
 describe("Nav", () => {
@@ -71,51 +65,57 @@ describe("Nav", () => {
     expect(header()).toHaveClass("fixed", "top-0");
   });
 
-  it('is transparent with white text on "/" at scrollY 0', () => {
+  it('is solid (white bg, olive text, dark logo) at the top of "/" (v2)', () => {
     render(<Nav />);
-    expectTransparent();
+    expectSolid();
   });
 
-  it("switches to the solid cream/blur/olive style after scrolling past 40px", () => {
+  it('stays solid on "/" after scrolling down and back to the top', () => {
     render(<Nav />);
     scrollTo(41);
     expectSolid();
-  });
-
-  it("stays transparent at exactly 40px (boundary)", () => {
-    render(<Nav />);
     scrollTo(40);
-    expectTransparent();
-  });
-
-  it("reverts to transparent when scrolled back to <= 40px", () => {
-    render(<Nav />);
-    scrollTo(500);
     expectSolid();
-    scrollTo(40);
-    expectTransparent();
     scrollTo(0);
-    expectTransparent();
+    expectSolid();
   });
 
-  it("starts solid when mounted already scrolled past 40px on home", () => {
+  it("is solid when mounted already scrolled", () => {
     setScrollY(200);
     render(<Nav />);
     expectSolid();
   });
 
-  it('is solid on a non-home path ("/contact") even at scrollY 0', () => {
-    pathnameMock.mockReturnValue("/contact");
+  it('is solid on a non-home path ("/contact/") at scrollY 0', () => {
+    pathnameMock.mockReturnValue("/contact/");
     render(<Nav />);
     expectSolid();
   });
 
-  it("stays solid on a non-home path after scrolling back to top", () => {
-    pathnameMock.mockReturnValue("/contact");
+  it("registers no scroll listener (the scroll behaviour was removed)", () => {
+    const addSpy = vi.spyOn(window, "addEventListener");
+    const { unmount } = render(<Nav />);
+    expect(addSpy.mock.calls.find(([type]) => type === "scroll")).toBeUndefined();
+    unmount();
+  });
+
+  it('marks the current page link active (olive) and others olive/70', () => {
+    pathnameMock.mockReturnValue("/gallery/");
     render(<Nav />);
-    scrollTo(100);
-    scrollTo(0);
-    expectSolid();
+    const nav = within(header()).getAllByRole("navigation")[0];
+    const gallery = within(nav).getByRole("link", { name: "Gallery" });
+    const journal = within(nav).getByRole("link", { name: "Journal" });
+    expect(gallery).toHaveClass("text-olive");
+    expect(gallery).not.toHaveClass("text-olive/70");
+    expect(journal).toHaveClass("text-olive/70");
+  });
+
+  it('renders "Plan your occasion" as an olive pill (default variant)', () => {
+    render(<Nav />);
+    const cta = within(header()).getAllByRole("link", { name: /plan your occasion/i })[0];
+    expect(cta).toHaveAttribute("data-size", "pill");
+    expect(cta).toHaveAttribute("data-variant", "default");
+    expect(cta).toHaveClass("bg-olive", "text-white");
   });
 
   it("renders all 5 nav links with the correct hrefs", () => {
@@ -206,20 +206,5 @@ describe("Nav", () => {
     const dialog = await screen.findByRole("dialog");
     await user.click(within(dialog).getByRole("link", { name: /plan your occasion/i }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-  });
-
-  it("removes the scroll listener on unmount", () => {
-    const addSpy = vi.spyOn(window, "addEventListener");
-    const removeSpy = vi.spyOn(window, "removeEventListener");
-    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-    const { unmount } = render(<Nav />);
-    const added = addSpy.mock.calls.find(([type]) => type === "scroll");
-    expect(added).toBeDefined();
-    unmount();
-    const removed = removeSpy.mock.calls.find(([type]) => type === "scroll");
-    expect(removed?.[1]).toBe(added?.[1]);
-    setScrollY(300);
-    fireEvent.scroll(window);
-    expect(errorSpy).not.toHaveBeenCalled();
   });
 });

@@ -8,8 +8,8 @@ import { gallery } from "@/lib/gallery";
 
 export function GalleryTeaser() {
   return (
-    <section className="bg-cream py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
+    <section className="bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <SectionHeader eyebrow="Gallery" title="Moments at Aaroha" />
           <Reveal delay={0.08}>
@@ -21,7 +21,7 @@ export function GalleryTeaser() {
             </Button>
           </Reveal>
         </div>
-        <div className="mt-14">
+        <div className="mt-12">
           <GalleryGrid items={gallery} limit={6} />
         </div>
       </div>

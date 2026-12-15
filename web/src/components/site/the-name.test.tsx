@@ -22,11 +22,53 @@ describe("TheName", () => {
     expect(container.textContent).toContain("आरोह");
   });
 
-  it("renders the pull quote", () => {
+  it('has id="the-name" on the section', () => {
     const { container } = render(<TheName />);
-    const quote = container.querySelector("blockquote");
-    expect(quote).not.toBeNull();
-    expect(quote!.textContent).toContain("An estate that rises with every occasion it holds.");
+    expect(container.querySelector("section#the-name")).not.toBeNull();
+  });
+
+  it('renders the eyebrow "The name"', () => {
+    render(<TheName />);
+    expect(screen.getByText("The name")).toBeInTheDocument();
+  });
+
+  it("marks the Devanagari note with lang=hi and explains it", () => {
+    render(<TheName />);
+    const word = screen.getByText("आरोह");
+    expect(word).toHaveAttribute("lang", "hi");
+    expect(screen.getByText(/ascending scale of a raga/i)).toBeInTheDocument();
+  });
+
+  it("renders the two name paragraphs", () => {
+    render(<TheName />);
+    expect(screen.getByText(/In Sanskrit, Aaroha is a rising/)).toBeInTheDocument();
+    expect(screen.getByText(/founding structure/)).toBeInTheDocument();
+  });
+
+  it("renders exactly the 3 hairline rows (label + meta) in order", () => {
+    const { container } = render(<TheName />);
+    const rows = Array.from(container.querySelectorAll("li"));
+    expect(rows).toHaveLength(3);
+    const pairs = rows.map((li) => Array.from(li.querySelectorAll("span")).map((s) => s.textContent?.trim()));
+    expect(pairs).toEqual([
+      ["8-hour social", "Day & evening"],
+      ["24-hour stay", "Private estate"],
+      ["Every occasion", "Birthdays to weddings"],
+    ]);
+  });
+
+  it('links "Plan your occasion" to "/#book" (and has no other links)', () => {
+    render(<TheName />);
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveTextContent(/plan your occasion/i);
+    expect(links[0]).toHaveAttribute("href", "/#book");
+  });
+
+  it("uses the courtyard-tree image in the about card", () => {
+    const { container } = render(<TheName />);
+    const img = container.querySelector("img");
+    expect(img?.getAttribute("src")).toContain("/images/courtyard-tree.jpg");
   });
 
   it("gives every image a non-empty alt", () => {

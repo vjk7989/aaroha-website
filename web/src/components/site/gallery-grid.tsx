@@ -35,7 +35,7 @@ export function GalleryGrid({ items, limit }: { items: GalleryItem[]; limit?: nu
                 openerRef.current = e.currentTarget;
                 setIndex(i);
               }}
-              className="group relative block size-full overflow-hidden rounded-[18px] bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="group relative block size-full overflow-hidden rounded-[20px] bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <Image
                 src={item.src}

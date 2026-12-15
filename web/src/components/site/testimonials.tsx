@@ -34,7 +34,7 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
 
   if (item.kind === "text") {
     return (
-      <figure className={cn(cardBase, "rounded-[18px] border border-line bg-white p-8")}>
+      <figure className={cn(cardBase, "rounded-[20px] border border-line bg-white p-8")}>
         <div className="text-xl text-gold" aria-hidden="true">✦</div>
         <blockquote className="mt-4 font-serif text-2xl italic leading-snug text-olive">“{item.quote}”</blockquote>
         <figcaption className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-olive/70">
@@ -50,7 +50,7 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
       <a
         href={item.url}
         {...linkProps}
-        className={cn(cardBase, "block rounded-[18px] border border-line bg-white p-8 transition-colors hover:border-gold")}
+        className={cn(cardBase, "block rounded-[20px] border border-line bg-white p-8 transition-colors hover:border-gold")}
       >
         <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.15em] text-olive/70">
           <GoogleG />
@@ -71,7 +71,7 @@ function Card({ item, hidden }: { item: Testimonial; hidden: boolean }) {
     <a
       href={item.url}
       {...linkProps}
-      className={cn(cardBase, "group relative block aspect-[9/16] overflow-hidden rounded-[18px] bg-kaala text-white")}
+      className={cn(cardBase, "group relative block aspect-[9/16] overflow-hidden rounded-[20px] bg-kaala text-white")}
     >
       {item.thumb ? (
         <Image src={item.thumb} alt="" fill sizes="380px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
@@ -113,27 +113,29 @@ function Half({ copy }: { copy: boolean }) {
 export function Testimonials() {
   if (testimonials.length === 0) {
     return (
-      <section className="bg-cream py-24 md:py-32">
-        <div className="mx-auto max-w-7xl px-6 text-center md:px-10">
+      <section className="bg-cream py-20 md:py-28">
+        <div className="mx-auto max-w-[1240px] px-5 md:px-8">
           <SectionHeader eyebrow="Guest words" title="Rested, celebrated, returning" align="center" />
-          <p className="mt-6 font-serif text-lg italic text-olive/75">
-            Our first guests are on their way. Their words will live here.
-          </p>
-          <Button asChild size="pill" className="mt-8">
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-              Be among the first
-            </a>
-          </Button>
+          <div className="mx-auto mt-12 max-w-xl rounded-[20px] border border-line bg-white p-8 text-center md:p-10">
+            <p className="font-serif text-lg italic text-olive/75">
+              Our first guests are on their way. Their words will live here.
+            </p>
+            <Button asChild size="pill" className="mt-6">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                Be among the first
+              </a>
+            </Button>
+          </div>
         </div>
       </section>
     );
   }
   return (
-    <section className="bg-cream py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6 md:px-10">
+    <section className="bg-cream py-20 md:py-28">
+      <div className="mx-auto max-w-[1240px] px-5 md:px-8">
         <SectionHeader eyebrow="Guest words" title="Rested, celebrated, returning" align="center" />
       </div>
-      <div className="marquee mt-14">
+      <div className="marquee mt-12">
         <div className="marquee-track">
           <Half copy={false} />
           <Half copy />

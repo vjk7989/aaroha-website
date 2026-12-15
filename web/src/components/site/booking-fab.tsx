@@ -24,15 +24,15 @@ export function BookingFab() {
         <button
           type="button"
           aria-label="Book a stay"
-          className="inline-flex h-14 items-center gap-2 rounded-full bg-gold px-6 text-olive shadow-lg transition hover:bg-gold/90"
+          className="inline-flex h-14 items-center gap-2 rounded-full bg-olive px-6 text-white shadow-lg ring-1 ring-white/20 transition hover:bg-olive/90"
         >
-          <CalendarDays className="size-5" aria-hidden />
+          <CalendarDays className="size-5 text-gold" aria-hidden />
           <span className="text-sm font-medium">Book</span>
         </button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-md">
+      <SheetContent side="right" className="w-full overflow-y-auto bg-white sm:max-w-md">
         <SheetHeader>
-          <SheetTitle className="font-display text-2xl uppercase tracking-[0.04em] text-olive">
+          <SheetTitle className="font-display text-2xl text-olive">
             Plan your occasion
           </SheetTitle>
           <SheetDescription>
@@ -42,12 +42,12 @@ export function BookingFab() {
         </SheetHeader>
         <div className="space-y-6 px-4 pb-6">
           <div>
-            <h3 className="text-xs font-medium uppercase tracking-[0.15em] text-gold">
+            <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-olive/70">
               How booking works
             </h3>
-            <ol className="mt-2 space-y-1 text-sm text-olive">
+            <ol className="mt-3 space-y-2 text-sm text-olive">
               {steps.map((s, i) => (
-                <li key={s}>
+                <li key={s} className="rounded-xl border border-line bg-cream px-4 py-3">
                   <span className="mr-2 font-display tabular-nums text-gold">
                     {i + 1}
                   </span>

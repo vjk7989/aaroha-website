@@ -90,8 +90,8 @@ export default async function PostPage({
     <>
       <Nav />
       <main>
-        <article className="bg-cream pb-20 pt-32">
-          <div className="mx-auto max-w-3xl px-6">
+        <article className="bg-white pb-20 pt-32">
+          <div className="mx-auto max-w-[720px] px-5 md:px-8">
             <nav aria-label="Breadcrumb" className="font-sans text-xs text-olive/70">
               <Link href="/" className="hover:text-gold">Home</Link>
               <span className="mx-2">›</span>
@@ -99,10 +99,10 @@ export default async function PostPage({
               <span className="mx-2">›</span>
               <span aria-current="page">{post.title}</span>
             </nav>
-            <h1 className="mt-8 font-display text-3xl uppercase leading-tight tracking-[0.05em] text-olive md:text-5xl">
+            <h1 className="mt-8 font-display text-4xl font-normal leading-[1.05] tracking-[-0.01em] text-olive md:text-[52px]">
               {post.title}
             </h1>
-            <p className="mt-5 font-sans text-xs uppercase tracking-[0.2em] text-olive/70">
+            <p className="mt-5 font-sans text-xs text-olive/60">
               <time dateTime={post.date}>
                 {new Date(post.date).toLocaleDateString("en-IN", {
                   day: "numeric",
@@ -110,10 +110,10 @@ export default async function PostPage({
                   year: "numeric",
                 })}
               </time>
-              {" · "}
+              {" • "}
               {post.readingMinutes} min read
             </p>
-            <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[18px] ring-1 ring-inset ring-gold/60">
+            <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[24px]">
               <Image
                 src={asset(post.image)}
                 alt={post.imageAlt}
@@ -123,8 +123,8 @@ export default async function PostPage({
                 className="object-cover"
               />
             </div>
-            <aside className="mt-10 rounded-[18px] border border-gold bg-cream p-7 shadow-sm">
-              <h2 className="font-display text-lg uppercase tracking-[0.1em] text-olive">
+            <aside className="mt-10 rounded-[20px] border border-line bg-cream p-7">
+              <h2 className="font-display text-xl text-olive">
                 Key takeaways
               </h2>
               <ul className="mt-4 space-y-3">
@@ -139,19 +139,19 @@ export default async function PostPage({
             <div className="mt-10">
               <ArticleBody blocks={post.body} />
             </div>
-            <div className="mt-14 rounded-[18px] bg-olive p-8 text-center">
-              <p className="font-serif text-xl italic text-white">
+            <div className="mt-14 rounded-[24px] border border-line bg-cream p-8 text-center md:p-10">
+              <p className="font-serif text-xl italic text-olive">
                 Come for the reason you&apos;re marking.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <Button asChild size="pill" className="bg-gold text-olive hover:bg-gold/85">
+                <Button asChild size="pill" className="bg-olive text-white hover:bg-olive/90">
                   <Link href="/#book">Request your dates</Link>
                 </Button>
                 <Button
                   asChild
                   size="pill"
                   variant="outline"
-                  className="border-gold bg-transparent text-gold hover:bg-gold/10 hover:text-gold"
+                  className="border-line bg-white text-olive hover:bg-white hover:text-gold"
                 >
                   <a
                     href={whatsappLink("Hi Aaroha, I read your journal and would like to plan an occasion at the estate.")}
@@ -165,12 +165,12 @@ export default async function PostPage({
             </div>
           </div>
         </article>
-        <section className="bg-cream pb-20">
-          <div className="mx-auto max-w-5xl px-6">
-            <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-olive">
+        <section className="bg-white pb-20 md:pb-28">
+          <div className="mx-auto max-w-[1240px] px-5 md:px-8">
+            <h2 className="font-display text-3xl font-normal tracking-[-0.01em] text-olive">
               Keep reading
             </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
               {relatedPosts(post.slug, 2).map((p) => (
                 <BlogCard key={p.slug} post={p} />
               ))}

@@ -38,37 +38,40 @@ describe("Home page", () => {
     expect(h1s[0]).toHaveTextContent("An ascent into togetherness");
   });
 
-  it("has the key section ids: the-name, estate, invitation, experiences, wellness, amenities, culinary, faq, book", () => {
+  it("has the v2 section ids exactly once: numbers, the-name, experiences, estate, wellness, culinary, faq, book", () => {
     const { container } = render(<Home />);
-    for (const id of [
-      "the-name",
-      "estate",
-      "invitation",
-      "experiences",
-      "wellness",
-      "amenities",
-      "culinary",
-      "faq",
-      "book",
-    ]) {
+    for (const id of ["numbers", "the-name", "experiences", "estate", "wellness", "culinary", "faq", "book"]) {
       expect(container.querySelectorAll(`#${id}`), `#${id}`).toHaveLength(1);
     }
   });
 
-  it("orders the sections: hero, the-name, estate, invitation, experiences, wellness, amenities, culinary, gallery, testimonials, faq, book, final CTA", () => {
+  it("no longer renders the deleted v1 sections (invitation, amenities, setting)", () => {
+    const { container } = render(<Home />);
+    for (const id of ["invitation", "amenities", "setting"]) {
+      expect(container.querySelector(`#${id}`), `#${id}`).toBeNull();
+    }
+  });
+
+  it("keeps every section id unique on the page", () => {
+    const { container } = render(<Home />);
+    const ids = Array.from(container.querySelectorAll("[id]")).map((el) => el.id);
+    expect(ids.length).toBe(new Set(ids).size);
+  });
+
+  it("orders the v2 sections: hero, numbers, the-name, experiences, estate, wellness, culinary, gallery, testimonials, journal, faq, book, final CTA", () => {
     const { container } = render(<Home />);
     const byId = (id: string) => container.querySelector(`#${id}`) as Element;
     const sequence: Array<[string, Element]> = [
       ["hero h1", screen.getByRole("heading", { level: 1 })],
+      ["numbers", byId("numbers")],
       ["the-name", byId("the-name")],
-      ["estate", byId("estate")],
-      ["invitation", byId("invitation")],
       ["experiences", byId("experiences")],
+      ["estate", byId("estate")],
       ["wellness", byId("wellness")],
-      ["amenities", h2(/Everything within the gate/)],
       ["culinary", byId("culinary")],
       ["gallery", h2(/Moments at Aaroha/)],
       ["testimonials", h2(/Rested, celebrated, returning/)],
+      ["journal", h2(/Notes from the estate/)],
       ["faq", byId("faq")],
       ["book", byId("book")],
       ["final cta", h2(/Your occasion, held here/)],
@@ -81,10 +84,25 @@ describe("Home page", () => {
     }
   });
 
-  it("puts the amenities heading inside #amenities, after #wellness and before #culinary", () => {
+  it('puts "Aaroha, meaning ascent." inside #the-name and "Everything within the gate." inside #estate', () => {
     const { container } = render(<Home />);
-    const amen = h2(/Everything within the gate/);
-    expect(container.querySelector("#amenities")?.contains(amen)).toBe(true);
+    expect(container.querySelector("#the-name")?.contains(h2("Aaroha, meaning ascent."))).toBe(true);
+    expect(container.querySelector("#estate")?.contains(h2(/Everything within the gate/))).toBe(true);
+  });
+
+  it('points the hero "Explore the estate" CTA at an existing #estate section', () => {
+    const { container } = render(<Home />);
+    const href = screen.getByRole("link", { name: /explore the estate/i }).getAttribute("href") ?? "";
+    const id = href.split("#")[1];
+    expect(id).toBe("estate");
+    expect(container.querySelector(`#${id}`)).not.toBeNull();
+  });
+
+  it("points every in-page /#book link at the existing #book section", () => {
+    const { container } = render(<Home />);
+    const book = Array.from(container.querySelectorAll('a[href="/#book"]'));
+    expect(book.length).toBeGreaterThan(0);
+    expect(container.querySelector("#book")).not.toBeNull();
   });
 
   it("renders the hero and every section inside <main>", () => {
@@ -92,7 +110,7 @@ describe("Home page", () => {
     const main = container.querySelector("main") as HTMLElement;
     expect(main).not.toBeNull();
     expect(main.contains(screen.getByRole("heading", { level: 1 }))).toBe(true);
-    for (const id of ["the-name", "experiences", "culinary", "faq", "book"]) {
+    for (const id of ["numbers", "the-name", "experiences", "estate", "wellness", "culinary", "faq", "book"]) {
       expect(main.querySelector(`#${id}`), id).not.toBeNull();
     }
   });

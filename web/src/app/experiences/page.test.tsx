@@ -5,7 +5,7 @@ import ExperiencePage, {
   generateMetadata,
   generateStaticParams,
 } from "@/app/experiences/[slug]/page";
-import { experiences, getExperience } from "@/lib/experiences";
+import { experiences, getExperience, wellnessProgrammes } from "@/lib/experiences";
 
 vi.mock("next/image", () => ({
   default: ({
@@ -107,14 +107,43 @@ describe("experiences/[slug] page", () => {
   it.each(slugs)("%s: renders the experience and added-value lists", async (slug) => {
     const e = getExperience(slug)!;
     await renderPage(slug);
+    // v2: both h2s share one wrapper, so scope each to the list that directly follows it.
     for (const heading of ["The experience", "Added value"]) {
       const h2 = screen.getByRole("heading", { level: 2, name: heading });
-      const box = h2.parentElement as HTMLElement;
-      const items = within(box)
+      const list = h2.nextElementSibling as HTMLElement;
+      expect(list?.tagName, heading).toBe("UL");
+      const items = within(list)
         .getAllByRole("listitem")
         .map((li) => li.textContent);
       expect(items).toEqual(heading === "The experience" ? e.experience : e.addedValue);
     }
+  });
+
+  it.each(slugs)("%s: renders each experience / added-value item exactly once (no duplication)", async (slug) => {
+    const e = getExperience(slug)!;
+    const { container } = await renderPage(slug);
+    const lis = Array.from(container.querySelectorAll("li")).map((li) => li.textContent);
+    // The data legitimately repeats some strings (a chip, or a wellness practitioner), so the
+    // expected count is the number of rendered sources that carry it, never more.
+    const sources: string[] = [
+      ...e.chips,
+      ...e.experience,
+      ...e.addedValue,
+      ...(slug === "wellness"
+        ? [...wellnessProgrammes.practitioners, ...wellnessProgrammes.formats, ...wellnessProgrammes.pairedWith]
+        : []),
+    ];
+    for (const item of [...e.experience, ...e.addedValue]) {
+      const expected = sources.filter((t) => t === item).length;
+      expect(lis.filter((t) => t === item), item).toHaveLength(expected);
+    }
+  });
+
+  it.each(slugs)('%s: hero card shows "Experience 0N" and the format pill', async (slug) => {
+    const e = getExperience(slug)!;
+    await renderPage(slug);
+    expect(screen.getByText(`Experience ${e.number}`)).toBeInTheDocument();
+    expect(screen.getAllByText(e.format).length).toBeGreaterThanOrEqual(1);
   });
 
   it("weddings: renders the timeline steps", async () => {

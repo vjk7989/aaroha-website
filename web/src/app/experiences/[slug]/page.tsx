@@ -9,7 +9,6 @@ import { FinalCta } from "@/components/site/final-cta";
 import { Reveal } from "@/components/site/reveal";
 import { ServicesDirectory } from "@/components/site/services-directory";
 import { WellnessElements } from "@/components/site/wellness-elements";
-import { Button } from "@/components/ui/button";
 import { asset } from "@/lib/asset";
 import { experiences, getExperience, wellnessProgrammes } from "@/lib/experiences";
 import { absoluteUrl } from "@/lib/seo";
@@ -43,12 +42,28 @@ export async function generateMetadata({
   };
 }
 
-function Bullets({ items }: { items: string[] }) {
+const pillPrimary =
+  "inline-flex h-11 items-center gap-2 rounded-full bg-olive px-6 font-sans text-[13px] font-medium text-white transition hover:bg-olive/90";
+const pillOutline =
+  "inline-flex h-11 items-center gap-2 rounded-full border border-line bg-white px-6 font-sans text-[13px] font-medium text-olive transition hover:border-olive";
+const wrap = "mx-auto max-w-[1240px] px-5 md:px-8";
+
+function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
-    <ul className="mt-5 space-y-3">
+    <div
+      className={`flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] ${light ? "text-white/80" : "text-olive/70"}`}
+    >
+      <span className="size-1.5 rounded-full bg-gold" />
+      {children}
+    </div>
+  );
+}
+
+function Rows({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-3 divide-y divide-line border-y border-line">
       {items.map((it) => (
-        <li key={it} className="flex gap-3 font-sans text-base leading-relaxed text-olive/85">
-          <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-gold" />
+        <li key={it} className="py-3.5 font-sans text-[15px] leading-relaxed text-olive/80">
           {it}
         </li>
       ))}
@@ -71,7 +86,7 @@ export default async function ExperiencePage({
     <>
       <Nav />
       <main>
-        <section className="relative flex min-h-[70vh] items-end overflow-hidden bg-olive">
+        <section className="relative mx-2 mt-[72px] flex h-[70svh] min-h-[520px] items-end overflow-hidden rounded-[24px] bg-olive md:mx-3">
           <Image
             src={asset(e.hero)}
             alt={`${e.title} at Aaroha estate`}
@@ -80,72 +95,56 @@ export default async function ExperiencePage({
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
-          <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-40">
-            <div className="flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-gold">
-              <span className="h-px w-6 bg-gold" />
-              Experience {e.number}
-            </div>
-            <h1 className="mt-5 max-w-[18ch] font-display text-4xl uppercase leading-tight tracking-[0.06em] text-white md:text-6xl">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/10" />
+          <div className="relative w-full p-6 md:p-12">
+            <Eyebrow light>Experience {e.number}</Eyebrow>
+            <h1 className="mt-5 max-w-[18ch] font-display text-5xl leading-[1.05] tracking-[-0.01em] text-white md:text-[72px]">
               {e.title}
             </h1>
-            <span className="mt-6 inline-block rounded-full border border-gold px-4 py-1.5 font-sans text-[12px] uppercase tracking-[0.2em] text-gold">
+            <span className="mt-6 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-2 font-sans text-[13px] text-white backdrop-blur-md">
               {e.format}
             </span>
           </div>
         </section>
 
-        <section className="bg-cream py-20 md:py-24">
-          <div className="mx-auto max-w-4xl px-6">
+        <section className="bg-white py-20 md:py-28">
+          <div className={`${wrap} grid gap-12 md:grid-cols-2 md:gap-16`}>
             <Reveal>
-              <p className="font-serif text-xl italic leading-relaxed text-olive md:text-2xl">
-                {e.story}
-              </p>
-              <ul className="mt-8 flex flex-wrap gap-3">
+              <p className="font-sans text-xl leading-relaxed text-olive">{e.story}</p>
+              <ul className="mt-8 flex flex-wrap gap-2">
                 {e.chips.map((c) => (
                   <li
                     key={c}
-                    className="rounded-full border border-gold/60 px-4 py-1.5 font-sans text-[12px] uppercase tracking-[0.15em] text-olive"
+                    className="rounded-full bg-cream px-4 py-1.5 font-sans text-xs text-olive/80"
                   >
                     {c}
                   </li>
                 ))}
               </ul>
             </Reveal>
-          </div>
-          <div className="mx-auto mt-16 grid max-w-5xl gap-6 px-6 md:grid-cols-2">
-            <Reveal>
-              <div className="h-full rounded-[18px] border border-line bg-white p-8">
-                <h2 className="font-display text-xl uppercase tracking-[0.1em] text-olive">
-                  The experience
-                </h2>
-                <Bullets items={e.experience} />
-              </div>
-            </Reveal>
             <Reveal delay={0.08}>
-              <div className="h-full rounded-[18px] border border-line bg-white p-8">
-                <h2 className="font-display text-xl uppercase tracking-[0.1em] text-olive">
-                  Added value
-                </h2>
-                <Bullets items={e.addedValue} />
-              </div>
+              <h2 className="font-display text-2xl text-olive">The experience</h2>
+              <Rows items={e.experience} />
+              <h2 className="mt-10 font-display text-2xl text-olive">Added value</h2>
+              <Rows items={e.addedValue} />
             </Reveal>
           </div>
         </section>
 
         {e.timeline && (
-          <section className="bg-olive py-20">
-            <div className="mx-auto grid max-w-5xl gap-6 px-6 md:grid-cols-3">
+          <section className="bg-cream py-20 md:py-28">
+            <div className={`${wrap} grid gap-5 md:grid-cols-3`}>
               {e.timeline.map((t, i) => (
                 <Reveal key={t.time} delay={i * 0.08}>
-                  <div className="h-full border-t border-gold pt-5">
-                    <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-gold">
-                      {t.time}
+                  <div className="h-full rounded-[20px] border border-line bg-white p-7">
+                    <span className="flex size-9 items-center justify-center rounded-full bg-gold/15 font-sans text-xs tabular-nums text-gold">
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-3 font-display text-xl uppercase tracking-[0.06em] text-white">
-                      {t.title}
-                    </h3>
-                    <p className="mt-2 font-serif italic text-white/75">{t.note}</p>
+                    <p className="mt-8 font-sans text-[11px] uppercase tracking-[0.2em] text-olive/60">
+                      {t.time}
+                    </p>
+                    <h3 className="mt-2 font-display text-xl text-olive">{t.title}</h3>
+                    <p className="mt-2 font-sans text-sm text-olive/70">{t.note}</p>
                   </div>
                 </Reveal>
               ))}
@@ -153,16 +152,16 @@ export default async function ExperiencePage({
           </section>
         )}
 
-        <section className="bg-cream py-20">
-          <div className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-2">
+        <section className="bg-white py-20">
+          <div className={`${wrap} grid gap-5 md:grid-cols-2`}>
             {photos.map((p, i) => (
               <Reveal key={p} delay={i * 0.08}>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[18px] ring-1 ring-inset ring-gold/60">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
                   <Image
                     src={asset(p)}
                     alt={`${e.title} at Aaroha estate, view ${i + 1}`}
                     fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 768px) 600px, 100vw"
                     className="object-cover"
                   />
                 </div>
@@ -176,12 +175,12 @@ export default async function ExperiencePage({
         {e.slug === "wellness" && (
           <>
             <WellnessElements />
-            <section className="bg-cream py-20 md:py-24">
-              <div className="mx-auto max-w-6xl px-6">
-                <h2 className="font-display text-3xl uppercase tracking-[0.06em] text-olive">
+            <section className="bg-white py-20 md:py-28">
+              <div className={wrap}>
+                <h2 className="font-display text-4xl leading-[1.05] tracking-[-0.01em] text-olive md:text-[56px]">
                   Wellness programmes.
                 </h2>
-                <div className="mt-10 grid gap-6 md:grid-cols-3">
+                <div className="mt-10 grid gap-5 md:grid-cols-3">
                   {(
                     [
                       ["Practitioners", wellnessProgrammes.practitioners],
@@ -189,11 +188,9 @@ export default async function ExperiencePage({
                       ["Best paired with", wellnessProgrammes.pairedWith],
                     ] as const
                   ).map(([h, items]) => (
-                    <div key={h} className="rounded-[18px] border border-line bg-white p-7">
-                      <h3 className="font-display text-lg uppercase tracking-[0.1em] text-olive">
-                        {h}
-                      </h3>
-                      <Bullets items={[...items]} />
+                    <div key={h} className="rounded-[20px] border border-line bg-cream p-7">
+                      <h3 className="font-display text-xl text-olive">{h}</h3>
+                      <Rows items={[...items]} />
                     </div>
                   ))}
                 </div>
@@ -203,72 +200,67 @@ export default async function ExperiencePage({
         )}
 
         {e.slug === "corporate" && (
-          <section className="bg-forest py-14">
-            <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-3 px-6 font-sans text-[12px] uppercase tracking-[0.2em] text-gold">
-              <li>AV-ready hall for 50</li>
-              <li>High-speed connectivity</li>
-              <li>Working lunch</li>
+          <section className="bg-cream py-16">
+            <ul className={`${wrap} grid gap-5 md:grid-cols-3`}>
+              {["AV-ready hall for 50", "High-speed connectivity", "Working lunch"].map((h) => (
+                <li
+                  key={h}
+                  className="flex items-center gap-3 rounded-[20px] border border-line bg-white p-6 font-sans text-sm text-olive"
+                >
+                  <span className="size-1.5 rounded-full bg-gold" />
+                  {h}
+                </li>
+              ))}
             </ul>
           </section>
         )}
 
-        <section className="bg-terracotta py-20">
-          <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 text-center">
-            <h2 className="font-display text-3xl uppercase tracking-[0.06em] text-olive md:text-4xl">
-              Plan your {e.title}
-            </h2>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Button asChild size="pill" className="bg-gold text-olive hover:bg-gold/85">
-                <Link href="/#book">
+        <section className="bg-white py-10 md:py-16">
+          <div className={wrap}>
+            <div className="rounded-[24px] bg-cream px-6 py-14 text-center md:py-20">
+              <h2 className="mx-auto max-w-[20ch] font-display text-4xl leading-[1.05] tracking-[-0.01em] text-olive md:text-[56px]">
+                Plan your {e.title}
+              </h2>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Link href="/#book" className={pillPrimary}>
                   Plan your {e.title}
-                  <ArrowUpRight className="size-4" />
+                  <ArrowUpRight className="size-4 text-gold" />
                 </Link>
-              </Button>
-              <Button
-                asChild
-                size="pill"
-                variant="outline"
-                className="border-olive bg-transparent text-olive hover:bg-olive/10"
-              >
                 <a
                   href={whatsappLink(`Hi Aaroha, I'd like to plan a ${e.title} at the estate.`)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className={pillOutline}
                 >
                   WhatsApp us
                 </a>
-              </Button>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="bg-cream py-20">
-          <div className="mx-auto max-w-6xl px-6">
-            <h2 className="font-display text-2xl uppercase tracking-[0.1em] text-olive">
+        <section className="bg-white py-20">
+          <div className={wrap}>
+            <Eyebrow>Keep exploring</Eyebrow>
+            <h2 className="mt-5 font-display text-4xl leading-[1.05] tracking-[-0.01em] text-olive md:text-[56px]">
               Other experiences
             </h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
+            <div className="mt-10 grid gap-8 md:grid-cols-3">
               {others.map((o) => (
-                <Link
-                  key={o.slug}
-                  href={`/experiences/${o.slug}/`}
-                  className="group block overflow-hidden rounded-[18px] border border-line bg-white transition hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <div className="relative aspect-[16/10]">
+                <Link key={o.slug} href={`/experiences/${o.slug}/`} className="group block">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
                     <Image
                       src={asset(o.hero)}
                       alt={`${o.title} at Aaroha estate`}
                       fill
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-cover"
+                      sizes="(min-width: 768px) 400px, 100vw"
+                      className="object-cover transition duration-500 group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="p-5">
-                    <span className="font-display text-sm tracking-[0.2em] text-gold">{o.number}</span>
-                    <h3 className="mt-2 font-display text-lg uppercase tracking-[0.06em] text-olive">
-                      {o.title}
-                    </h3>
-                  </div>
+                  <p className="mt-5 font-sans text-[11px] uppercase tracking-[0.2em] text-olive/60">
+                    {o.number} · {o.format}
+                  </p>
+                  <h3 className="mt-1 font-display text-[22px] text-olive">{o.title}</h3>
                 </Link>
               ))}
             </div>

@@ -62,6 +62,49 @@ describe("Footer", () => {
     expect(within(footer()).getByText("Stories & Xodeep")).toBeInTheDocument();
   });
 
+  it("renders the 4 columns Visit, Bookings, Follow, Explore", () => {
+    render(<Footer />);
+    const cols = within(footer())
+      .getAllByRole("heading")
+      .map((h) => h.textContent?.trim());
+    expect(cols).toEqual(expect.arrayContaining(["Visit", "Bookings", "Follow", "Explore"]));
+    expect(cols).toHaveLength(4);
+  });
+
+  it("shows the location in an address element", () => {
+    const { container } = render(<Footer />);
+    expect(container.querySelector("address")).toHaveTextContent("Anekal, Bengaluru");
+  });
+
+  it("shows the tagline", () => {
+    render(<Footer />);
+    expect(within(footer()).getByText("An ascent into togetherness")).toBeInTheDocument();
+  });
+
+  it('renders the giant "AAROHA" wordmark as a decorative, aria-hidden non-heading', () => {
+    render(<Footer />);
+    const mark = within(footer()).getByText("AAROHA");
+    expect(mark).toHaveAttribute("aria-hidden", "true");
+    expect(mark.tagName).not.toMatch(/^H[1-6]$/);
+    expect(mark.closest("h1,h2,h3,h4,h5,h6")).toBeNull();
+    expect(mark.className).toMatch(/text-\[clamp\(/);
+    // hidden from the a11y tree: no heading or text role exposes it
+    expect(within(footer()).queryByRole("heading", { name: "AAROHA" })).toBeNull();
+  });
+
+  it("renders no h1 or h2 (the footer must not compete with page headings)", () => {
+    render(<Footer />);
+    expect(within(footer()).queryByRole("heading", { level: 1 })).toBeNull();
+    expect(within(footer()).queryByRole("heading", { level: 2 })).toBeNull();
+  });
+
+  it("opens WhatsApp links in a new tab with noopener", () => {
+    render(<Footer />);
+    const wa = within(footer()).getByRole("link", { name: "WhatsApp us" });
+    expect(wa).toHaveAttribute("target", "_blank");
+    expect(wa.getAttribute("rel")).toContain("noopener");
+  });
+
   it("contains no Nakshatra text and no mailto: link anywhere", () => {
     const { container } = render(<Footer />);
     expect(container.textContent).not.toMatch(/nakshatra/i);
