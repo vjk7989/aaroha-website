@@ -21,7 +21,7 @@ export function WellnessElements() {
         <SectionHeader
           align="center"
           eyebrow="Wellness"
-          title="Five elements, held by a practitioner"
+          title="Five elements, held by a practitioner."
         />
         <Reveal>
           <p className="mx-auto mt-6 max-w-2xl text-center font-sans text-[15px] leading-relaxed text-olive/70">

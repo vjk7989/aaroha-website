@@ -17,8 +17,16 @@ export function Footer() {
 
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h3 className={heading}>Visit</h3>
-            <address className="mt-4 text-sm not-italic">{site.location}</address>
+            <h3 className={heading}>Explore</h3>
+            <ul className="mt-4 space-y-1 text-sm">
+              {navLinks.map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="hover:text-olive">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
           <div>
             <h3 className={heading}>Bookings</h3>
@@ -44,16 +52,8 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className={heading}>Explore</h3>
-            <ul className="mt-4 space-y-1 text-sm">
-              {navLinks.map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} className="hover:text-olive">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h3 className={heading}>Visit</h3>
+            <address className="mt-4 text-sm not-italic">{site.location}</address>
           </div>
         </div>
 

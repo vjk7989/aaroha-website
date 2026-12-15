@@ -17,6 +17,27 @@ describe("WellnessElements", () => {
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(1);
   });
 
+  it('reads exactly "Five elements, held by a practitioner." as the h2 (Layout v2 item 15)', () => {
+    render(<WellnessElements />);
+    const h2s = screen.getAllByRole("heading", { level: 2 });
+    expect(h2s).toHaveLength(1);
+    expect(h2s[0].textContent?.trim()).toBe("Five elements, held by a practitioner.");
+  });
+
+  it("ends the h2 with a full stop and no other heading carries the stop-less old text", () => {
+    render(<WellnessElements />);
+    const h2 = screen.getByRole("heading", { level: 2 });
+    expect(h2.textContent?.trim().endsWith(".")).toBe(true);
+    const old = "Five elements, held by a practitioner";
+    const offenders = screen
+      .getAllByRole("heading")
+      .map((h) => h.textContent?.trim() ?? "")
+      .filter((t) => t === old);
+    expect(offenders).toEqual([]);
+    // the stop-less text must not appear as a heading at any level
+    expect(screen.queryByRole("heading", { name: old })).toBeNull();
+  });
+
   it("renders the 6 element titles as h3s in order", () => {
     render(<WellnessElements />);
     const h3s = screen.getAllByRole("heading", { level: 3 });

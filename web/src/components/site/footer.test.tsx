@@ -71,6 +71,26 @@ describe("Footer", () => {
     expect(cols).toHaveLength(4);
   });
 
+  it("orders the 4 column headings Explore, Bookings, Follow, Visit in DOM order (Layout v2 item 7)", () => {
+    render(<Footer />);
+    const cols = within(footer())
+      .getAllByRole("heading")
+      .map((h) => h.textContent?.trim());
+    expect(cols).toEqual(["Explore", "Bookings", "Follow", "Visit"]);
+    // each heading appears exactly once (no duplicated column)
+    for (const name of ["Explore", "Bookings", "Follow", "Visit"]) {
+      expect(within(footer()).getAllByRole("heading", { name })).toHaveLength(1);
+    }
+  });
+
+  it("keeps the column headings at one level so the order is not split across levels", () => {
+    render(<Footer />);
+    const levels = within(footer())
+      .getAllByRole("heading")
+      .map((h) => h.tagName);
+    expect(new Set(levels).size).toBe(1);
+  });
+
   it("shows the location in an address element", () => {
     const { container } = render(<Footer />);
     expect(container.querySelector("address")).toHaveTextContent("Anekal, Bengaluru");
