@@ -30,7 +30,7 @@ export function Hero() {
               <span className="size-1.5 rounded-full bg-gold" />
               Anekal · Bengaluru
             </div>
-            <h1 className="mt-5 max-w-[14ch] font-display text-5xl font-normal leading-[1.05] tracking-[-0.01em] text-white md:text-[76px]">
+            <h1 className="mt-5 max-w-[14ch] break-words font-display text-[38px] font-normal leading-[1.05] tracking-[-0.01em] text-white sm:text-5xl md:text-[76px]">
               An ascent into togetherness
             </h1>
           </Reveal>
