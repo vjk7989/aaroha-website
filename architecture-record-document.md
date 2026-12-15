@@ -58,3 +58,7 @@ Decision: Reuse the stack and components. Restyle to Aaroha tokens (gold #D8A170
 ## ADR-14: Repo renamed to aaroha-website  (2026-12-15, status: accepted; amends ADR-6/ADR-13)
 Context: The user asked to rename the repo. On project Pages, the repo name is the URL path.
 Decision: Rename vjk7989/nakshathra-website → vjk7989/aaroha-website. basePath, NEXT_PUBLIC_BASE_PATH and siteUrl become /aaroha-website and https://vjk7989.github.io/aaroha-website, and the tests and llms.txt follow. GitHub redirects the old repo URL, but NOT the old Pages URL: https://vjk7989.github.io/nakshathra-website/ stops serving.
+
+## ADR-15: Struxora layout with the Aaroha skin  (2026-12-15, status: accepted; supersedes the layout/rhythm part of ADR-13)
+Context: The user said the site should not look like the PDF slides. Use the struxora.framer.website structure, with only the PDF's assets, palette, fonts and copy, and keep the gallery, testimonials, WhatsApp FAB and Book FAB.
+Decision: A white page with cream bands; dark tones only inside rounded image cards; an inset rounded hero with glass cards; numbers cards; an about split; a numbered experiences list; a spaces grid; centered wellness cards; a culinary image band; a journal teaser; a footer with a giant wordmark. Olive pills are the primary buttons and gold is the accent. Cinzel headings in natural case. Content, data, routes, SEO and booking logic stay; only presentation and section composition change. Spec: design-spec.md "Layout v2".

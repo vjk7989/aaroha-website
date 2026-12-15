@@ -46,9 +46,28 @@ describe("Experiences", () => {
     });
   });
 
-  it("renders no links other than the 4 cards", () => {
+  it("renders only the 4 cards plus one /#book pill (v2)", () => {
     render(<Experiences />);
-    expect(screen.getAllByRole("link")).toHaveLength(4);
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(5);
+    const others = links.filter((a) => !cardLinks().includes(a));
+    expect(others).toHaveLength(1);
+    expect(others[0]).toHaveAttribute("href", "/#book");
+    expect(others[0]).toHaveTextContent(/plan your occasion/i);
+  });
+
+  it("gives each card an accessible name containing its title", () => {
+    render(<Experiences />);
+    cardLinks().forEach((a, i) => {
+      expect(a).toHaveAccessibleName(expect.stringContaining(experiences[i].title));
+    });
+  });
+
+  it("shows each card's format meta", () => {
+    render(<Experiences />);
+    cardLinks().forEach((a, i) => {
+      expect(within(a).getByText(experiences[i].format)).toBeInTheDocument();
+    });
   });
 
   it("shows each card's number and title as an h3", () => {
@@ -61,14 +80,9 @@ describe("Experiences", () => {
     });
   });
 
-  it("gives every card image a non-empty alt and an /images/ src", () => {
-    render(<Experiences />);
-    const imgs = screen.getAllByRole("img");
-    expect(imgs).toHaveLength(4);
-    imgs.forEach((img, i) => {
-      expect(img.getAttribute("alt")).toContain(experiences[i].title);
-      expect(img.getAttribute("src")).toMatch(/\/images\/.+\.(jpg|jpeg|png|webp)$/);
-    });
+  it("renders no images in the numbered cards (v2)", () => {
+    const { container } = render(<Experiences />);
+    expect(container.querySelectorAll("img")).toHaveLength(0);
   });
 
   it("no longer renders the old Nakshatra cards", () => {

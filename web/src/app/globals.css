@@ -45,7 +45,7 @@
 }
 
 :root {
-  --background: var(--color-cream);
+  --background: var(--color-white);
   --foreground: var(--color-olive);
   --card: var(--color-white);
   --card-foreground: var(--color-olive);

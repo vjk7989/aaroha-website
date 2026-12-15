@@ -35,9 +35,10 @@ describe("WellnessElements", () => {
     render(<WellnessElements />);
     const articles = screen.getAllByRole("article");
     expect(articles).toHaveLength(6);
+    // v2: each card leads with a gold number circle; the Sanskrit name is the italic serif line.
     const pairs = articles.map((a) => [
       within(a).getByRole("heading", { level: 3 }).textContent,
-      a.querySelector("span")?.textContent,
+      a.querySelector("p.font-serif")?.textContent,
     ]);
     expect(pairs).toEqual([
       ["Sound healing", "Akasha"],
@@ -47,6 +48,18 @@ describe("WellnessElements", () => {
       ["Fire altars", "Agni"],
       ["Guided meditation", "Vayu"],
     ]);
+  });
+
+  it("numbers the cards 01..06 in a gold circle", () => {
+    render(<WellnessElements />);
+    const nums = screen.getAllByRole("article").map((a) => a.querySelector("span"));
+    expect(nums.map((n) => n?.textContent)).toEqual(["01", "02", "03", "04", "05", "06"]);
+    nums.forEach((n) => expect(n).toHaveClass("rounded-full", "text-gold"));
+  });
+
+  it("centers the section header (v2)", () => {
+    render(<WellnessElements />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveClass("mx-auto");
   });
 
   it("renders the 3 formats: 60-minute, half-day and 24-hour", () => {

@@ -53,4 +53,10 @@ App dir: `D:\nakshathra-website\web`. Spec: `design-spec.md`. Gate: `npm run lin
 - A7 · tests (Opus writers per task) → Haiku gate → deploy → screenshots (gate green 622/622 x2, build OK; deployed 035311c; live verified) [x]
 
 ## Phase 8: repo rename (user request 2026-12-15; ADR-14)
-- R1 · orchestrator · basePath/siteUrl/llms/tests → aaroha-website; gate; gh repo rename; remote; push; verify live (gate running) [.]
+- R1 · orchestrator · basePath/siteUrl/llms/tests → aaroha-website; gate; gh repo rename; remote; push; verify live (c9f38e7; live at /aaroha-website/, old URL 404) [x]
+
+## Phase 9: Struxora layout v2 (user request 2026-12-15; ADR-15)
+- L1 · D1 · globals (white page), SectionHeader (dot eyebrow, natural-case Cinzel), Button primary=olive + pill/glass, PageHero; nav, hero (inset card + glass cards), numbers, about split (the-name), final CTA, footer (giant wordmark); delete setting/invitation/estate-amenities; page.tsx order (done) [x]
+- L2 · D2 · experiences list (sticky header + numbered cards), spaces grid (new), wellness centered cards, culinary image band; experience detail pages restyle (done) [x]
+- L3 · D3 · gallery teaser/grid header, testimonials, journal teaser (new), FAQ 2-col, booking 2-col, FABs restyle; contact/gallery/blog pages → PageHero + Struxora cards (done) [x]
+- L4 · tests (Opus) → Haiku gate → deploy → screenshots (gate green: 677/677 x2, lint 0 errors, build OK; deploying) [.]

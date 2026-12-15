@@ -1,46 +1,38 @@
 import { asset } from "@/lib/asset";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Monogram } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export function FinalCta() {
   return (
-    <section className="bg-cream pb-24 md:pb-32">
-      <Reveal className="mx-4 md:mx-10">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[18px] bg-kaala">
+    <section className="bg-white pb-20 md:pb-28">
+      <Reveal className="mx-2 md:mx-3">
+        <div className="relative mx-auto overflow-hidden rounded-[24px] bg-kaala">
           <Image
-            src={asset("/images/estate-sunset.jpg")}
+            src={asset("/images/estate-evening.jpg")}
             alt=""
             fill
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-kaala/70" />
+          <div className="absolute inset-0 bg-kaala/60" />
           <div className="relative flex flex-col items-center px-6 py-24 text-center md:py-32">
-            <Monogram className="size-24" />
-            <h2 className="mt-8 font-display text-3xl uppercase tracking-[0.04em] text-white md:text-5xl">
-              Your occasion, held here
+            <h2 className="max-w-[18ch] font-display text-4xl font-normal leading-[1.05] tracking-[-0.01em] text-white md:text-[56px]">
+              Your occasion, held here.
             </h2>
-            <p className="mt-4 font-serif text-lg italic text-white/80">
+            <p className="mt-4 max-w-md text-[15px] text-white/85">
               An 8-hour social, or a 24-hour stay.
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <Button asChild size="pill" className="group">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button asChild size="pill" variant="light">
                 <Link href="/#book">
                   Plan your occasion
-                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <span className="size-1.5 rounded-full bg-gold" />
                 </Link>
               </Button>
-              <Button
-                asChild
-                size="pill"
-                variant="outline"
-                className="border-gold bg-transparent text-gold hover:bg-gold/10 hover:text-gold"
-              >
+              <Button asChild size="pill" variant="glass">
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                   Message us on WhatsApp
                 </a>

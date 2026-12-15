@@ -223,7 +223,7 @@ export function BookingForm() {
 
       <Button
         asChild
-        className="h-12 w-full rounded-full bg-gold px-6 text-sm text-olive hover:bg-gold/90"
+        className="h-12 w-full rounded-full bg-olive px-6 text-[13px] font-medium text-white hover:bg-olive/90"
       >
         <a
           href={buildBookingWhatsApp({
@@ -236,7 +236,7 @@ export function BookingForm() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <WhatsAppGlyph className="size-4" />
+          <WhatsAppGlyph className="size-4 text-gold" />
           Request on WhatsApp
         </a>
       </Button>

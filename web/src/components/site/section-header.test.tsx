@@ -43,9 +43,32 @@ describe("SectionHeader", () => {
     expect(screen.getByText("Eyebrow")).toHaveClass("justify-center");
   });
 
+  it("renders the eyebrow with a small gold dot and olive/70 text (v2)", () => {
+    render(<SectionHeader eyebrow="Eyebrow" title="T" />);
+    const eyebrow = screen.getByText("Eyebrow");
+    expect(eyebrow).toHaveClass("text-olive/70");
+    expect(eyebrow).not.toHaveClass("text-gold");
+    const dot = eyebrow.querySelector("span");
+    expect(dot).not.toBeNull();
+    expect(dot).toHaveClass("size-1.5", "rounded-full", "bg-gold");
+    expect(dot!.textContent).toBe("");
+  });
+
+  it("uses white/80 eyebrow text when dark", () => {
+    render(<SectionHeader eyebrow="Eyebrow" title="T" dark />);
+    expect(screen.getByText("Eyebrow")).toHaveClass("text-white/80");
+  });
+
+  it("does not force the title to uppercase (natural-case Cinzel, v2)", () => {
+    render(<SectionHeader eyebrow="E" title="Aaroha, meaning ascent." />);
+    const h2 = screen.getByRole("heading");
+    expect(h2).not.toHaveClass("uppercase");
+    expect(h2).toHaveClass("font-display", "font-normal");
+    expect(h2.textContent).toBe("Aaroha, meaning ascent.");
+  });
+
   it("uses olive (dark) text on light backgrounds by default", () => {
     render(<SectionHeader eyebrow="Eyebrow" title="T" kicker="K" />);
-    expect(screen.getByText("Eyebrow")).toHaveClass("text-gold");
     const h2 = screen.getByRole("heading");
     expect(h2).toHaveClass("text-olive");
     expect(h2).not.toHaveClass("text-white");
